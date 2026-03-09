@@ -1,0 +1,2360 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QCM Datacenters — Architecture IT</title>
+<style>
+:root{
+  --bg:#0d1117;--bg2:#161b27;--bg3:#1c2333;--card:#1e2535;--border:#2a3349;
+  --text:#dde3ef;--muted:#6b7a99;--muted2:#8892a4;
+  --accent:#5b9cf6;--accent2:#3a7de8;
+  --green:#22c55e;--red:#ef4444;--yellow:#f59e0b;--purple:#8b5cf6;
+  --ch1:#5b9cf6;--ch2:#a78bfa;--ch3:#34d399;--ch4:#fb923c;--ch5:#f472b6;--ch6:#fbbf24;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'Segoe UI',system-ui,sans-serif;min-height:100vh;line-height:1.5}
+button{font-family:inherit;cursor:pointer}
+
+/* NAV */
+.topbar{background:rgba(13,17,23,.96);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:0 20px;display:flex;align-items:center;gap:2px;position:sticky;top:0;z-index:200}
+.brand{font-weight:800;font-size:14px;color:var(--accent);padding:14px 16px 14px 0;border-right:1px solid var(--border);margin-right:8px;white-space:nowrap}
+.nav-btn{background:none;border:none;color:var(--muted2);font-size:13px;padding:15px 14px;cursor:pointer;border-bottom:2px solid transparent;transition:color .15s,border-color .15s;white-space:nowrap}
+.nav-btn:hover{color:var(--text)}
+.nav-btn.active{color:var(--accent);border-bottom-color:var(--accent)}
+.nav-btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+
+/* LAYOUT */
+.page{display:none;max-width:940px;margin:0 auto;padding:28px 18px 80px}
+.page.active{display:block}
+
+/* BUTTONS */
+.btn{display:inline-flex;align-items:center;gap:7px;border:none;border-radius:8px;font-size:14px;font-weight:600;padding:11px 20px;transition:all .18s}
+.btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.btn-primary{background:var(--accent);color:#0d1117}.btn-primary:hover{background:var(--accent2)}
+.btn-outline{background:transparent;color:var(--accent);border:2px solid var(--accent)}.btn-outline:hover{background:rgba(91,156,246,.1)}
+.btn-ghost{background:var(--bg3);color:var(--text);border:1px solid var(--border)}.btn-ghost:hover{background:var(--card)}
+.btn-success{background:rgba(34,197,94,.15);color:var(--green);border:1px solid rgba(34,197,94,.35)}.btn-success:hover{background:rgba(34,197,94,.25)}
+.btn-danger{background:rgba(239,68,68,.15);color:var(--red);border:1px solid rgba(239,68,68,.35)}.btn-danger:hover{background:rgba(239,68,68,.25)}
+.btn-sm{padding:7px 14px;font-size:13px}
+
+/* HOME */
+.home-hero{text-align:center;padding:44px 0 36px}
+.home-hero h1{font-size:36px;font-weight:800;letter-spacing:-.5px;line-height:1.2;margin-bottom:8px}
+.accent{color:var(--accent)}
+.home-hero p{color:var(--muted2);font-size:15px;max-width:500px;margin:0 auto 28px}
+.hero-btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.section-title{font-size:16px;font-weight:700;margin-bottom:12px}
+.home-section{margin-bottom:28px}
+.cards-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:11px}
+.hcard{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:16px 18px;cursor:pointer;transition:transform .15s,border-color .2s;display:flex;flex-direction:column;gap:5px}
+.hcard:hover{transform:translateY(-2px)}.hcard:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.hcard-icon{font-size:22px;margin-bottom:3px}.hcard h3{font-size:13.5px;font-weight:700}.hcard p{font-size:12px;color:var(--muted2);line-height:1.5}
+.hcard-badge{font-size:10px;font-weight:700;padding:2px 8px;border-radius:20px;margin-top:2px;align-self:flex-start}
+.type-badge-row{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}
+.tbadge{font-size:10px;font-weight:700;padding:2px 8px;border-radius:4px}
+
+/* FICHES */
+.fiches-layout{display:flex;gap:18px;align-items:flex-start}
+.fiche-sidebar{width:180px;flex-shrink:0;position:sticky;top:60px;background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:12px 10px}
+.fiche-sidebar h4{font-size:10px;font-weight:700;color:var(--muted);letter-spacing:1px;text-transform:uppercase;margin-bottom:8px;padding:0 4px}
+.fiche-sidebar-btn{display:block;width:100%;text-align:left;background:none;border:none;color:var(--muted2);font-size:12.5px;padding:8px 10px;border-radius:6px;cursor:pointer;transition:all .15s;border-left:2px solid transparent}
+.fiche-sidebar-btn:hover{color:var(--text);background:var(--bg3)}
+.fiche-sidebar-btn.active{color:var(--accent);border-left-color:var(--accent);background:rgba(91,156,246,.08)}
+.fiche-sidebar-btn:focus-visible{outline:2px solid var(--accent)}
+.fiche-main{flex:1;min-width:0}
+.search-box{display:flex;align-items:center;gap:8px;background:var(--bg2);border:1px solid var(--border);border-radius:8px;padding:10px 14px;margin-bottom:16px;transition:border-color .2s}
+.search-box:focus-within{border-color:var(--accent)}
+.search-box input{background:none;border:none;color:var(--text);font-size:14px;flex:1;outline:none}
+.search-box input::placeholder{color:var(--muted)}
+.fiche-body{display:none}.fiche-body.active{display:block}
+.fiche-search-result{display:none}.fiche-search-result.active{display:block}
+.fc{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:20px 22px;margin-bottom:12px}
+.fc h3{font-size:15px;font-weight:700;margin-bottom:12px;padding-bottom:9px;border-bottom:1px solid var(--border)}
+.fc h4{font-size:11px;font-weight:700;color:var(--accent);margin:14px 0 7px;text-transform:uppercase;letter-spacing:.6px}
+.fc p{font-size:13px;line-height:1.7;color:#c4ccd9;margin-bottom:6px}
+.fc ul{list-style:none;padding:0}
+.fc li{font-size:13px;line-height:1.65;color:#c4ccd9;padding:3px 0 3px 16px;position:relative}
+.fc li::before{content:"▸";position:absolute;left:0;color:var(--accent);font-size:10px;top:6px}
+.hl-box{border-radius:7px;padding:12px 15px;margin:8px 0;font-size:13px;line-height:1.6}
+.hl-blue{background:rgba(91,156,246,.08);border:1px solid rgba(91,156,246,.25);color:#a5c0f5}
+.hl-orange{background:rgba(251,146,60,.08);border:1px solid rgba(251,146,60,.25);color:#fcd7aa}
+.hl-green{background:rgba(34,197,94,.08);border:1px solid rgba(34,197,94,.25);color:#86efac}
+.hl-yellow{background:rgba(245,158,11,.08);border:1px solid rgba(245,158,11,.25);color:#fde68a}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+.mc{background:var(--bg2);border:1px solid var(--border);border-radius:7px;padding:11px 13px}
+.mc h5{font-size:12px;font-weight:700;margin-bottom:4px}.mc p{font-size:12px;color:var(--muted2);line-height:1.5}
+.schema{background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:18px;margin:12px 0;text-align:center}
+.schema svg{max-width:100%;height:auto}.schema-cap{font-size:11px;color:var(--muted2);margin-top:8px;font-style:italic}
+.tier-item{background:var(--bg2);border:1px solid var(--border);border-radius:7px;padding:11px;text-align:center}
+.tier-num{font-size:24px;font-weight:800;line-height:1}.tier-item p{font-size:11px;color:var(--muted2);margin-top:4px;line-height:1.4}
+.flow-row{display:flex;gap:5px;flex-wrap:wrap;align-items:center;margin-top:6px}
+.flow-pill{border-radius:20px;padding:6px 12px;font-size:12px;font-weight:600;white-space:nowrap}
+.flow-arrow{color:var(--muted);font-size:15px}
+.tbl{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+th,td{padding:8px 11px;border:1px solid var(--border);text-align:left}
+th{background:var(--bg2);color:var(--muted2);font-size:10.5px;text-transform:uppercase;letter-spacing:.5px}
+
+/* QCM AREA */
+.qcm-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;flex-wrap:wrap;gap:8px}
+.chips{display:flex;gap:7px}
+.chip{font-size:12px;font-weight:700;padding:5px 13px;border-radius:20px;font-family:monospace}
+.chip-g{background:rgba(34,197,94,.12);color:var(--green);border:1px solid rgba(34,197,94,.3)}
+.chip-r{background:rgba(239,68,68,.12);color:var(--red);border:1px solid rgba(239,68,68,.3)}
+.chip-b{background:rgba(91,156,246,.12);color:var(--accent);border:1px solid rgba(91,156,246,.3)}
+.prog-wrap{background:var(--border);border-radius:4px;height:5px;margin-bottom:5px;overflow:hidden}
+.prog-fill{height:100%;background:linear-gradient(90deg,var(--accent),var(--purple));border-radius:4px;transition:width .4s}
+.prog-info{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);font-family:monospace;margin-bottom:18px}
+.q-type-badge{display:inline-flex;align-items:center;gap:5px;font-size:10px;font-weight:700;padding:3px 9px;border-radius:4px;letter-spacing:.8px;text-transform:uppercase;margin-bottom:8px}
+.qcard{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:24px 26px}
+.qnum{font-size:11px;color:var(--muted);font-family:monospace;margin-bottom:3px}
+.qtext{font-size:17px;font-weight:700;line-height:1.5;color:#fff;margin-bottom:18px}
+
+/* ── QCM OPTIONS */
+.opts{display:flex;flex-direction:column;gap:8px}
+.opt{display:flex;align-items:flex-start;gap:12px;padding:12px 15px;background:var(--bg2);border:2px solid var(--border);border-radius:8px;cursor:pointer;text-align:left;width:100%;font-size:14px;color:var(--text);line-height:1.4;transition:border-color .12s,background .12s}
+.opt:hover:not([disabled]){border-color:var(--accent);background:rgba(91,156,246,.06)}
+.opt:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.oltr{font-family:monospace;font-size:11px;font-weight:700;min-width:24px;height:24px;display:flex;align-items:center;justify-content:center;border-radius:4px;background:var(--border);color:var(--muted);flex-shrink:0;margin-top:1px;transition:background .12s,color .12s}
+.opt.ok{border-color:var(--green);background:rgba(34,197,94,.07)}.opt.ok .oltr{background:var(--green);color:#0d1117}
+.opt.bad{border-color:var(--red);background:rgba(239,68,68,.07)}.opt.bad .oltr{background:var(--red);color:#0d1117}
+
+/* ── FEEDBACK */
+.feedback{margin-top:12px;padding:12px 15px;border-radius:8px;display:none}
+.feedback.show{display:block}
+.fbt{font-size:10px;font-weight:700;letter-spacing:1px;font-family:monospace;margin-bottom:4px;text-transform:uppercase}
+.fbb{font-size:13px;line-height:1.65;color:#c4ccd9}
+.fb-ok{background:rgba(34,197,94,.07);border:1px solid rgba(34,197,94,.3)}.fb-ok .fbt{color:var(--green)}
+.fb-bad{background:rgba(239,68,68,.07);border:1px solid rgba(239,68,68,.3)}.fb-bad .fbt{color:var(--red)}
+
+/* ── QCM ACTIONS */
+.qcm-actions{display:flex;justify-content:space-between;align-items:center;margin-top:16px;flex-wrap:wrap;gap:8px}
+.btn-next{display:none}.btn-next.show{display:inline-flex}
+.kbd-hint{font-size:11px;color:var(--muted);display:flex;gap:7px;flex-wrap:wrap}
+kbd{background:var(--bg3);border:1px solid var(--border);border-radius:3px;padding:1px 5px;font-size:10px;font-family:monospace;color:var(--muted2)}
+
+/* ── DRAG & DROP MATCH */
+.match-wrap{display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap}
+.match-col{flex:1;min-width:180px}
+.match-col-title{font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.8px;margin-bottom:10px}
+.match-term{background:var(--bg2);border:2px solid var(--border);border-radius:8px;padding:11px 14px;font-size:13.5px;font-weight:600;color:var(--text);margin-bottom:8px;user-select:none}
+
+.match-def{background:var(--bg2);border:2px dashed var(--border);border-radius:8px;padding:0;font-size:13px;color:var(--muted2);margin-bottom:8px;min-height:46px;transition:border-color .15s,background .15s;position:relative}
+.match-def.drag-over{border-color:var(--accent);background:rgba(91,156,246,.07)}
+.match-def.filled{border-style:solid;border-color:var(--border)}
+.match-def.ok{border-color:var(--green);background:rgba(34,197,94,.07)}
+.match-def.bad{border-color:var(--red);background:rgba(239,68,68,.07)}
+.match-def-label{font-size:11px;color:var(--muted);padding:5px 14px 2px;font-style:italic}
+.match-chip{display:flex;align-items:center;justify-content:space-between;padding:8px 12px;background:var(--bg3);border-radius:6px;font-size:13px;font-weight:600;color:var(--text);cursor:grab;user-select:none;transition:opacity .15s;margin:4px}
+.match-chip:active{cursor:grabbing;opacity:.75}
+.match-chip.dragging{opacity:.4}
+.match-chip .chip-remove{background:none;border:none;color:var(--muted);font-size:14px;cursor:pointer;padding:0 2px;line-height:1;flex-shrink:0}
+.match-chip .chip-remove:hover{color:var(--red)}
+.match-pool{display:flex;flex-wrap:wrap;gap:7px;padding:12px;background:var(--bg2);border:1px dashed var(--border);border-radius:8px;min-height:56px;margin-bottom:14px;transition:border-color .15s}
+.match-pool.drag-over{border-color:var(--accent)}
+.match-pool-title{font-size:11px;color:var(--muted);margin-bottom:8px;font-weight:600;text-transform:uppercase;letter-spacing:.5px}
+.match-btn-check{margin-top:4px}
+
+/* ── RESULTS */
+.res-hero{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:32px 26px;text-align:center;margin-bottom:16px}
+.res-pct{font-size:68px;font-weight:800;line-height:1;margin-bottom:4px}
+.res-lbl{font-size:10px;color:var(--muted);letter-spacing:2px;text-transform:uppercase;font-family:monospace;margin-bottom:18px}
+.res-stats{display:flex;gap:9px;justify-content:center;flex-wrap:wrap;margin-bottom:14px}
+.rs{background:var(--bg2);border:1px solid var(--border);border-radius:8px;padding:11px 16px;text-align:center;min-width:76px}
+.rs-n{font-size:26px;font-weight:800;display:block}.rs-l{font-size:10px;color:var(--muted);font-family:monospace;text-transform:uppercase}
+.mention{display:inline-block;padding:7px 16px;border-radius:20px;font-size:13px;font-weight:700;margin-bottom:18px}
+.res-btns{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.block-card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:20px;margin-bottom:14px}
+.block-card h3{font-size:14px;font-weight:700;margin-bottom:14px}
+.ch-scores{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:9px}
+.csi{background:var(--bg2);border:1px solid var(--border);border-radius:8px;padding:11px 13px}
+.csi-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:5px}
+.csi-n{font-size:11.5px;font-weight:700}.csi-p{font-size:16px;font-weight:800}
+.csi-bar{background:var(--border);border-radius:3px;height:4px;overflow:hidden}
+.csi-fill{height:100%;border-radius:3px;transition:width .6s}.csi-d{font-size:10px;color:var(--muted);margin-top:4px;font-family:monospace}
+.rev-section{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:20px;margin-bottom:14px}
+.rev-section h3{font-size:14px;font-weight:700;margin-bottom:14px;color:var(--red)}
+.rev-item{background:var(--bg2);border:1px solid var(--border);border-radius:8px;padding:13px;margin-bottom:9px}
+.rev-ch{font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;margin-bottom:4px}
+.rev-q{font-size:13.5px;font-weight:600;color:var(--text);margin-bottom:9px;line-height:1.4}
+.rev-ans{font-size:12px;padding:6px 10px;border-radius:5px;display:flex;gap:7px;margin-bottom:4px;align-items:flex-start}
+.rev-ans.wr{background:rgba(239,68,68,.08);border:1px solid rgba(239,68,68,.25);color:#fca5a5}
+.rev-ans.ok{background:rgba(34,197,94,.08);border:1px solid rgba(34,197,94,.25);color:#86efac}
+.rev-lbl{font-size:9px;font-weight:700;font-family:monospace;min-width:65px;margin-top:1px;flex-shrink:0}
+.rev-expl{margin-top:7px;padding:8px 11px;background:rgba(91,156,246,.07);border:1px solid rgba(91,156,246,.2);border-radius:6px;font-size:12px;color:#9dbaf5;line-height:1.55}
+
+@media(max-width:680px){
+  .fiches-layout{flex-direction:column}.fiche-sidebar{width:100%;position:static;display:flex;gap:5px;flex-wrap:wrap;padding:9px}
+  .fiche-sidebar h4{display:none}.g2,.g4{grid-template-columns:1fr}.match-wrap{flex-direction:column}
+  .topbar{overflow-x:auto}.home-hero h1{font-size:26px}.qcard{padding:16px}
+}
+</style>
+</head>
+<body>
+
+<div class="topbar" role="navigation" aria-label="Navigation principale">
+  <div class="brand">⚡ DC·QCM</div>
+  <button class="nav-btn active" id="nav-home" onclick="goTo('home')" aria-current="page">Accueil</button>
+  <button class="nav-btn" id="nav-fiches" onclick="goTo('fiches')">📚 Fiches</button>
+  <button class="nav-btn" id="nav-qcm" onclick="goTo('qcm')">📝 QCM</button>
+</div>
+
+<!-- HOME -->
+<div class="page active" id="page-home">
+  <div class="home-hero">
+    <h1>Architecture des <span class="accent">Data Centers</span></h1>
+    <p>Fiches de révision · QCM · Vrai/Faux · Appariements drag &amp; drop</p>
+    <div class="hero-btns">
+      <button class="btn btn-primary" onclick="startQCM('random',20)">🚀 QCM 20 questions</button>
+      <button class="btn btn-outline" onclick="goTo('fiches')">📖 Fiches de révision</button>
+    </div>
+  </div>
+
+  <div class="home-section">
+    <div class="section-title">🎮 Modes de révision</div>
+    <div class="cards-grid">
+      <div class="hcard" onclick="startQCM('random',20)" tabindex="0" role="button" onkeydown="if(event.key==='Enter')startQCM('random',20)" style="border-color:rgba(91,156,246,.35)">
+        <div class="hcard-icon">🎯</div><h3>QCM mixte (20 q.)</h3>
+        <p>10 QCM + 6 Vrai/Faux + 4 Appariements mélangés.</p>
+        <div class="type-badge-row">
+          <span class="tbadge" style="background:rgba(91,156,246,.15);color:var(--ch1)">QCM</span>
+          <span class="tbadge" style="background:rgba(34,197,94,.15);color:var(--green)">V/F</span>
+          <span class="tbadge" style="background:rgba(251,146,60,.15);color:var(--ch4)">DRAG</span>
+        </div>
+      </div>
+      <div class="hcard" onclick="startQCM('full',999)" tabindex="0" role="button" onkeydown="if(event.key==='Enter')startQCM('full',999)" style="border-color:rgba(251,146,60,.35)">
+        <div class="hcard-icon">🔥</div><h3>Mode complet</h3>
+        <p>Toutes les questions</p>
+        <div class="hcard-badge" style="background:rgba(251,146,60,.15);color:var(--ch4)">214 Q.</div>
+      </div>
+      <div class="hcard" onclick="startQCM('weak',20)" tabindex="0" role="button" onkeydown="if(event.key==='Enter')startQCM('weak',20)" style="border-color:rgba(239,68,68,.35)">
+        <div class="hcard-icon">📉</div><h3>Chapitres faibles</h3>
+        <p>Ciblé sur vos 3 chapitres avec le moins bon score.</p>
+        <div class="hcard-badge" id="weak-badge" style="background:rgba(239,68,68,.15);color:var(--red)">CIBLÉ</div>
+      </div>
+    </div>
+  </div>
+
+<div class="home-section">
+    <div class="section-title">📚 Par chapitre</div>
+    <div class="cards-grid">
+      <div class="hcard" onclick="startQCM('chapter',20,'Ch.1')" tabindex="0" role="button" onkeydown="if(event.key==='Enter')startQCM('chapter',20,'Ch.1')" style="border-color:rgba(91,156,246,.3)">
+        <div class="hcard-icon">📡</div><h3 style="color:var(--ch1)">Chapitre 1</h3><p>Introduction aux Data Centers</p>
+        <div id="score-ch1" class="hcard-badge" style="background:rgba(91,156,246,.1);color:var(--ch1)">22 QCM · 7 V/F · 2 match</div>
+        <button onclick="event.stopPropagation();goTo('fiches');setTimeout(function(){showFiche(0)},60)" style="margin-top:10px;width:100%;background:rgba(91,156,246,.08);border:1px solid rgba(91,156,246,.25);border-radius:6px;padding:6px 10px;font-size:12px;font-weight:600;color:var(--ch1);cursor:pointer;">📖 Voir la fiche</button>
+      </div>
+      <div class="hcard" onclick="startQCM('chapter',20,'Ch.2')" tabindex="0" role="button" onkeydown="if(event.key==='Enter')startQCM('chapter',20,'Ch.2')" style="border-color:rgba(167,139,250,.3)">
+        <div class="hcard-icon">🏗️</div><h3 style="color:var(--ch2)">Chapitre 2</h3><p>Anatomie du Data Center</p>
+        <div id="score-ch2" class="hcard-badge" style="background:rgba(167,139,250,.1);color:var(--ch2)">20 QCM · 6 V/F · 2 match</div>
+        <button onclick="event.stopPropagation();goTo('fiches');setTimeout(function(){showFiche(1)},60)" style="margin-top:10px;width:100%;background:rgba(167,139,250,.08);border:1px solid rgba(167,139,250,.25);border-radius:6px;padding:6px 10px;font-size:12px;font-weight:600;color:var(--ch2);cursor:pointer;">📖 Voir la fiche</button>
+      </div>
+      <div class="hcard" onclick="startQCM('chapter',20,'Ch.3')" tabindex="0" role="button" onkeydown="if(event.key==='Enter')startQCM('chapter',20,'Ch.3')" style="border-color:rgba(52,211,153,.3)">
+        <div class="hcard-icon">📈</div><h3 style="color:var(--ch3)">Chapitre 3</h3><p>Évolution des plateformes</p>
+        <div id="score-ch3" class="hcard-badge" style="background:rgba(52,211,153,.1);color:var(--ch3)">20 QCM · 5 V/F · 1 match</div>
+        <button onclick="event.stopPropagation();goTo('fiches');setTimeout(function(){showFiche(2)},60)" style="margin-top:10px;width:100%;background:rgba(52,211,153,.08);border:1px solid rgba(52,211,153,.25);border-radius:6px;padding:6px 10px;font-size:12px;font-weight:600;color:var(--ch3);cursor:pointer;">📖 Voir la fiche</button>
+      </div>
+      <div class="hcard" onclick="startQCM('chapter',20,'Ch.4')" tabindex="0" role="button" onkeydown="if(event.key==='Enter')startQCM('chapter',20,'Ch.4')" style="border-color:rgba(251,146,60,.3)">
+        <div class="hcard-icon">⚙️</div><h3 style="color:var(--ch4)">Chapitre 4</h3><p>Conception moderne du DC</p>
+        <div id="score-ch4" class="hcard-badge" style="background:rgba(251,146,60,.1);color:var(--ch4)">20 QCM · 5 V/F · 2 match</div>
+        <button onclick="event.stopPropagation();goTo('fiches');setTimeout(function(){showFiche(3)},60)" style="margin-top:10px;width:100%;background:rgba(251,146,60,.08);border:1px solid rgba(251,146,60,.25);border-radius:6px;padding:6px 10px;font-size:12px;font-weight:600;color:var(--ch4);cursor:pointer;">📖 Voir la fiche</button>
+      </div>
+      <div class="hcard" onclick="startQCM('chapter',20,'Ch.5')" tabindex="0" role="button" onkeydown="if(event.key==='Enter')startQCM('chapter',20,'Ch.5')" style="border-color:rgba(244,114,182,.3)">
+        <div class="hcard-icon">🛡️</div><h3 style="color:var(--ch5)">Chapitre 5</h3><p>Continuité d'activité</p>
+        <div id="score-ch5" class="hcard-badge" style="background:rgba(244,114,182,.1);color:var(--ch5)">20 QCM · 7 V/F · 2 match</div>
+        <button onclick="event.stopPropagation();goTo('fiches');setTimeout(function(){showFiche(4)},60)" style="margin-top:10px;width:100%;background:rgba(244,114,182,.08);border:1px solid rgba(244,114,182,.25);border-radius:6px;padding:6px 10px;font-size:12px;font-weight:600;color:var(--ch5);cursor:pointer;">📖 Voir la fiche</button>
+      </div>
+      <div class="hcard" onclick="startQCM('chapter',20,'Ch.6')" tabindex="0" role="button" onkeydown="if(event.key==='Enter')startQCM('chapter',20,'Ch.6')" style="border-color:rgba(251,191,36,.3)">
+        <div class="hcard-icon">💾</div><h3 style="color:var(--ch6)">Chapitre 6</h3><p>Sauvegardes, Archives, Réplication</p>
+        <div id="score-ch6" class="hcard-badge" style="background:rgba(251,191,36,.1);color:var(--ch6)">20 QCM · 8 V/F · 2 match</div>
+        <button onclick="event.stopPropagation();goTo('fiches');setTimeout(function(){showFiche(5)},60)" style="margin-top:10px;width:100%;background:rgba(251,191,36,.08);border:1px solid rgba(251,191,36,.25);border-radius:6px;padding:6px 10px;font-size:12px;font-weight:600;color:var(--ch6);cursor:pointer;">📖 Voir la fiche</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FICHES -->
+<div class="page" id="page-fiches">
+  <div class="search-box" role="search">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <circle cx="11" cy="11" r="8"/>
+      <path d="m21 21-4.35-4.35"/>
+    </svg>
+    <input
+      type="text"
+      id="fiche-search"
+      placeholder="Rechercher… RTO, PUE, Tier 3, SAN…"
+      aria-label="Rechercher dans les fiches"
+      oninput="searchFiches(this.value)"
+    >
+  </div>
+
+  <div class="fiches-layout">
+    <nav class="fiche-sidebar" aria-label="Chapitres">
+      <h4>Chapitres</h4>
+      <button class="fiche-sidebar-btn active" id="fsb0" onclick="showFiche(0)" style="border-left-color:var(--ch1)">📡 Introduction</button>
+      <button class="fiche-sidebar-btn" id="fsb1" onclick="showFiche(1)">🏗️ Anatomie</button>
+      <button class="fiche-sidebar-btn" id="fsb2" onclick="showFiche(2)">📈 Évolution</button>
+      <button class="fiche-sidebar-btn" id="fsb3" onclick="showFiche(3)">⚙️ Conception</button>
+      <button class="fiche-sidebar-btn" id="fsb4" onclick="showFiche(4)">🛡️ Continuité</button>
+      <button class="fiche-sidebar-btn" id="fsb5" onclick="showFiche(5)">💾 Sauvegardes</button>
+    </nav>
+
+    <div class="fiche-main">
+      <div class="fiche-search-result" id="search-result"></div>
+
+      <!-- FICHE 0 - INTRODUCTION -->
+      <div class="fiche-body active" id="fb0">
+        <div class="fc">
+          <h3><span style="color:var(--ch1)">●</span> Définition du Data Center</h3>
+          <p>Technologiquement, un data center regroupe <strong>serveurs, stockage, réseau, sécurité, refroidissement et alimentation</strong> pour organiser, traiter, stocker et distribuer de grandes quantités de données.</p>
+          <div class="hl-box hl-blue">
+            <strong>📌 Définition François Jamet (à retenir !) :</strong><br>
+            « Un datacenter est une <strong>usine de production des systèmes informatiques (IT)</strong>. »
+          </div>
+          <h4>Types de Data Centers</h4>
+          <div class="g2">
+            <div class="mc">
+              <h5 style="color:var(--ch1)">Interne (in-house)</h5>
+              <p>Appartient à l'entreprise. Contrôle total, maîtrise des données. Coût élevé, maintenance complexe.</p>
+            </div>
+            <div class="mc">
+              <h5 style="color:var(--ch2)">Externalisé</h5>
+              <p>Appartient à un prestataire. L'entreprise loue (colocation, cloud). Moins de contrôle, plus flexible.</p>
+            </div>
+          </div>
+          <p style="margin-top:10px;font-size:13px;color:var(--muted2)">⚡ Une entreprise peut utiliser <strong>plusieurs datacenters</strong> pour améliorer la disponibilité et éviter un SPOF (Single Point Of Failure).</p>
+        </div>
+
+        <div class="fc">
+          <h3><span style="color:var(--ch1)">●</span> Les 7 Caractéristiques Fondamentales</h3>
+          <div class="schema">
+            <svg viewBox="0 0 560 200" xmlns="http://www.w3.org/2000/svg" style="font-family:Segoe UI,sans-serif">
+              <rect x="0" y="0" width="560" height="200" rx="8" fill="#161b27"/>
+              <circle cx="280" cy="100" r="36" fill="#1e2535" stroke="#5b9cf6" stroke-width="1.5"/>
+              <text x="280" y="96" text-anchor="middle" font-size="11" fill="#5b9cf6" font-weight="700">DATA</text>
+              <text x="280" y="111" text-anchor="middle" font-size="11" fill="#5b9cf6" font-weight="700">CENTER</text>
+
+              <circle cx="96" cy="44" r="28" fill="#1e2535" stroke="#5b9cf6" stroke-width="1"/>
+              <text x="96" y="40" text-anchor="middle" font-size="9.5" fill="#a5c0f5">Availability</text>
+              <text x="96" y="53" text-anchor="middle" font-size="9" fill="#6b7a99">Disponibilité</text>
+              <line x1="120" y1="60" x2="248" y2="82" stroke="#2a3349" stroke-width="1"/>
+
+              <circle cx="200" cy="22" r="28" fill="#1e2535" stroke="#a78bfa" stroke-width="1"/>
+              <text x="200" y="18" text-anchor="middle" font-size="9.5" fill="#c4b5fd">Security</text>
+              <text x="200" y="31" text-anchor="middle" font-size="9" fill="#6b7a99">Sécurité</text>
+              <line x1="210" y1="49" x2="258" y2="72" stroke="#2a3349" stroke-width="1"/>
+
+              <circle cx="360" cy="22" r="28" fill="#1e2535" stroke="#34d399" stroke-width="1"/>
+              <text x="360" y="18" text-anchor="middle" font-size="9.5" fill="#6ee7b7">Capacity</text>
+              <text x="360" y="31" text-anchor="middle" font-size="9" fill="#6b7a99">Capacité</text>
+              <line x1="350" y1="49" x2="302" y2="72" stroke="#2a3349" stroke-width="1"/>
+
+              <circle cx="464" cy="44" r="28" fill="#1e2535" stroke="#fb923c" stroke-width="1"/>
+              <text x="464" y="40" text-anchor="middle" font-size="9.5" fill="#fcd7aa">Scalability</text>
+              <text x="464" y="53" text-anchor="middle" font-size="9" fill="#6b7a99">Évolutivité</text>
+              <line x1="440" y1="60" x2="312" y2="82" stroke="#2a3349" stroke-width="1"/>
+
+              <circle cx="464" cy="156" r="28" fill="#1e2535" stroke="#f472b6" stroke-width="1"/>
+              <text x="464" y="152" text-anchor="middle" font-size="9.5" fill="#f9a8d4">Performance</text>
+              <text x="464" y="165" text-anchor="middle" font-size="9" fill="#6b7a99">Perf.</text>
+              <line x1="440" y1="142" x2="312" y2="118" stroke="#2a3349" stroke-width="1"/>
+
+              <circle cx="96" cy="156" r="28" fill="#1e2535" stroke="#fbbf24" stroke-width="1"/>
+              <text x="96" y="152" text-anchor="middle" font-size="9.5" fill="#fde68a">Data</text>
+              <text x="96" y="165" text-anchor="middle" font-size="9" fill="#6b7a99">Integrity</text>
+              <line x1="120" y1="142" x2="248" y2="118" stroke="#2a3349" stroke-width="1"/>
+
+              <circle cx="280" cy="178" r="28" fill="#1e2535" stroke="#22c55e" stroke-width="1"/>
+              <text x="280" y="174" text-anchor="middle" font-size="9.5" fill="#86efac">Manage-</text>
+              <text x="280" y="187" text-anchor="middle" font-size="9.5" fill="#86efac">ability</text>
+              <line x1="280" y1="150" x2="280" y2="136" stroke="#2a3349" stroke-width="1"/>
+            </svg>
+            <div class="schema-cap">Les 7 caractéristiques fondamentales d'un data center</div>
+          </div>
+
+          <div class="g2">
+            <div class="mc">
+              <h5 style="color:var(--ch1)">Availability</h5>
+              <p>Services accessibles quand on en a besoin. Indisponibilité = pertes financières + atteinte à l'image.</p>
+            </div>
+            <div class="mc">
+              <h5 style="color:var(--ch2)">Security</h5>
+              <p>Sécurité informatique (attaques, accès non autorisés) ET physique (badges, biométrie, caméras).</p>
+            </div>
+            <div class="mc">
+              <h5 style="color:var(--ch3)">Capacity</h5>
+              <p>Ressources suffisantes pour stocker et traiter les données, avec possibilité d'ajout sans interruption.</p>
+            </div>
+            <div class="mc">
+              <h5 style="color:var(--ch4)">Scalability</h5>
+              <p>Ajouter des serveurs, du stockage, déployer des applications sans interrompre les services.</p>
+            </div>
+            <div class="mc">
+              <h5 style="color:var(--ch5)">Performance</h5>
+              <p>Puissance de calcul, temps de réponse et débit réseau suffisants pour répondre aux besoins.</p>
+            </div>
+            <div class="mc">
+              <h5 style="color:var(--ch6)">Data Integrity</h5>
+              <p>Données exactes, complètes, non corrompues. Mécanismes : codes de correction d'erreur, bits de parité.</p>
+            </div>
+          </div>
+
+          <div class="mc" style="margin-top:10px">
+            <h5 style="color:var(--green)">Manageability</h5>
+            <p>Outils de supervision, automatisation et gestion centralisée pour réduire les erreurs humaines et les interventions manuelles.</p>
+          </div>
+        </div>
+
+        <div class="fc">
+          <h3><span style="color:var(--ch1)">●</span> Les 5 Processus de Management</h3>
+          <div class="schema">
+            <svg viewBox="0 0 560 90" xmlns="http://www.w3.org/2000/svg" style="font-family:Segoe UI,sans-serif">
+              <rect width="560" height="90" rx="8" fill="#161b27"/>
+              <rect x="10" y="20" width="95" height="50" rx="6" fill="#1e2535" stroke="#5b9cf6" stroke-width="1.2"/>
+              <text x="57" y="43" text-anchor="middle" font-size="11" fill="#5b9cf6" font-weight="700">Monitoring</text>
+              <text x="57" y="58" text-anchor="middle" font-size="9" fill="#6b7a99">Collecte auto</text>
+              <text x="113" y="48" text-anchor="middle" font-size="14" fill="#2a3349">→</text>
+
+              <rect x="120" y="20" width="95" height="50" rx="6" fill="#1e2535" stroke="#a78bfa" stroke-width="1.2"/>
+              <text x="167" y="43" text-anchor="middle" font-size="11" fill="#a78bfa" font-weight="700">Reporting</text>
+              <text x="167" y="58" text-anchor="middle" font-size="9" fill="#6b7a99">Présentation</text>
+              <text x="223" y="48" text-anchor="middle" font-size="14" fill="#2a3349">→</text>
+
+              <rect x="230" y="20" width="95" height="50" rx="6" fill="#1e2535" stroke="#34d399" stroke-width="1.2"/>
+              <text x="277" y="43" text-anchor="middle" font-size="10.5" fill="#34d399" font-weight="700">Provisioning</text>
+              <text x="277" y="58" text-anchor="middle" font-size="9" fill="#6b7a99">Allocation</text>
+              <text x="333" y="48" text-anchor="middle" font-size="14" fill="#2a3349">→</text>
+
+              <rect x="340" y="20" width="95" height="50" rx="6" fill="#1e2535" stroke="#fb923c" stroke-width="1.2"/>
+              <text x="387" y="43" text-anchor="middle" font-size="11" fill="#fb923c" font-weight="700">Planning</text>
+              <text x="387" y="58" text-anchor="middle" font-size="9" fill="#6b7a99">Prévision</text>
+              <text x="443" y="48" text-anchor="middle" font-size="14" fill="#2a3349">→</text>
+
+              <rect x="450" y="20" width="100" height="50" rx="6" fill="#1e2535" stroke="#f472b6" stroke-width="1.2"/>
+              <text x="500" y="43" text-anchor="middle" font-size="11" fill="#f472b6" font-weight="700">Maintenance</text>
+              <text x="500" y="58" text-anchor="middle" font-size="9" fill="#6b7a99">Corrective/Prévent.</text>
+            </svg>
+            <div class="schema-cap">Les 5 processus de management d'un data center</div>
+          </div>
+          <ul>
+            <li><strong>Monitoring</strong> — Collecte d'information <em>permanente et automatisée</em> (configuration, disponibilité, capacité, sécurité)</li>
+            <li><strong>Reporting</strong> — Présentation des données du monitoring pour analyser les problèmes, impacts et coûts</li>
+            <li><strong>Provisioning</strong> — Configurer, allouer et réserver toutes les ressources pour respecter les impératifs de capacité, disponibilité, performances et sécurité</li>
+            <li><strong>Planning</strong> — Estimer les besoins en ressources futurs, prévoir la croissance, optimiser l'utilisation</li>
+            <li><strong>Maintenance</strong> — <em>Corrective</em> (après panne) et <em>Préventive</em> (avant que le problème survienne)</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- FICHE 1 - ANATOMIE -->
+      <div class="fiche-body" id="fb1">
+        <div class="fc">
+          <h3><span style="color:var(--ch2)">●</span> Structure d'un Data Center</h3>
+          <div class="schema">
+            <svg viewBox="0 0 560 220" xmlns="http://www.w3.org/2000/svg" style="font-family:Segoe UI,sans-serif">
+              <rect width="560" height="220" rx="8" fill="#161b27"/>
+              <rect x="20" y="10" width="520" height="200" rx="8" fill="none" stroke="#2a3349" stroke-width="1.5" stroke-dasharray="5,3"/>
+              <text x="280" y="28" text-anchor="middle" font-size="11" fill="#6b7a99">Data Center — Vue globale</text>
+
+              <rect x="40" y="40" width="340" height="155" rx="6" fill="#1a2233" stroke="#a78bfa" stroke-width="1.2"/>
+              <text x="50" y="58" font-size="10" fill="#a78bfa" font-weight="700">SALLE BLANCHE</text>
+
+              <rect x="55" y="65" width="30" height="110" rx="3" fill="#1e2535" stroke="#5b9cf6" stroke-width="1"/>
+              <rect x="57" y="70" width="26" height="6" rx="2" fill="#5b9cf6" opacity=".6"/>
+              <rect x="57" y="80" width="26" height="6" rx="2" fill="#5b9cf6" opacity=".5"/>
+              <rect x="57" y="90" width="26" height="6" rx="2" fill="#5b9cf6" opacity=".4"/>
+              <rect x="57" y="100" width="26" height="6" rx="2" fill="#34d399" opacity=".5"/>
+              <rect x="57" y="110" width="26" height="6" rx="2" fill="#34d399" opacity=".4"/>
+              <text x="70" y="186" text-anchor="middle" font-size="9" fill="#6b7a99">Rack 1</text>
+
+              <rect x="95" y="65" width="30" height="110" rx="3" fill="#1e2535" stroke="#5b9cf6" stroke-width="1"/>
+              <rect x="97" y="70" width="26" height="6" rx="2" fill="#5b9cf6" opacity=".6"/>
+              <rect x="97" y="80" width="26" height="6" rx="2" fill="#5b9cf6" opacity=".5"/>
+              <rect x="97" y="90" width="26" height="6" rx="2" fill="#f472b6" opacity=".5"/>
+              <rect x="97" y="100" width="26" height="6" rx="2" fill="#f472b6" opacity=".4"/>
+              <rect x="97" y="110" width="26" height="6" rx="2" fill="#5b9cf6" opacity=".3"/>
+              <text x="110" y="186" text-anchor="middle" font-size="9" fill="#6b7a99">Rack 2</text>
+
+              <rect x="135" y="65" width="40" height="110" rx="2" fill="rgba(91,156,246,.07)" stroke="rgba(91,156,246,.2)" stroke-width="1" stroke-dasharray="3,2"/>
+              <text x="155" y="112" text-anchor="middle" font-size="9" fill="#5b9cf6">❄️</text>
+              <text x="155" y="126" text-anchor="middle" font-size="8" fill="#5b9cf6">Allée</text>
+              <text x="155" y="137" text-anchor="middle" font-size="8" fill="#5b9cf6">froide</text>
+
+              <rect x="185" y="65" width="30" height="110" rx="3" fill="#1e2535" stroke="#5b9cf6" stroke-width="1"/>
+              <rect x="187" y="70" width="26" height="6" rx="2" fill="#5b9cf6" opacity=".6"/>
+              <rect x="187" y="80" width="26" height="6" rx="2" fill="#fbbf24" opacity=".5"/>
+              <rect x="187" y="90" width="26" height="6" rx="2" fill="#5b9cf6" opacity=".4"/>
+              <text x="200" y="186" text-anchor="middle" font-size="9" fill="#6b7a99">Rack 3</text>
+
+              <rect x="225" y="65" width="30" height="110" rx="3" fill="#1e2535" stroke="#5b9cf6" stroke-width="1"/>
+              <rect x="227" y="70" width="26" height="6" rx="2" fill="#34d399" opacity=".5"/>
+              <rect x="227" y="80" width="26" height="6" rx="2" fill="#5b9cf6" opacity=".5"/>
+              <rect x="227" y="90" width="26" height="6" rx="2" fill="#5b9cf6" opacity=".4"/>
+              <text x="240" y="186" text-anchor="middle" font-size="9" fill="#6b7a99">Rack 4</text>
+
+              <rect x="265" y="65" width="40" height="110" rx="2" fill="rgba(251,146,60,.07)" stroke="rgba(251,146,60,.2)" stroke-width="1" stroke-dasharray="3,2"/>
+              <text x="285" y="112" text-anchor="middle" font-size="9" fill="#fb923c">🔥</text>
+              <text x="285" y="126" text-anchor="middle" font-size="8" fill="#fb923c">Allée</text>
+              <text x="285" y="137" text-anchor="middle" font-size="8" fill="#fb923c">chaude</text>
+
+              <rect x="315" y="65" width="30" height="110" rx="3" fill="#1e2535" stroke="#5b9cf6" stroke-width="1"/>
+              <text x="330" y="186" text-anchor="middle" font-size="9" fill="#6b7a99">Rack 5</text>
+
+              <text x="55" y="63" font-size="8" fill="#5b9cf6">← air froid →</text>
+
+              <rect x="400" y="40" width="140" height="155" rx="6" fill="#1a2233" stroke="#fb923c" stroke-width="1.2"/>
+              <text x="410" y="58" font-size="10" fill="#fb923c" font-weight="700">INFRASTRUCTURE</text>
+              <rect x="410" y="65" width="120" height="30" rx="4" fill="#1e2535" stroke="#fbbf24" stroke-width="1"/>
+              <text x="470" y="85" text-anchor="middle" font-size="10" fill="#fde68a">⚡ UPS + Générateurs</text>
+              <rect x="410" y="105" width="120" height="30" rx="4" fill="#1e2535" stroke="#5b9cf6" stroke-width="1"/>
+              <text x="470" y="125" text-anchor="middle" font-size="10" fill="#a5c0f5">❄️ HVAC</text>
+              <rect x="410" y="145" width="120" height="30" rx="4" fill="#1e2535" stroke="#34d399" stroke-width="1"/>
+              <text x="470" y="165" text-anchor="middle" font-size="10" fill="#86efac">🔒 Sécurité physique</text>
+            </svg>
+            <div class="schema-cap">Vue schématique d'un data center avec organisation hot/cold aisle</div>
+          </div>
+        </div>
+
+        <div class="fc">
+          <h3><span style="color:var(--ch2)">●</span> La Salle Blanche</h3>
+          <p>La <strong>salle blanche</strong> est l'espace principal où sont installés les racks et les équipements informatiques.</p>
+
+          <div class="g2">
+            <div class="mc">
+              <h5>Environnement contrôlé</h5>
+              <p>Température et humidité sont régulées afin d'assurer la stabilité et la fiabilité des équipements.</p>
+            </div>
+
+            <div class="mc">
+              <h5>Accès restreint</h5>
+              <p>L'accès est limité au personnel autorisé pour réduire les risques d'erreur ou d'incident.</p>
+            </div>
+
+            <div class="mc">
+              <h5>Gestion du câblage</h5>
+              <p>Les câbles réseau et électriques sont organisés pour éviter les interférences et faciliter la maintenance.</p>
+            </div>
+
+            <div class="mc">
+              <h5>Surveillance</h5>
+              <p>Capteurs de température, humidité et systèmes d'alerte permettent de surveiller l'environnement en permanence.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="fc">
+          <h3><span style="color:var(--ch2)">●</span> Les Racks</h3>
+          <p>Armoires métalliques standardisées contenant les équipements IT. Hauteur standard : <strong>42U</strong> (1U = 44,45 mm ≈ 1,87 m utile).</p>
+          <h4>Équipements dans les racks</h4>
+          <div class="g2">
+            <div class="mc">
+              <h5>Serveurs</h5>
+              <p>Physiques, virtualisés, en lame (blade servers) — très fins, pour châssis dédié.</p>
+            </div>
+            <div class="mc">
+              <h5>Stockage</h5>
+              <p><strong>SAN</strong> (Storage Area Network) réseau dédié. <strong>NAS</strong> (Network Attached Storage) réseau standard.</p>
+            </div>
+            <div class="mc">
+              <h5>Réseau</h5>
+              <p>Switches, routeurs, firewalls, load balancers.</p>
+            </div>
+            <div class="mc">
+              <h5>PDU</h5>
+              <p>Power Distribution Unit — distribue l'énergie électrique dans le rack.</p>
+            </div>
+          </div>
+          <p style="margin-top:10px;font-size:12.5px;color:var(--muted2)">💡 Les <strong>caches (blanking panels)</strong> sur les emplacements vides empêchent l'air chaud de revenir vers les faces avant.</p>
+        </div>
+
+        <div class="fc">
+          <h3><span style="color:var(--ch2)">●</span> Alimentation Électrique</h3>
+          <div class="schema">
+            <svg viewBox="0 0 500 90" xmlns="http://www.w3.org/2000/svg" style="font-family:Segoe UI,sans-serif">
+              <rect width="500" height="90" rx="8" fill="#161b27"/>
+              <rect x="15" y="20" width="110" height="50" rx="5" fill="#1e2535" stroke="#fbbf24" stroke-width="1.2"/>
+              <text x="70" y="44" text-anchor="middle" font-size="10" fill="#fde68a" font-weight="700">Réseau électrique</text>
+              <text x="70" y="58" text-anchor="middle" font-size="9" fill="#6b7a99">Source principale</text>
+              <path d="M 128 45 L 155 45" stroke="#fbbf24" stroke-width="1.5" marker-end="url(#arrow)"/>
+              <defs>
+                <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+                  <path d="M0,0 L0,6 L8,3 z" fill="#fbbf24"/>
+                </marker>
+              </defs>
+
+              <rect x="158" y="20" width="95" height="50" rx="5" fill="#1e2535" stroke="#f472b6" stroke-width="1.2"/>
+              <text x="205" y="44" text-anchor="middle" font-size="11" fill="#f9a8d4" font-weight="700">UPS</text>
+              <text x="205" y="58" text-anchor="middle" font-size="9" fill="#6b7a99">Micro-coupures</text>
+              <path d="M 256 45 L 283 45" stroke="#fbbf24" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+              <rect x="286" y="20" width="95" height="50" rx="5" fill="#1e2535" stroke="#fb923c" stroke-width="1.2"/>
+              <text x="333" y="44" text-anchor="middle" font-size="10" fill="#fcd7aa" font-weight="700">Générateurs</text>
+              <text x="333" y="58" text-anchor="middle" font-size="9" fill="#6b7a99">Coupures longues</text>
+              <path d="M 384 45 L 411 45" stroke="#fbbf24" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+              <rect x="414" y="20" width="70" height="50" rx="5" fill="#1e2535" stroke="#5b9cf6" stroke-width="1.2"/>
+              <text x="449" y="44" text-anchor="middle" font-size="11" fill="#a5c0f5" font-weight="700">PDU</text>
+              <text x="449" y="58" text-anchor="middle" font-size="9" fill="#6b7a99">Distribution</text>
+            </svg>
+            <div class="schema-cap">Chaîne d'alimentation électrique d'un data center</div>
+          </div>
+
+          <div class="g2">
+            <div class="mc">
+              <h5 style="color:var(--ch6)">UPS (Onduleurs)</h5>
+              <p>Absorbent les micro-coupures et maintiennent l'alimentation pendant quelques minutes.</p>
+            </div>
+            <div class="mc">
+              <h5 style="color:var(--ch4)">Générateurs de secours</h5>
+              <p>Fournissent l'électricité en cas de coupure prolongée du réseau public.</p>
+            </div>
+          </div>
+          <p style="margin-top:10px;font-size:12.5px;color:var(--muted2)">Plusieurs sources d'électricité → fiabilité accrue, élimination du SPOF électrique.</p>
+        </div>
+
+        <div class="fc">
+          <h3><span style="color:var(--ch2)">●</span> Contraintes physiques des racks</h3>
+
+          <div class="g2">
+            <div class="mc">
+              <h5>Charge</h5>
+              <p>Un rack peut supporter jusqu'à <strong>≈ 1 tonne d'équipements</strong>.</p>
+            </div>
+
+            <div class="mc">
+              <h5>Ventilation</h5>
+              <p>Les équipements doivent être installés en respectant le <strong>sens du flux d'air</strong> pour éviter les surchauffes.</p>
+            </div>
+
+            <div class="mc">
+              <h5>Organisation</h5>
+              <p>Les équipements lourds sont souvent placés en bas du rack pour améliorer la stabilité.</p>
+            </div>
+
+            <div class="mc">
+              <h5>Câblage</h5>
+              <p>Le câblage doit être structuré pour faciliter les interventions et limiter les erreurs.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="fc">
+          <h3><span style="color:var(--ch2)">●</span> Refroidissement — Hot Aisle / Cold Aisle</h3>
+          <div class="hl-box hl-blue">
+            <strong>⭐ Principe à retenir :</strong><br>
+            <strong>Faces avant</strong> (aspiration d'air) tournées vers l'allée froide → reçoivent l'<strong>air froid</strong><br>
+            <strong>Faces arrière</strong> (soufflage d'air chaud) tournées vers l'allée chaude → rejettent l'<strong>air chaud</strong>
+          </div>
+          <h4>Techniques de refroidissement</h4>
+          <ul>
+            <li><strong>HVAC</strong> — Heating, Ventilation, Air Conditioning : systèmes de contrôle de l'environnement thermique</li>
+            <li><strong>Faux plancher</strong> — Air froid soufflé sous le plancher surélevé, ressort via des dalles perforées devant les racks</li>
+            <li><strong>Cold corridor fermé</strong> — Sépare totalement air froid et air chaud pour maximiser l'efficacité</li>
+            <li><strong>Refroidissement liquide</strong> — Pour les très hautes densités (GPU, HPC)</li>
+            <li><strong>Free cooling</strong> — Utilisation de l'air extérieur naturellement froid (régions froides)</li>
+          </ul>
+        </div>
+
+        <div class="fc">
+          <h3><span style="color:var(--ch2)">●</span> Détection et protection incendie</h3>
+
+          <div class="g2">
+            <div class="mc">
+              <h5>Détection par aspiration</h5>
+              <p>Système très sensible qui analyse l'air pour détecter rapidement les particules de fumée.</p>
+            </div>
+
+            <div class="mc">
+              <h5>Détection classique</h5>
+              <p>Capteurs de fumée ou de chaleur installés dans la salle.</p>
+            </div>
+
+            <div class="mc">
+              <h5>Extinction spécifique</h5>
+              <p>Utilisation de gaz ou de systèmes adaptés pour éviter d'endommager les équipements informatiques.</p>
+            </div>
+
+            <div class="mc">
+              <h5>Risque des sprinklers</h5>
+              <p>L'eau peut provoquer des courts-circuits et endommager gravement les serveurs.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="fc">
+          <h3><span style="color:var(--ch2)">●</span> Classification Tier des Data Centers</h3>
+
+          <div class="g2">
+            <div class="mc">
+              <h5 style="color:var(--ch1)">Tier 1</h5>
+              <p>Infrastructure simple, peu de redondance.</p>
+            </div>
+
+            <div class="mc">
+              <h5 style="color:var(--ch2)">Tier 2</h5>
+              <p>Certains composants redondants mais un seul chemin d'alimentation.</p>
+            </div>
+
+            <div class="mc">
+              <h5 style="color:var(--ch3)">Tier 3</h5>
+              <p>Maintenance possible sans arrêter les systèmes (maintainable).</p>
+            </div>
+
+            <div class="mc">
+              <h5 style="color:var(--ch4)">Tier 4</h5>
+              <p>Infrastructure entièrement tolérante aux pannes.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- FICHE 2 - EVOLUTION -->
+      <div class="fiche-body" id="fb2">
+        <div class="fc">
+          <h3><span style="color:var(--ch3)">●</span> Explosion des Données Numériques</h3>
+          <div class="schema">
+            <svg viewBox="0 0 500 140" xmlns="http://www.w3.org/2000/svg" style="font-family:Segoe UI,sans-serif">
+              <rect width="500" height="140" rx="8" fill="#161b27"/>
+              <text x="250" y="20" text-anchor="middle" font-size="11" fill="#6b7a99">Croissance du volume de données mondiales (IDC)</text>
+              <line x1="50" y1="110" x2="480" y2="110" stroke="#2a3349" stroke-width="1"/>
+              <line x1="50" y1="20" x2="50" y2="110" stroke="#2a3349" stroke-width="1"/>
+
+              <polyline points="50,108 120,104 190,97 260,84 330,64 400,35 450,22" fill="none" stroke="url(#grad)" stroke-width="2.5" stroke-linecap="round"/>
+              <defs>
+                <linearGradient id="grad" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#34d399"/>
+                  <stop offset="100%" stop-color="#5b9cf6"/>
+                </linearGradient>
+              </defs>
+
+              <polygon points="50,108 120,104 190,97 260,84 330,64 400,35 450,22 450,110" fill="url(#grad)" opacity=".08"/>
+
+              <circle cx="190" cy="97" r="3.5" fill="#34d399"/>
+              <text x="190" y="93" text-anchor="middle" font-size="8.5" fill="#34d399">2011</text>
+              <circle cx="260" cy="84" r="3.5" fill="#34d399"/>
+              <text x="260" y="80" text-anchor="middle" font-size="8.5" fill="#34d399">2013 : 90%</text>
+              <text x="260" y="70" text-anchor="middle" font-size="7.5" fill="#6b7a99">récents</text>
+              <circle cx="400" cy="35" r="3.5" fill="#5b9cf6"/>
+              <text x="400" y="31" text-anchor="middle" font-size="8.5" fill="#5b9cf6">2023</text>
+              <circle cx="450" cy="22" r="3.5" fill="#a78bfa"/>
+              <text x="450" y="18" text-anchor="middle" font-size="8.5" fill="#a78bfa">163 ZB</text>
+              <text x="450" y="10" text-anchor="middle" font-size="7.5" fill="#6b7a99">2025</text>
+
+              <text x="60" y="90" font-size="8" fill="#fbbf24">↕ double tous les ~2 ans</text>
+              <text x="50" y="124" text-anchor="middle" font-size="9" fill="#6b7a99">2000</text>
+              <text x="480" y="124" text-anchor="middle" font-size="9" fill="#6b7a99">2025</text>
+              <text x="30" y="25" text-anchor="middle" font-size="8" fill="#6b7a99" transform="rotate(-90,30,75)">Volume</text>
+            </svg>
+            <div class="schema-cap">Le volume de données mondiales double environ tous les 2 ans (source : IDC)</div>
+          </div>
+          <ul>
+            <li>En 2013, <strong>90%</strong> des données existantes avaient été générées dans les 2 années précédentes</li>
+            <li>Volume estimé en 2025 : ~<strong>163 zettabytes</strong> (1 ZB = 10<sup>21</sup> octets ≈ 1 milliard de téraoctets)</li>
+            <li>Causes : Internet, réseaux sociaux, smartphones, IoT, cloud computing, IA et Big Data</li>
+          </ul>
+        </div>
+
+        <div class="fc">
+          <h3><span style="color:var(--ch3)">●</span> Les 3 Générations de Plateformes</h3>
+          <div class="schema">
+            <svg viewBox="0 0 560 130" xmlns="http://www.w3.org/2000/svg" style="font-family:Segoe UI,sans-serif">
+              <rect width="560" height="130" rx="8" fill="#161b27"/>
+
+              <rect x="15" y="20" width="160" height="90" rx="6" fill="#1e2535" stroke="#5b9cf6" stroke-width="1.2"/>
+              <text x="95" y="42" text-anchor="middle" font-size="11" fill="#5b9cf6" font-weight="700">1st Platform</text>
+              <text x="95" y="57" text-anchor="middle" font-size="10" fill="#6b7a99">Mainframe + Terminaux</text>
+              <rect x="75" y="64" width="40" height="28" rx="4" fill="#2a3349" stroke="#5b9cf6" stroke-width="1"/>
+              <text x="95" y="82" text-anchor="middle" font-size="9" fill="#a5c0f5">MAINFRAME</text>
+              <line x1="35" y1="85" x2="70" y2="85" stroke="#2a3349" stroke-width="1"/>
+              <line x1="35" y1="78" x2="35" y2="92" stroke="#5b9cf6" stroke-width="1.5"/>
+              <line x1="155" y1="85" x2="120" y2="85" stroke="#2a3349" stroke-width="1"/>
+              <line x1="155" y1="78" x2="155" y2="92" stroke="#5b9cf6" stroke-width="1.5"/>
+              <text x="95" y="104" text-anchor="middle" font-size="9" fill="#ef4444">✗ Coûteux, peu flexible</text>
+              <text x="182" y="72" text-anchor="middle" font-size="16" fill="#2a3349">→</text>
+
+              <rect x="195" y="20" width="165" height="90" rx="6" fill="#1e2535" stroke="#a78bfa" stroke-width="1.2"/>
+              <text x="277" y="42" text-anchor="middle" font-size="11" fill="#a78bfa" font-weight="700">2nd Platform</text>
+              <text x="277" y="57" text-anchor="middle" font-size="10" fill="#6b7a99">Client-Serveur multi-tier</text>
+              <rect x="230" y="64" width="35" height="16" rx="3" fill="#2a3349" stroke="#a78bfa" stroke-width="1"/>
+              <text x="247" y="76" text-anchor="middle" font-size="8" fill="#c4b5fd">Web</text>
+              <rect x="275" y="64" width="35" height="16" rx="3" fill="#2a3349" stroke="#a78bfa" stroke-width="1"/>
+              <text x="292" y="76" text-anchor="middle" font-size="8" fill="#c4b5fd">App</text>
+              <rect x="252" y="85" width="35" height="16" rx="3" fill="#2a3349" stroke="#a78bfa" stroke-width="1"/>
+              <text x="269" y="97" text-anchor="middle" font-size="8" fill="#c4b5fd">BDD</text>
+              <text x="277" y="104" text-anchor="middle" font-size="9" fill="#ef4444">✗ Silos, complexité</text>
+              <text x="363" y="72" text-anchor="middle" font-size="16" fill="#2a3349">→</text>
+
+              <rect x="375" y="20" width="170" height="90" rx="6" fill="#1e2535" stroke="#34d399" stroke-width="1.5"/>
+              <text x="460" y="42" text-anchor="middle" font-size="11" fill="#34d399" font-weight="700">3rd Platform</text>
+              <text x="460" y="57" text-anchor="middle" font-size="10" fill="#6b7a99">4 piliers</text>
+              <text x="410" y="73" text-anchor="middle" font-size="9.5" fill="#5b9cf6">☁️ Cloud</text>
+              <text x="460" y="73" text-anchor="middle" font-size="9.5" fill="#fbbf24">📊 Big Data</text>
+              <text x="410" y="90" text-anchor="middle" font-size="9.5" fill="#f472b6">📱 Mobile</text>
+              <text x="460" y="90" text-anchor="middle" font-size="9.5" fill="#a78bfa">🤝 Social</text>
+              <text x="460" y="104" text-anchor="middle" font-size="9" fill="#22c55e">✓ Élastique, distribué</text>
+            </svg>
+            <div class="schema-cap">Évolution des 3 générations de plateformes informatiques</div>
+          </div>
+        </div>
+
+        <div class="fc">
+          <h3><span style="color:var(--ch3)">●</span> Architecture Multi-Tier (2nd Platform)</h3>
+          <p>Chaque couche est un serveur dédié. Les requêtes descendent de couche en couche.</p>
+          <div style="display:flex;flex-direction:column;gap:6px;margin:10px 0">
+            <div class="hl-box hl-blue" style="padding:10px 14px"><strong>1. Serveur Web</strong> — Reçoit les requêtes HTTP des clients (navigateurs)</div>
+            <div style="text-align:center;color:var(--muted);font-size:18px">↓</div>
+            <div class="hl-box" style="padding:10px 14px;background:rgba(167,139,250,.08);border:1px solid rgba(167,139,250,.25);color:#c4b5fd"><strong>2. Serveur Applicatif</strong> — Exécute la logique métier</div>
+            <div style="text-align:center;color:var(--muted);font-size:18px">↓</div>
+            <div class="hl-box hl-green" style="padding:10px 14px"><strong>3. Serveur de Base de Données</strong> — Stocke les informations</div>
+          </div>
+          <p style="font-size:12.5px;color:var(--muted2)">⚠️ Cette architecture crée des <strong>silos</strong> : chaque département a ses propres serveurs, limitant le partage de données et augmentant la complexité.</p>
+        </div>
+
+        <div class="fc">
+          <h3><span style="color:var(--ch3)">●</span> Big Data — Les 3V</h3>
+
+          <div class="g2">
+            <div class="mc">
+              <h5>Volume</h5>
+              <p>Quantité massive de données générées chaque jour (logs, réseaux sociaux, capteurs, vidéos).</p>
+            </div>
+
+            <div class="mc">
+              <h5>Vélocité</h5>
+              <p>Vitesse à laquelle les données sont produites et doivent être traitées.</p>
+            </div>
+
+            <div class="mc">
+              <h5>Variété</h5>
+              <p>Données structurées, semi-structurées et non structurées.</p>
+            </div>
+          </div>
+
+          <p style="margin-top:10px;font-size:12.5px;color:var(--muted2)">
+            Les technologies Big Data permettent de stocker et d'analyser des volumes massifs de données provenant de sources très variées.
+          </p>
+        </div>
+
+        <div class="fc">
+          <h3><span style="color:var(--ch3)">●</span> Transformation des infrastructures IT</h3>
+
+          <ul>
+            <li>Passage d'infrastructures <strong>centralisées</strong> vers des infrastructures <strong>distribuées</strong></li>
+            <li>Utilisation massive de la <strong>virtualisation</strong></li>
+            <li>Automatisation de la gestion des ressources</li>
+            <li>Infrastructure conçue pour être <strong>élastique</strong> et adaptable</li>
+          </ul>
+
+          <div class="hl-box hl-blue">
+            L'objectif est de rendre les infrastructures capables de s'adapter rapidement à la croissance des données et des services.
+          </div>
+        </div>
+
+        <div class="fc">
+          <h3><span style="color:var(--ch3)">●</span> Virtualisation</h3>
+
+          <p>La virtualisation permet d'exécuter plusieurs machines virtuelles sur un même serveur physique.</p>
+
+          <div class="g2">
+            <div class="mc">
+              <h5>Hyperviseur</h5>
+              <p>Logiciel qui gère les machines virtuelles et partage les ressources matérielles.</p>
+            </div>
+
+            <div class="mc">
+              <h5>Consolidation</h5>
+              <p>Réduction du nombre de serveurs physiques en regroupant plusieurs services sur une même machine.</p>
+            </div>
+
+            <div class="mc">
+              <h5>Flexibilité</h5>
+              <p>Les machines virtuelles peuvent être créées, déplacées ou supprimées rapidement.</p>
+            </div>
+
+            <div class="mc">
+              <h5>Optimisation</h5>
+              <p>Meilleure utilisation des ressources CPU, mémoire et stockage.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- FICHE 3 - CONCEPTION -->
+      <div class="fiche-body" id="fb3">
+        <div class="fc">
+          <h3><span style="color:var(--ch4)">●</span> Virtualisation & Consolidation</h3>
+          <div class="schema">
+            <svg viewBox="0 0 520 160" xmlns="http://www.w3.org/2000/svg" style="font-family:Segoe UI,sans-serif">
+              <rect width="520" height="160" rx="8" fill="#161b27"/>
+
+              <text x="90" y="18" text-anchor="middle" font-size="11" fill="#ef4444">AVANT</text>
+              <rect x="15" y="28" width="60" height="70" rx="4" fill="#1e2535" stroke="#2a3349" stroke-width="1"/>
+              <text x="45" y="57" text-anchor="middle" font-size="8" fill="#6b7a99">Serveur 1</text>
+              <rect x="22" y="65" width="46" height="14" rx="2" fill="#2a3349"/>
+              <text x="45" y="76" text-anchor="middle" font-size="8" fill="#5b9cf6">App A</text>
+              <text x="45" y="106" text-anchor="middle" font-size="8" fill="#ef4444">~15%</text>
+
+              <rect x="85" y="28" width="60" height="70" rx="4" fill="#1e2535" stroke="#2a3349" stroke-width="1"/>
+              <text x="115" y="57" text-anchor="middle" font-size="8" fill="#6b7a99">Serveur 2</text>
+              <rect x="92" y="65" width="46" height="14" rx="2" fill="#2a3449"/>
+              <text x="115" y="76" text-anchor="middle" font-size="8" fill="#a78bfa">App B</text>
+              <text x="115" y="106" text-anchor="middle" font-size="8" fill="#ef4444">~10%</text>
+
+              <rect x="155" y="28" width="60" height="70" rx="4" fill="#1e2535" stroke="#2a3349" stroke-width="1"/>
+              <text x="185" y="57" text-anchor="middle" font-size="8" fill="#6b7a99">Serveur 3</text>
+              <rect x="162" y="65" width="46" height="14" rx="2" fill="#2a3349"/>
+              <text x="185" y="76" text-anchor="middle" font-size="8" fill="#34d399">App C</text>
+              <text x="185" y="106" text-anchor="middle" font-size="8" fill="#ef4444">~20%</text>
+
+              <text x="90" y="122" text-anchor="middle" font-size="9" fill="#ef4444">Ressources gaspillées !</text>
+              <text x="255" y="80" text-anchor="middle" font-size="22" fill="#fb923c">→</text>
+
+              <text x="400" y="18" text-anchor="middle" font-size="11" fill="#22c55e">APRÈS virtualisation</text>
+              <rect x="285" y="28" width="220" height="120" rx="6" fill="#1e2535" stroke="#fb923c" stroke-width="1.5"/>
+              <text x="395" y="48" text-anchor="middle" font-size="10" fill="#fcd7aa" font-weight="700">Serveur physique</text>
+              <rect x="295" y="55" width="195" height="22" rx="3" fill="#2a3349" stroke="#a78bfa" stroke-width="1"/>
+              <text x="392" y="70" text-anchor="middle" font-size="10" fill="#c4b5fd">Hyperviseur (VMware ESXi / Hyper-V / KVM)</text>
+              <rect x="295" y="84" width="58" height="50" rx="3" fill="#16213a" stroke="#5b9cf6" stroke-width="1"/>
+              <text x="324" y="103" text-anchor="middle" font-size="8" fill="#6b7a99">VM 1</text>
+              <text x="324" y="116" text-anchor="middle" font-size="8" fill="#5b9cf6">App A</text>
+              <rect x="361" y="84" width="58" height="50" rx="3" fill="#16213a" stroke="#a78bfa" stroke-width="1"/>
+              <text x="390" y="103" text-anchor="middle" font-size="8" fill="#6b7a99">VM 2</text>
+              <text x="390" y="116" text-anchor="middle" font-size="8" fill="#a78bfa">App B</text>
+              <rect x="427" y="84" width="58" height="50" rx="3" fill="#16213a" stroke="#34d399" stroke-width="1"/>
+              <text x="456" y="103" text-anchor="middle" font-size="8" fill="#6b7a99">VM 3</text>
+              <text x="456" y="116" text-anchor="middle" font-size="8" fill="#34d399">App C</text>
+              <text x="395" y="142" text-anchor="middle" font-size="9" fill="#22c55e">✓ Ressources optimisées</text>
+            </svg>
+            <div class="schema-cap">Consolidation par virtualisation : avant/après</div>
+          </div>
+
+          <div class="g2">
+            <div class="mc">
+              <h5 style="color:var(--ch4)">Scale Up (vertical)</h5>
+              <p>Augmenter la puissance d'un serveur existant : plus de RAM, CPU, stockage.</p>
+            </div>
+            <div class="mc">
+              <h5 style="color:var(--ch4)">Scale Out (horizontal)</h5>
+              <p>Ajouter de nouveaux serveurs pour répartir la charge. Plus flexible.</p>
+            </div>
+          </div>
+
+          <div class="mc" style="margin-top:10px">
+            <h5 style="color:var(--purple)">Élasticité (Cloud)</h5>
+            <p>Augmenter OU diminuer automatiquement les ressources selon la demande. Principe central du cloud computing.</p>
+          </div>
+        </div>
+
+        <div class="fc">
+          <h3><span style="color:var(--ch4)">●</span> Classification Tier</h3>
+          <div class="g4">
+            <div class="tier-item">
+              <div class="tier-num" style="color:var(--muted)">T1</div>
+              <p>1 chemin, aucune redondance, dispo limitée</p>
+            </div>
+            <div class="tier-item">
+              <div class="tier-num" style="color:var(--green)">T2</div>
+              <p>Certains composants redondants, meilleure fiabilité</p>
+            </div>
+            <div class="tier-item">
+              <div class="tier-num" style="color:var(--accent)">T3</div>
+              <p>Chemins multiples, maintenance sans interruption</p>
+            </div>
+            <div class="tier-item">
+              <div class="tier-num" style="color:var(--ch6)">T4</div>
+              <p>Tolérant aux pannes, redondance complète, dispo max</p>
+            </div>
+          </div>
+          <p style="margin-top:10px;font-size:12.5px;color:var(--muted2)">Plus le Tier est élevé → plus la disponibilité est élevée → plus le coût est important.</p>
+        </div>
+
+        <div class="fc">
+          <h3><span style="color:var(--ch4)">●</span> PUE — Power Usage Effectiveness</h3>
+          <div class="hl-box hl-orange" style="font-size:16px;text-align:center;font-weight:700">
+            PUE = Énergie totale du DC / Énergie utilisée par les équipements IT
+          </div>
+          <ul style="margin-top:10px">
+            <li>PUE = <strong>1.0</strong> → parfait (toute l'énergie va aux serveurs)</li>
+            <li>PUE = <strong>1.5</strong> → bon (50% de plus pour le refroidissement)</li>
+            <li>PUE = <strong>2.0</strong> → pour 1W serveurs, 1W perdu en refroidissement</li>
+          </ul>
+          <h4>Techniques d'optimisation</h4>
+          <ul>
+            <li>Hot aisle / cold aisle + confinement des allées</li>
+            <li>Refroidissement liquide pour hautes densités</li>
+            <li>Free cooling (air extérieur naturellement froid)</li>
+          </ul>
+        </div>
+
+        <div class="fc">
+          <h3><span style="color:var(--ch4)">●</span> Redondance des infrastructures</h3>
+
+          <p>La redondance consiste à dupliquer certains composants afin d'éviter une interruption de service en cas de panne.</p>
+
+          <div class="g2">
+            <div class="mc">
+              <h5>N+1</h5>
+              <p>Un composant supplémentaire est ajouté en secours.</p>
+            </div>
+
+            <div class="mc">
+              <h5>2N</h5>
+              <p>Deux infrastructures complètes indépendantes.</p>
+            </div>
+
+            <div class="mc">
+              <h5>2N+1</h5>
+              <p>Double infrastructure avec un composant supplémentaire.</p>
+            </div>
+
+            <div class="mc">
+              <h5>Objectif</h5>
+              <p>Éviter les SPOF (Single Point Of Failure).</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="fc">
+          <h3><span style="color:var(--ch4)">●</span> Software Defined Data Center (SDDC)</h3>
+
+          <p>Dans un data center moderne, l'infrastructure est contrôlée par logiciel.</p>
+
+          <div class="g2">
+            <div class="mc">
+              <h5>Compute virtualisé</h5>
+              <p>Serveurs virtualisés via hyperviseurs.</p>
+            </div>
+
+            <div class="mc">
+              <h5>Stockage défini par logiciel</h5>
+              <p>SDS (Software Defined Storage).</p>
+            </div>
+
+            <div class="mc">
+              <h5>Réseau défini par logiciel</h5>
+              <p>SDN (Software Defined Networking).</p>
+            </div>
+
+            <div class="mc">
+              <h5>Automatisation</h5>
+              <p>Provisioning et gestion automatisée des ressources.</p>
+            </div>
+          </div>
+
+          <p style="margin-top:10px;font-size:12.5px;color:var(--muted2)">
+            L'objectif est de rendre l'infrastructure programmable et flexible.
+          </p>
+        </div>
+
+        <div class="fc">
+          <h3><span style="color:var(--ch4)">●</span> Infrastructure convergée et hyperconvergée</h3>
+
+          <div class="g2">
+            <div class="mc">
+              <h5>Infrastructure convergée</h5>
+              <p>Serveurs, stockage et réseau intégrés dans une solution préconfigurée.</p>
+            </div>
+
+            <div class="mc">
+              <h5>Hyperconvergence (HCI)</h5>
+              <p>Le stockage et le réseau sont gérés par logiciel sur les serveurs.</p>
+            </div>
+
+            <div class="mc">
+              <h5>Avantages</h5>
+              <p>Déploiement rapide, gestion simplifiée.</p>
+            </div>
+
+            <div class="mc">
+              <h5>Utilisation</h5>
+              <p>Très courant dans les infrastructures cloud et virtualisées.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- FICHE 4 - CONTINUITÉ -->
+      <div class="fiche-body" id="fb4">
+        <div class="fc">
+          <h3><span style="color:var(--ch5)">●</span> Disponibilité de l'information</h3>
+
+          <p>La continuité d'activité vise à maintenir la <strong>disponibilité de l'information</strong>. Cette disponibilité peut être évaluée à partir du temps de fonctionnement et du temps d'arrêt.</p>
+
+          <div class="hl-box hl-orange" style="text-align:center;font-weight:700">
+            IA = uptime / (uptime + downtime)
+          </div>
+
+          <div class="hl-box hl-blue" style="text-align:center;font-weight:700">
+            IA = MTBF / (MTBF + MTTR)
+          </div>
+
+          <h4>Causes possibles d'indisponibilité</h4>
+          <ul>
+            <li>Crash applicatif ou bug logiciel</li>
+            <li>Perte ou corruption de données</li>
+            <li>Erreur humaine</li>
+            <li>Panne d'un composant de l'infrastructure IT</li>
+            <li>Incident sur le site ou le datacenter (énergie, environnement...)</li>
+            <li>Incident lors d'une mise à jour</li>
+          </ul>
+
+          <p style="margin-top:10px;font-size:12.5px;color:var(--muted2)">
+            Le cours distingue aussi les <strong>indisponibilités planifiées</strong> (maintenance, mise à jour) et les <strong>indisponibilités non planifiées</strong> (pannes, incidents).
+          </p>
+        </div>
+
+        <div class="fc">
+          <h3><span style="color:var(--ch5)">●</span> Les 4 Métriques Clés</h3>
+          <div class="schema">
+            <svg viewBox="0 0 500 130" xmlns="http://www.w3.org/2000/svg" style="font-family:Segoe UI,sans-serif">
+              <rect width="500" height="130" rx="8" fill="#161b27"/>
+              <line x1="40" y1="65" x2="460" y2="65" stroke="#2a3349" stroke-width="1.5"/>
+
+              <line x1="150" y1="40" x2="150" y2="90" stroke="#ef4444" stroke-width="2" stroke-dasharray="4,2"/>
+              <text x="150" y="32" text-anchor="middle" font-size="10" fill="#ef4444" font-weight="700">INCIDENT</text>
+
+              <line x1="380" y1="40" x2="380" y2="90" stroke="#22c55e" stroke-width="2" stroke-dasharray="4,2"/>
+              <text x="380" y="32" text-anchor="middle" font-size="10" fill="#22c55e" font-weight="700">RESTAURÉ</text>
+
+              <line x1="150" y1="80" x2="380" y2="80" stroke="#f472b6" stroke-width="1.5"/>
+              <line x1="150" y1="75" x2="150" y2="85" stroke="#f472b6" stroke-width="1.5"/>
+              <line x1="380" y1="75" x2="380" y2="85" stroke="#f472b6" stroke-width="1.5"/>
+              <text x="265" y="96" text-anchor="middle" font-size="10" fill="#f472b6" font-weight="700">← RTO →</text>
+
+              <line x1="60" y1="50" x2="150" y2="50" stroke="#fb923c" stroke-width="1.5"/>
+              <line x1="60" y1="45" x2="60" y2="55" stroke="#fb923c" stroke-width="1.5"/>
+              <line x1="150" y1="45" x2="150" y2="55" stroke="#fb923c" stroke-width="1.5"/>
+              <text x="105" y="43" text-anchor="middle" font-size="9.5" fill="#fb923c" font-weight="700">← RPO →</text>
+
+              <text x="60" y="72" text-anchor="middle" font-size="9" fill="#6b7a99">Dern.</text>
+              <text x="60" y="82" text-anchor="middle" font-size="9" fill="#6b7a99">sauveg.</text>
+              <text x="250" y="120" text-anchor="middle" font-size="9" fill="#6b7a99">MTBF = temps moyen ENTRE pannes | MTTR = temps moyen DE réparation</text>
+            </svg>
+            <div class="schema-cap">Représentation des métriques RTO, RPO sur la timeline d'un incident</div>
+          </div>
+
+          <div class="g2">
+            <div class="mc">
+              <h5 style="color:var(--ch5)">RTO — Recovery Time Objective</h5>
+              <p>Temps <strong>maximum acceptable</strong> pour restaurer un service. <em>Ex : RTO = 2h → service remis en route en &lt; 2h.</em></p>
+            </div>
+            <div class="mc">
+              <h5 style="color:var(--ch5)">RPO — Recovery Point Objective</h5>
+              <p>Quantité <strong>maximale de données</strong> acceptée comme perdue. <em>Ex : RPO = 15 min → perte max de 15 min de données.</em></p>
+            </div>
+            <div class="mc">
+              <h5 style="color:var(--accent)">MTBF</h5>
+              <p>Mean Time Between Failures : temps moyen entre deux pannes. Plus élevé = système plus fiable.</p>
+            </div>
+            <div class="mc">
+              <h5 style="color:var(--accent)">MTTR</h5>
+              <p>Mean Time To Repair : temps moyen de réparation. Plus court = équipe plus efficace.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="fc">
+          <h3><span style="color:var(--ch5)">●</span> Exemple concret de RPO / RTO</h3>
+
+          <p>Supposons qu'un sinistre soit détecté à <strong>10h</strong>.</p>
+
+          <ul>
+            <li>Si l'application a un <strong>RPO de 24h</strong>, on peut revenir à l'état de la dernière sauvegarde de <strong>minuit</strong>.</li>
+            <li>On perd alors les données produites entre <strong>minuit et 10h</strong>, soit <strong>10 heures de travail</strong>.</li>
+            <li>Si le <strong>RTO est de 2h</strong>, la plateforme redevient disponible à <strong>12h</strong>.</li>
+          </ul>
+
+          <div class="hl-box hl-orange">
+            <strong>Conséquence :</strong><br>
+            Plus les <strong>RPO</strong> et <strong>RTO</strong> sont faibles, plus la solution de continuité / reprise coûte cher.
+          </div>
+        </div>
+
+        <div class="fc">
+          <h3><span style="color:var(--ch5)">●</span> PCA vs PRA</h3>
+          <div class="g2">
+            <div class="mc" style="border-color:rgba(244,114,182,.4)">
+              <h5 style="color:var(--ch5)">PCA — Plan de Continuité d'Activité</h5>
+              <p>Maintient les activités critiques <strong>PENDANT</strong> l'incident. Procédures d'urgence, moyens techniques de secours.</p>
+            </div>
+            <div class="mc" style="border-color:rgba(251,146,60,.4)">
+              <h5 style="color:var(--ch4)">PRA — Plan de Reprise d'Activité</h5>
+              <p>Restaure les systèmes <strong>APRÈS</strong> une interruption complète. Étapes de restauration, priorités de redémarrage.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="fc">
+          <h3><span style="color:var(--ch5)">●</span> Sites de Secours</h3>
+          <div class="schema">
+            <svg viewBox="0 0 500 100" xmlns="http://www.w3.org/2000/svg" style="font-family:Segoe UI,sans-serif">
+              <rect width="500" height="100" rx="8" fill="#161b27"/>
+              <rect x="15" y="15" width="145" height="70" rx="6" fill="#1e2535" stroke="#6b7a99" stroke-width="1.2"/>
+              <text x="87" y="35" text-anchor="middle" font-size="11" fill="#9ca3af" font-weight="700">❄️ Cold Site</text>
+              <text x="87" y="52" text-anchor="middle" font-size="9.5" fill="#6b7a99">Infrastructure minimale</text>
+              <text x="87" y="64" text-anchor="middle" font-size="9" fill="#6b7a99">Délai de reprise long</text>
+              <text x="87" y="78" text-anchor="middle" font-size="9" fill="#22c55e">€ Le moins cher</text>
+
+              <rect x="178" y="15" width="145" height="70" rx="6" fill="#1e2535" stroke="#f59e0b" stroke-width="1.2"/>
+              <text x="250" y="35" text-anchor="middle" font-size="11" fill="#fde68a" font-weight="700">🌡️ Warm Site</text>
+              <text x="250" y="52" text-anchor="middle" font-size="9.5" fill="#fcd7aa">Équipements partiels</text>
+              <text x="250" y="64" text-anchor="middle" font-size="9" fill="#fcd7aa">Délai de reprise moyen</text>
+              <text x="250" y="78" text-anchor="middle" font-size="9" fill="#fbbf24">€€ Compromis</text>
+
+              <rect x="341" y="15" width="145" height="70" rx="6" fill="#1e2535" stroke="#ef4444" stroke-width="1.5"/>
+              <text x="413" y="35" text-anchor="middle" font-size="11" fill="#fca5a5" font-weight="700">🔥 Hot Site</text>
+              <text x="413" y="52" text-anchor="middle" font-size="9.5" fill="#fca5a5">Infrastructure complète</text>
+              <text x="413" y="64" text-anchor="middle" font-size="9" fill="#fca5a5">Basculement très rapide</text>
+              <text x="413" y="78" text-anchor="middle" font-size="9" fill="#ef4444">€€€ Le plus cher</text>
+            </svg>
+            <div class="schema-cap">Comparaison des types de sites de secours</div>
+          </div>
+          <ul>
+            <li><strong>Risques techniques</strong> — Panne matérielle, réseau, électrique, logicielle</li>
+            <li><strong>Risques humains</strong> — Erreurs de configuration, mauvaise manipulation, sabotage</li>
+            <li><strong>Risques externes</strong> — Incendie, inondation, catastrophe naturelle, cyberattaque</li>
+          </ul>
+        </div>
+
+        <div class="fc">
+          <h3><span style="color:var(--ch5)">●</span> Cycle de vie de la continuité d'activité</h3>
+
+          <div class="schema">
+            <svg viewBox="0 0 560 120" xmlns="http://www.w3.org/2000/svg" style="font-family:Segoe UI,sans-serif">
+              <rect width="560" height="120" rx="8" fill="#161b27"/>
+
+              <rect x="15" y="35" width="90" height="40" rx="6" fill="#1e2535" stroke="#f472b6" stroke-width="1.2"/>
+              <text x="60" y="50" text-anchor="middle" font-size="10" fill="#f9a8d4" font-weight="700">Objectifs</text>
+              <text x="60" y="64" text-anchor="middle" font-size="8" fill="#6b7a99">besoins / budget</text>
+
+              <text x="115" y="58" text-anchor="middle" font-size="16" fill="#2a3349">→</text>
+
+              <rect x="125" y="35" width="90" height="40" rx="6" fill="#1e2535" stroke="#5b9cf6" stroke-width="1.2"/>
+              <text x="170" y="50" text-anchor="middle" font-size="10" fill="#a5c0f5" font-weight="700">Analyse</text>
+              <text x="170" y="64" text-anchor="middle" font-size="8" fill="#6b7a99">impacts / risques</text>
+
+              <text x="225" y="58" text-anchor="middle" font-size="16" fill="#2a3349">→</text>
+
+              <rect x="235" y="35" width="90" height="40" rx="6" fill="#1e2535" stroke="#34d399" stroke-width="1.2"/>
+              <text x="280" y="50" text-anchor="middle" font-size="10" fill="#86efac" font-weight="700">Design</text>
+              <text x="280" y="64" text-anchor="middle" font-size="8" fill="#6b7a99">stratégies / procédures</text>
+
+              <text x="335" y="58" text-anchor="middle" font-size="16" fill="#2a3349">→</text>
+
+              <rect x="345" y="35" width="90" height="40" rx="6" fill="#1e2535" stroke="#fb923c" stroke-width="1.2"/>
+              <text x="390" y="50" text-anchor="middle" font-size="10" fill="#fcd7aa" font-weight="700">Implémentation</text>
+              <text x="390" y="64" text-anchor="middle" font-size="8" fill="#6b7a99">mise en place</text>
+
+              <text x="445" y="58" text-anchor="middle" font-size="16" fill="#2a3349">→</text>
+
+              <rect x="455" y="35" width="90" height="40" rx="6" fill="#1e2535" stroke="#fbbf24" stroke-width="1.2"/>
+              <text x="500" y="50" text-anchor="middle" font-size="9.5" fill="#fde68a" font-weight="700">Tests / Maint.</text>
+              <text x="500" y="64" text-anchor="middle" font-size="8" fill="#6b7a99">formation / MAJ</text>
+            </svg>
+            <div class="schema-cap">Cycle de vie de la continuité d'activité</div>
+          </div>
+
+          <div class="g2">
+            <div class="mc">
+              <h5>1. Objectifs</h5>
+              <p>Déterminer les besoins, le périmètre, le budget et les règles de continuité d'activité.</p>
+            </div>
+            <div class="mc">
+              <h5>2. Analyse</h5>
+              <p>Étudier les dépendances, les impacts métier, les risques et la criticité des applications.</p>
+            </div>
+            <div class="mc">
+              <h5>3. Design</h5>
+              <p>Définir les équipes, les procédures d'urgence, les stratégies de protection et de reprise.</p>
+            </div>
+            <div class="mc">
+              <h5>4. Implémentation</h5>
+              <p>Mettre en place sauvegardes, réplications, redondances et sites de secours.</p>
+            </div>
+            <div class="mc" style="grid-column:1 / -1">
+              <h5>5. Tests, maintenance et formation</h5>
+              <p>Former les équipes, tester les plans, évaluer les résultats et mettre à jour les procédures.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="fc">
+          <h3><span style="color:var(--ch5)">●</span> Disaster Recovery</h3>
+
+          <p>Dans le pire des cas, on considère que l'infrastructure principale est <strong>sinistrée</strong>. Il faut alors relancer l'activité sur une <strong>autre infrastructure</strong>, souvent un deuxième site ou un autre datacenter.</p>
+
+          <div class="g2">
+            <div class="mc">
+              <h5>DRP / PRA</h5>
+              <p>Le Disaster Recovery Plan regroupe l'ensemble des actions et procédures nécessaires pour redémarrer l'activité après sinistre.</p>
+            </div>
+            <div class="mc">
+              <h5>Site de secours</h5>
+              <p>Les données sont restaurées sur une infrastructure de secours, parfois dite 'dormante'.</p>
+            </div>
+            <div class="mc">
+              <h5>Cohérence des données</h5>
+              <p>Il faut restaurer les données à partir d'un <strong>point de consistance commun</strong> pour éviter les incohérences entre applications.</p>
+            </div>
+            <div class="mc">
+              <h5>DRaaS</h5>
+              <p>Disaster Recovery as a Service : solution de reprise d'activité fournie à la demande par un prestataire cloud.</p>
+            </div>
+          </div>
+
+          <div class="hl-box hl-yellow">
+            <strong>À retenir :</strong><br>
+            Les procédures de DR sont lourdes, mobilisent plusieurs équipes et doivent être <strong>testées régulièrement</strong>.
+          </div>
+        </div>
+
+        <div class="fc">
+          <h3><span style="color:var(--ch5)">●</span> Criticité des applications</h3>
+
+          <p>Toutes les applications n'ont pas la même importance métier. Elles n'auront donc pas forcément les mêmes exigences de continuité.</p>
+
+          <div class="g2">
+            <div class="mc">
+              <h5>Application critique</h5>
+              <p>RTO et RPO très faibles, coût de protection élevé, exigence de redondance forte.</p>
+            </div>
+            <div class="mc">
+              <h5>Application non critique</h5>
+              <p>RTO et RPO plus souples, stratégie de reprise plus simple et moins coûteuse.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- FICHE 5 - SAUVEGARDES -->
+      <div class="fiche-body" id="fb5">
+        <div class="fc">
+          <h3><span style="color:var(--ch6)">●</span> Sauvegardes et restauration</h3>
+
+          <p>La sauvegarde consiste à <strong>copier les données</strong> pour pouvoir les restaurer après incident, erreur humaine, corruption ou panne. L'enjeu principal n'est pas seulement de sauvegarder, mais de pouvoir <strong>restaurer correctement et rapidement</strong>.</p>
+
+          <div class="hl-box hl-blue">
+            <strong>Idée clé :</strong><br>
+            Une bonne sauvegarde n'a de valeur que si la <strong>restauration</strong> est possible, cohérente et adaptée au besoin métier.
+          </div>
+
+          <div class="g2">
+            <div class="mc">
+              <h5>Objectif</h5>
+              <p>Revenir à un état exploitable des données après incident ou sinistre.</p>
+            </div>
+            <div class="mc">
+              <h5>Point d'attention</h5>
+              <p>Le temps de sauvegarde peut être long, donc il faut garantir la cohérence des données sauvegardées.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="fc">
+          <h3><span style="color:var(--ch6)">●</span> Cohérence des sauvegardes</h3>
+
+          <p>Lorsqu'une sauvegarde dure longtemps, il faut s'assurer que les données restent <strong>cohérentes</strong> entre le début et la fin de l'opération.</p>
+
+          <div class="g2">
+            <div class="mc">
+              <h5 style="color:var(--ch6)">Sauvegarde à chaud</h5>
+              <p>L'application continue à fonctionner pendant la sauvegarde. C'est pratique, mais il peut y avoir des <strong>incohérences</strong> si les données changent rapidement.</p>
+            </div>
+            <div class="mc">
+              <h5 style="color:var(--purple)">Sauvegarde à froid</h5>
+              <p>L'application est arrêtée, mise en pause, ou on capture un <strong>dump / snapshot</strong> à un instant t. Cette méthode est mieux adaptée aux systèmes très dynamiques comme les <strong>bases de données</strong>.</p>
+            </div>
+          </div>
+
+          <p style="margin-top:10px;font-size:12.5px;color:var(--muted2)">
+            Des agents applicatifs permettent aussi de faire des snapshots cohérents pendant que l'application tourne.
+          </p>
+        </div>
+
+        <div class="fc">
+          <h3><span style="color:var(--ch6)">●</span> Types de Sauvegardes</h3>
+          <div class="schema">
+            <svg viewBox="0 0 500 180" xmlns="http://www.w3.org/2000/svg" style="font-family:Segoe UI,sans-serif">
+              <rect width="500" height="180" rx="8" fill="#161b27"/>
+              <text x="250" y="18" text-anchor="middle" font-size="10" fill="#6b7a99">Semaine de sauvegardes — Comparaison</text>
+
+              <text x="60" y="35" text-anchor="middle" font-size="9" fill="#6b7a99">Lun</text>
+              <text x="130" y="35" text-anchor="middle" font-size="9" fill="#6b7a99">Mar</text>
+              <text x="200" y="35" text-anchor="middle" font-size="9" fill="#6b7a99">Mer</text>
+              <text x="270" y="35" text-anchor="middle" font-size="9" fill="#6b7a99">Jeu</text>
+              <text x="340" y="35" text-anchor="middle" font-size="9" fill="#6b7a99">Ven</text>
+              <text x="410" y="35" text-anchor="middle" font-size="9" fill="#6b7a99">Sam</text>
+
+              <text x="15" y="58" font-size="9.5" fill="#fbbf24" font-weight="700">Complète</text>
+              <rect x="40" y="44" width="40" height="22" rx="3" fill="#fbbf24" opacity=".7"/>
+              <text x="60" y="59" text-anchor="middle" font-size="8" fill="#0d1117">FULL</text>
+              <rect x="110" y="44" width="40" height="22" rx="3" fill="#fbbf24" opacity=".7"/>
+              <text x="130" y="59" text-anchor="middle" font-size="8" fill="#0d1117">FULL</text>
+              <rect x="180" y="44" width="40" height="22" rx="3" fill="#fbbf24" opacity=".7"/>
+              <rect x="250" y="44" width="40" height="22" rx="3" fill="#fbbf24" opacity=".7"/>
+              <rect x="320" y="44" width="40" height="22" rx="3" fill="#fbbf24" opacity=".7"/>
+              <rect x="390" y="44" width="40" height="22" rx="3" fill="#fbbf24" opacity=".7"/>
+              <text x="460" y="59" font-size="9" fill="#fbbf24">Gros volume</text>
+
+              <text x="15" y="98" font-size="9.5" fill="#5b9cf6" font-weight="700">Incrémentale</text>
+              <rect x="40" y="80" width="40" height="22" rx="3" fill="#fbbf24" opacity=".7"/>
+              <text x="60" y="95" text-anchor="middle" font-size="8" fill="#0d1117">FULL</text>
+              <rect x="110" y="80" width="40" height="22" rx="3" fill="#5b9cf6" opacity=".6"/>
+              <text x="130" y="95" text-anchor="middle" font-size="8" fill="#fff">Δ1</text>
+              <rect x="180" y="80" width="40" height="22" rx="3" fill="#5b9cf6" opacity=".5"/>
+              <text x="200" y="95" text-anchor="middle" font-size="8" fill="#fff">Δ2</text>
+              <rect x="250" y="80" width="40" height="22" rx="3" fill="#5b9cf6" opacity=".4"/>
+              <text x="270" y="95" text-anchor="middle" font-size="8" fill="#fff">Δ3</text>
+              <rect x="320" y="80" width="40" height="22" rx="3" fill="#5b9cf6" opacity=".4"/>
+              <text x="340" y="95" text-anchor="middle" font-size="8" fill="#fff">Δ4</text>
+              <rect x="390" y="80" width="40" height="22" rx="3" fill="#5b9cf6" opacity=".4"/>
+              <text x="410" y="95" text-anchor="middle" font-size="8" fill="#fff">Δ5</text>
+              <text x="458" y="95" font-size="9" fill="#5b9cf6">Rapide/léger</text>
+
+              <text x="15" y="138" font-size="9.5" fill="#a78bfa" font-weight="700">Différentielle</text>
+              <rect x="40" y="120" width="40" height="22" rx="3" fill="#fbbf24" opacity=".7"/>
+              <text x="60" y="135" text-anchor="middle" font-size="8" fill="#0d1117">FULL</text>
+              <rect x="110" y="120" width="40" height="22" rx="3" fill="#a78bfa" opacity=".5"/>
+              <text x="130" y="135" text-anchor="middle" font-size="8" fill="#fff">Δ1</text>
+              <rect x="180" y="120" width="40" height="22" rx="3" fill="#a78bfa" opacity=".55"/>
+              <text x="200" y="135" text-anchor="middle" font-size="8" fill="#fff">Δ1+2</text>
+              <rect x="250" y="120" width="40" height="22" rx="3" fill="#a78bfa" opacity=".6"/>
+              <text x="270" y="135" text-anchor="middle" font-size="8" fill="#fff">1+2+3</text>
+              <rect x="320" y="120" width="40" height="22" rx="3" fill="#a78bfa" opacity=".65"/>
+              <rect x="390" y="120" width="40" height="22" rx="3" fill="#a78bfa" opacity=".7"/>
+              <text x="455" y="135" font-size="9" fill="#a78bfa">Croissant</text>
+
+              <text x="250" y="164" text-anchor="middle" font-size="9" fill="#6b7a99">Restauration : Complète = 1 fichier | Incrémentale = FULL+tous Δ | Différentielle = FULL+dernier Δ</text>
+            </svg>
+            <div class="schema-cap">Comparaison des 3 types de sauvegardes sur une semaine</div>
+          </div>
+
+          <div class="hl-box hl-blue">
+            <strong>Granularité :</strong><br>
+            On ne sauvegarde pas forcément tout tous les jours. La stratégie dépend de la volumétrie, de la durée de conservation et des besoins contractuels.
+          </div>
+
+          <div class="mc" style="margin-top:10px">
+            <h5 style="color:var(--accent)">Sauvegarde synthétique</h5>
+            <p>Technique qui reconstitue une sauvegarde full à partir de plusieurs incréments, afin de simplifier la restauration.</p>
+          </div>
+
+          <div class="hl-box hl-yellow">
+            <strong>⭐ Règle 3-2-1 :</strong> <strong>3</strong> copies des données, sur <strong>2</strong> types de supports différents, dont <strong>1</strong> copie hors site.
+          </div>
+        </div>
+
+        <div class="fc">
+          <h3><span style="color:var(--ch6)">●</span> Architecture d'une solution de sauvegarde</h3>
+
+          <div class="g2">
+            <div class="mc">
+              <h5>Client de sauvegarde</h5>
+              <p>Collecte les données à sauvegarder et les envoie au serveur de sauvegarde ou au stockage associé.</p>
+            </div>
+            <div class="mc">
+              <h5>Serveur de sauvegarde</h5>
+              <p>Gère le catalogue, les métadonnées et l'orchestration des opérations de sauvegarde et restauration.</p>
+            </div>
+            <div class="mc">
+              <h5>Noeud de stockage</h5>
+              <p>Stocke effectivement les données sauvegardées sur une cible de backup.</p>
+            </div>
+            <div class="mc">
+              <h5>Backup target</h5>
+              <p>Support final de stockage : bandes, disques ou librairie virtuelle.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="fc">
+          <h3><span style="color:var(--ch6)">●</span> Méthodes de sauvegarde</h3>
+
+          <div class="g2">
+            <div class="mc">
+              <h5>Sauvegarde niveau fichier</h5>
+              <p>Basée sur un agent installé dans l'OS. On sauvegarde les fichiers directement.</p>
+            </div>
+            <div class="mc">
+              <h5>Sauvegarde par image</h5>
+              <p>On sauvegarde un snapshot de disque ou de VM. Cela permet souvent de restaurer rapidement une machine complète.</p>
+            </div>
+            <div class="mc">
+              <h5>Restauration granulaire</h5>
+              <p>Certains outils peuvent restaurer soit la VM entière, soit seulement quelques fichiers à l'intérieur.</p>
+            </div>
+            <div class="mc">
+              <h5>Change Block Tracking</h5>
+              <p>Permet d'identifier uniquement les blocs modifiés pour limiter les données à sauvegarder ou à restaurer.</p>
+            </div>
+            <div class="mc" style="grid-column:1 / -1">
+              <h5>Snapshot côté stockage</h5>
+              <p>Le système de stockage prend un snapshot des volumes présentés aux serveurs, puis le copie vers le stockage de sauvegarde.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="fc">
+          <h3><span style="color:var(--ch6)">●</span> Réplication & Cycle de vie</h3>
+
+          <div class="g2">
+            <div class="mc">
+              <h5 style="color:var(--green)">Réplication Synchrone</h5>
+              <p>Copie en temps réel. Zéro perte de données. Réseau rapide requis, peut augmenter la latence (attente de confirmation).</p>
+            </div>
+            <div class="mc">
+              <h5 style="color:var(--ch6)">Réplication Asynchrone</h5>
+              <p>Copie avec léger délai. Meilleures performances. Risque de perdre les données les plus récentes en cas de panne.</p>
+            </div>
+          </div>
+
+          <h4>Cycle de vie des données</h4>
+          <div class="flow-row">
+            <div class="flow-pill" style="background:rgba(91,156,246,.15);border:1px solid rgba(91,156,246,.3);color:var(--accent)">Création</div>
+            <span class="flow-arrow">→</span>
+            <div class="flow-pill" style="background:rgba(34,197,94,.15);border:1px solid rgba(34,197,94,.3);color:var(--green)">Utilisation</div>
+            <span class="flow-arrow">→</span>
+            <div class="flow-pill" style="background:rgba(251,191,36,.15);border:1px solid rgba(251,191,36,.3);color:var(--ch6)">Sauvegarde</div>
+            <span class="flow-arrow">→</span>
+            <div class="flow-pill" style="background:rgba(167,139,250,.15);border:1px solid rgba(167,139,250,.3);color:var(--purple)">Archivage</div>
+            <span class="flow-arrow">→</span>
+            <div class="flow-pill" style="background:rgba(239,68,68,.15);border:1px solid rgba(239,68,68,.3);color:var(--red)">Suppression</div>
+          </div>
+        </div>
+
+        <div class="fc">
+          <h3><span style="color:var(--ch6)">●</span> Cibles de sauvegarde</h3>
+
+          <div class="g2">
+            <div class="mc">
+              <h5>Librairie à bandes</h5>
+              <p>Grande durée de vie, bonne externalisation, bien adaptée à l'archivage et à la conservation longue durée.</p>
+            </div>
+            <div class="mc">
+              <h5>Baie de disques</h5>
+              <p>Restauration plus rapide, mais moins adaptée à l'externalisation physique.</p>
+            </div>
+            <div class="mc" style="grid-column:1 / -1">
+              <h5>Librairie à bandes virtuelles</h5>
+              <p>Compromis entre logique de bande et infrastructure disque/virtuelle.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="fc">
+          <h3><span style="color:var(--ch6)">●</span> Sauvegarde vs Archivage vs Réplication</h3>
+          <div class="tbl">
+            <table>
+              <tr>
+                <th>Critère</th>
+                <th style="color:var(--ch6)">Sauvegarde</th>
+                <th style="color:var(--purple)">Archivage</th>
+                <th style="color:var(--green)">Réplication</th>
+              </tr>
+              <tr>
+                <td style="color:var(--muted2)">Type</td>
+                <td>Copie ponctuelle</td>
+                <td>Conservation long terme</td>
+                <td>Copie continue</td>
+              </tr>
+              <tr>
+                <td style="color:var(--muted2)">Objectif</td>
+                <td>Restaurer après incident</td>
+                <td>Données peu utilisées (légal)</td>
+                <td>Assurer la disponibilité</td>
+              </tr>
+              <tr>
+                <td style="color:var(--muted2)">Fréquence</td>
+                <td>Régulière (quotidienne...)</td>
+                <td>Unique (fin de vie)</td>
+                <td>Permanente</td>
+              </tr>
+            </table>
+          </div>
+        </div>
+
+        <div class="fc">
+          <h3><span style="color:var(--ch6)">●</span> Déduplication</h3>
+
+          <p>La déduplication consiste à <strong>repérer les blocs identiques</strong> dans les sauvegardes afin de ne conserver qu'un seul exemplaire des données redondantes.</p>
+
+          <div class="g2">
+            <div class="mc">
+              <h5>Intérêt</h5>
+              <p>Réduire la volumétrie de sauvegarde et éviter une consommation inutile de bande passante.</p>
+            </div>
+            <div class="mc">
+              <h5>Principe</h5>
+              <p>Les données sont découpées en blocs, les blocs identiques sont détectés, puis les doublons sont éliminés.</p>
+            </div>
+            <div class="mc">
+              <h5>Déduplication à la source</h5>
+              <p>Le serveur source calcule les blocs avant envoi. Cela réduit aussi le trafic réseau, mais consomme des ressources sur la machine de production.</p>
+            </div>
+            <div class="mc">
+              <h5>Déduplication à la cible</h5>
+              <p>Le serveur de sauvegarde reçoit tout puis déduplique. Moins de charge sur la production, mais pas d'économie de bande passante en amont.</p>
+            </div>
+          </div>
+
+          <div class="hl-box hl-orange">
+            <strong>Attention :</strong><br>
+            Le cours précise que la déduplication sur du stockage de production est possible, mais déconseillée à cause des risques de performances et de variations brutales de volumétrie.
+          </div>
+        </div>
+
+        <div class="fc">
+          <h3><span style="color:var(--ch6)">●</span> Backup-as-a-Service (BaaS)</h3>
+
+          <p>Quand l'infrastructure de sauvegarde est trop difficile à déployer, gérer ou redimensionner, on peut s'appuyer sur une solution de <strong>cloud de sauvegarde</strong> : on parle alors de <strong>Backup-as-a-Service</strong>.</p>
+
+          <div class="g2">
+            <div class="mc">
+              <h5>Avantages</h5>
+              <p>Sauvegarde et restauration à la demande, facturation à l'usage, souplesse de dimensionnement.</p>
+            </div>
+            <div class="mc">
+              <h5>Souplesse</h5>
+              <p>Le client peut choisir des technologies de sauvegarde adaptées à chaque machine plutôt que de dépendre d'un seul équipement interne.</p>
+            </div>
+          </div>
+
+          <div class="hl-box hl-yellow">
+            <strong>Limite :</strong><br>
+            Certains secteurs imposent des contraintes fortes de confidentialité ou d'hébergement, ce qui peut limiter l'externalisation des sauvegardes.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- QCM -->
+<div class="page" id="page-qcm" role="main">
+  <div id="qcm-area">
+    <div class="qcm-header">
+      <div class="chips">
+        <div class="chip chip-g" id="chip-g">✓ 0</div>
+        <div class="chip chip-r" id="chip-r">✗ 0</div>
+        <div class="chip chip-b" id="chip-b">— restantes</div>
+      </div>
+      <button class="btn btn-ghost btn-sm" onclick="goTo('home')">← Quitter</button>
+    </div>
+    <div class="prog-wrap" id="prog-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+      <div class="prog-fill" id="prog" style="width:0%"></div>
+    </div>
+    <div class="prog-info"><span id="prog-txt">Question 1</span><span id="prog-ch"></span></div>
+
+    <div class="qcard">
+      <div id="q-type-badge" class="q-type-badge" style="background:rgba(91,156,246,.15);color:#5b9cf6;border:1px solid rgba(91,156,246,.3)">📋 QCM</div>
+      <div class="qnum" id="qnum"></div>
+      <div class="qtext" id="qtext" role="heading" aria-level="2">Lancez un QCM depuis l'accueil.</div>
+      <div class="opts" id="opts" role="group"></div>
+      <div id="match-area" style="display:none"></div>
+      <div class="feedback" id="feedback" role="alert" aria-live="polite">
+        <div class="fbt" id="fbt"></div>
+        <div class="fbb" id="fbb"></div>
+      </div>
+      <div class="qcm-actions">
+        <div class="kbd-hint">
+          <span><kbd>1</kbd><kbd>2</kbd><kbd>3</kbd><kbd>4</kbd> / <kbd>A</kbd><kbd>B</kbd><kbd>C</kbd><kbd>D</kbd></span>
+          <span><kbd>Entrée</kbd> suivant</span>
+        </div>
+        <button class="btn btn-primary btn-next" id="btn-next" onclick="nextQ()">Suivant →</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="results-area" style="display:none">
+    <div class="res-hero">
+      <div class="res-pct" id="res-pct">0%</div>
+      <div class="res-lbl">Score final</div>
+      <div class="res-stats">
+        <div class="rs"><span class="rs-n" style="color:var(--green)" id="res-c">0</span><span class="rs-l">Pts corrects</span></div>
+        <div class="rs"><span class="rs-n" style="color:var(--red)" id="res-w">0</span><span class="rs-l">Incorrectes</span></div>
+        <div class="rs"><span class="rs-n" style="color:var(--accent)" id="res-t">0</span><span class="rs-l">Total</span></div>
+      </div>
+      <div class="mention" id="mention"></div>
+      <div class="res-btns">
+        <button class="btn btn-outline" onclick="startQCM('random',20)">↺ Nouveau QCM</button>
+        <button class="btn btn-danger" id="btn-retry-wrong" onclick="retryWrong()" style="display:none">⚡ Rejouer mes erreurs</button>
+        <button class="btn btn-success" onclick="goTo('fiches')">📚 Fiches</button>
+      </div>
+    </div>
+    <div class="block-card"><h3>📊 Score par chapitre</h3><div class="ch-scores" id="ch-scores"></div></div>
+    <div class="rev-section" id="rev-section" style="display:none">
+      <h3>✗ Révision des erreurs</h3>
+      <div id="rev-list"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+var BANK_QCM = [
+  {t:'qcm',c:'Ch.1',q:'Dans la définition étendue du datacenter, l\'infrastructure de support regroupe notamment :',o:['Uniquement les serveurs applicatifs','Les équipements garantissant énergie, HVAC, détection incendie et contrôle d\'accès','Uniquement les baies de stockage','Seulement les liens Internet'],a:1,e:'L\'infrastructure de support regroupe les systèmes assurant le bon fonctionnement global du datacenter : énergie, HVAC, détection feu/eau, contrôle d\'accès, etc.'},
+  {t:'qcm',c:'Ch.1',q:'Un datacenter \'in-source\' est :',o:['Construit dans un bâtiment appartenant à l\'entreprise','Toujours hébergé dans un cloud public','Mutualisé entre plusieurs entreprises','Réservé aux sauvegardes'],a:0,e:'Le cours distingue l\'in-source, hébergé chez l\'entreprise, et l\'out-source, géré par un tiers.'},
+  {t:'qcm',c:'Ch.1',q:'Un datacenter \'out-source\' correspond à :',o:['Une salle machine personnelle','Un datacenter géré par un tiers qui loue de l\'espace informatique','Un simple serveur NAS','Une plateforme purement logicielle'],a:1,e:'Out-source = hébergement dans un datacenter géré par un tiers.'},
+  {t:'qcm',c:'Ch.1',q:'Pourquoi une entreprise peut-elle répartir son SI sur plusieurs datacenters ?',o:['Pour augmenter le SPOF','Pour réduire la résilience','Pour améliorer disponibilité et continuité d\'activité','Pour supprimer le besoin de réseau'],a:2,e:'Répartir les services sur plusieurs datacenters améliore la disponibilité et la résilience.'},
+  {t:'qcm',c:'Ch.1',q:'Quel processus de management vise surtout à présenter les données collectées pour l\'analyse et l\'optimisation ?',o:['Monitoring','Reporting','Provisioning','Maintenance'],a:1,e:'Le reporting transforme les données du monitoring en informations exploitables.'},
+  {t:'qcm',c:'Ch.1',q:'Le planning d\'un datacenter sert principalement à :',o:['Estimer les besoins futurs et la croissance','Réparer les pannes électriques','Mesurer la température en temps réel','Configurer les VLAN'],a:0,e:'Le planning sert à anticiper la croissance et les besoins futurs en ressources.'},
+  {t:'qcm',c:'Ch.1',q:'La caractéristique EMC2 \'Security\' concerne :',o:['Uniquement la performance réseau','Les politiques et contrôles empêchant accès ou altération non autorisés','Seulement la sécurité physique','La capacité d\'extension'],a:1,e:'Security couvre les mesures empêchant accès non autorisés et altérations d\'information.'},
+  {t:'qcm',c:'Ch.1',q:'La caractéristique EMC2 \'Capacity\' peut être gérée en :',o:['Ajoutant ou réallouant des ressources','Supprimant toute redondance','Désactivant le monitoring','Réduisant l\'automatisation'],a:0,e:'La capacité peut augmenter via l\'ajout de ressources ou la réallocation de ressources existantes.'},
+  {t:'qcm',c:'Ch.1',q:'La caractéristique EMC2 \'Performance\' signifie surtout :',o:['L\'absence de sauvegarde','La capacité à répondre aux niveaux de service attendus','Le nombre de badges physiques','Le nombre de datacenters'],a:1,e:'La performance vise le respect des niveaux de service en temps de réponse, débit, etc.'},
+  {t:'qcm',c:'Ch.1',q:'La \'Manageability\' vise notamment à :',o:['Réduire les tâches manuelles par intégration et automatisation','Supprimer le besoin de sécurité','Remplacer les UPS','Éliminer les systèmes de fichiers'],a:0,e:'La manageability s\'appuie sur la supervision, l\'intégration et l\'automatisation.'},
+  {t:"qcm",c:"Ch.1",q:"Quelle est la définition d'un data center selon François Jamet ?",o:["Un système de stockage cloud décentralisé","Un réseau d'ordinateurs connectés à Internet","Une usine de production des systèmes informatiques (IT)","Un bâtiment sécurisé pour les serveurs"],a:2,e:"François Jamet définit le datacenter comme une 'usine de production des systèmes informatiques (IT)'."},
+  {t:"qcm",c:"Ch.1",q:"Quels sont les 5 processus de management d'un data center ?",o:["Reporting, Scaling, Archivage, Planning, Maintenance","Monitoring, Backup, Virtualisation, Planning, Sécurité","Audit, Backup, Supervision, Planning, Sécurité","Monitoring, Reporting, Provisioning, Planning, Maintenance"],a:3,e:"Les 5 processus : Monitoring, Reporting, Provisioning, Planning et Maintenance."},
+  {t:"qcm",c:"Ch.1",q:"Qu'est-ce que le monitoring ?",o:["Un processus de collecte d'information permanente et automatisée","L'allocation des ressources aux applications","La planification des ressources futures","La présentation des données aux managers"],a:0,e:"Le monitoring = collecte d'information permanente et automatisée sur la configuration, disponibilité, capacité et sécurité."},
+  {t:"qcm",c:"Ch.1",q:"Quelle caractéristique garantit que les données restent exactes et non corrompues ?",o:["Scalability","Availability","Manageability","Data Integrity"],a:3,e:"La Data Integrity garantit que les données sont exactes, complètes et non corrompues."},
+  {t:"qcm",c:"Ch.1",q:"La maintenance préventive, c'est :",o:["Le test des sauvegardes périodiquement","La mise à jour des logiciels après une cyberattaque","Une intervention après une panne","Des actions réalisées AVANT qu'un problème survienne"],a:3,e:"La maintenance préventive est réalisée AVANT qu'un problème survienne. La corrective intervient APRÈS."},
+  {t:"qcm",c:"Ch.1",q:"La maintenance corrective, c'est :",o:["Des actions réalisées avant qu'un problème survienne","Une intervention après une panne pour rétablir le service","Le remplacement périodique des pièces usées","La mise à jour régulière des systèmes"],a:1,e:"La maintenance corrective = intervention APRÈS une panne pour rétablir le service."},
+  {t:"qcm",c:"Ch.1",q:"Qu'est-ce que la scalabilité ?",o:["La redondance des équipements critiques","La capacité à évoluer sans interruption des services","La capacité à sécuriser les données","Le nombre maximum d'utilisateurs simultanés"],a:1,e:"La scalabilité = capacité d'évoluer (ajouter serveurs, stockage) sans interruption."},
+  {t:"qcm",c:"Ch.1",q:"Qu'est-ce que la Manageability ?",o:["La capacité à gérer un grand nombre d'utilisateurs","Facilité d'administration grâce à des outils de supervision et d'automatisation","La capacité à mesurer les performances","La gestion des accès physiques"],a:1,e:"La Manageability = outils de supervision, automatisation et gestion centralisée."},
+  {t:"qcm",c:"Ch.1",q:"Qu'est-ce que le provisioning ?",o:["La planification des achats futurs","La rédaction de rapports d'activité","La surveillance continue des équipements","Configurer, allouer et réserver les ressources nécessaires"],a:3,e:"Le provisioning = configurer, allouer et réserver les ressources."},
+  {t:"qcm",c:"Ch.1",q:"La caractéristique Availability signifie :",o:["La capacité à ajouter des ressources","La capacité à mesurer les performances","La protection contre les intrusions","Données et services accessibles quand on en a besoin"],a:3,e:"L'Availability signifie que les données et services sont accessibles quand on en a besoin."},
+  {t:"qcm",c:"Ch.1",q:"Qu'est-ce qu'un SPOF ?",o:["Un composant unique dont la panne arrête tout le système","Un protocole de sécurité réseau","Un système de sauvegarde d'urgence","Un serveur très performant"],a:0,e:"SPOF = Single Point Of Failure : composant dont la panne suffit à arrêter l'ensemble du système."},
+  {t:"qcm",c:"Ch.1",q:"Combien de caractéristiques fondamentales possède un data center ?",o:["6","5","4","7"],a:3,e:"7 caractéristiques : Availability, Security, Capacity, Scalability, Performance, Data Integrity, Manageability."},
+  {t:'qcm',c:'Ch.2',q:'Une salle blanche de datacenter est généralement :',o:['Non climatisée','Climatisée avec température et humidité contrôlées','Ouverte au public','Réservée à l\'archivage papier'],a:1,e:'Une salle blanche maintient des conditions environnementales maîtrisées et un accès restreint.'},
+  {t:'qcm',c:'Ch.2',q:'Le faux plancher en salle blanche peut servir à :',o:['Uniquement cacher les câbles','Passer des câbles et parfois faire circuler l\'air','Stocker les bandes','Fixer les racks au sol'],a:1,e:'Le faux plancher sert au passage des câbles et peut aussi être utilisé pour la ventilation.'},
+  {t:'qcm',c:'Ch.2',q:'Quel ordre de grandeur de charge un rack peut-il supporter ?',o:['50 kg','200 kg','Environ 1 tonne','10 tonnes'],a:2,e:'Le cours indique qu\'un rack peut supporter environ une tonne d\'équipements.'},
+  {t:'qcm',c:'Ch.2',q:'Pourquoi faut-il vérifier le sens des flux d\'air des équipements lors du rackage ?',o:['Pour l\'esthétique uniquement','Parce que certains équipements peuvent avoir un flux d\'air différent','Pour réduire les adresses IP','Pour éviter le RAID'],a:1,e:'Le sens des flux d\'air n\'est pas toujours identique selon les équipements.'},
+  {t:'qcm',c:'Ch.2',q:'Quel élément fait partie de l\'infrastructure de support ?',o:['UPS','Base de données','Application web','Navigateur client'],a:0,e:'L\'UPS fait partie de l\'infrastructure de support du datacenter.'},
+  {t:'qcm',c:'Ch.2',q:'La présence de plusieurs sources électriques dans un datacenter vise à :',o:['Créer un SPOF','Renforcer la fiabilité de l\'alimentation','Réduire la ventilation','Supprimer les générateurs'],a:1,e:'La redondance des sources d\'énergie améliore la continuité de service.'},
+  {t:'qcm',c:'Ch.2',q:'Les batteries et onduleurs servent principalement à :',o:['Refroidir les serveurs','Maintenir l\'alimentation en cas de micro-coupures et pendant la bascule','Remplacer les PDU','Stocker les sauvegardes'],a:1,e:'Les UPS absorbent les micro-coupures et tiennent le temps de démarrage des groupes électrogènes.'},
+  {t:'qcm',c:'Ch.2',q:'Dans la classification Tier côté énergie, le Tier 2 signifie :',o:['Aucune redondance','Un seul chemin avec certains composants redondants','Chemins multiples maintenables à chaud','Tolérance complète aux fautes'],a:1,e:'Le Tier 2 apporte de la redondance sur certains composants tout en conservant un chemin unique.'},
+  {t:'qcm',c:'Ch.2',q:'Quel système de détection incendie est présenté comme plus réactif et plus sensible ?',o:['Détection passive simple','Détection par aspiration','Sprinkler eau','Caméra seule'],a:1,e:'La détection par aspiration est très sensible et réactive.'},
+  {t:'qcm',c:'Ch.2',q:'Pourquoi les sprinklers classiques sont-ils problématiques dans un datacenter ?',o:['Ils coûtent trop cher','L\'eau peut provoquer des dégâts électriques et des courts-circuits','Ils empêchent le free cooling','Ils augmentent le PUE'],a:1,e:'L\'eau est particulièrement dangereuse pour les équipements électroniques.'},
+  {t:'qcm',c:'Ch.2',q:'Le refroidissement par plafond est souvent moins performant car :',o:['Il coûte moins cher','Il favorise davantage le mélange des flux d\'air','Il est interdit en Europe','Il ne peut pas refroidir les racks'],a:1,e:'Le mélange des flux d\'air chaud et froid réduit l\'efficacité thermique.'},
+  {t:'qcm',c:'Ch.2',q:'Le rôle des tubes secs dans la protection incendie est de :',o:['Transporter de l\'eau en permanence','Éviter la présence permanente d\'eau près des équipements','Refroidir les allées froides','Remplacer la détection incendie'],a:1,e:'Les tubes secs limitent le risque lié à la présence d\'eau permanente dans les canalisations proches des équipements.'},
+  {t:"qcm",c:"Ch.1",q:"Qu'est-ce que la colocation ?",o:["Un DC partagé entre départements","Louer de l'espace dans un DC tiers pour y installer ses propres équipements","Un DC virtuel dans le cloud","Un DC géré en commun"],a:1,e:"Colocation = louer espace, alimentation et connectivité dans un DC tiers."},
+  {t:"qcm",c:"Ch.2",q:"Quelle est la hauteur standard d'un rack ?",o:["48U","32U","24U","42U"],a:3,e:"Un rack standard fait 42U (1U = 44,45 mm)."},
+  {t:"qcm",c:"Ch.2",q:"Que signifie HVAC ?",o:["Heating, Ventilation, Air Conditioning","Hot-aisle Ventilation Air Cooling","High Voltage Automatic Control","Hardware Virtualization And Clustering"],a:0,e:"HVAC = Heating, Ventilation, Air Conditioning."},
+  {t:"qcm",c:"Ch.2",q:"Quel est le rôle d'un UPS ?",o:["Superviser la consommation électrique","Contrôler l'accès physique","Distribuer le réseau entre les serveurs","Absorber les micro-coupures le temps que les générateurs démarrent"],a:3,e:"Les UPS absorbent les micro-coupures et maintiennent l'alimentation quelques minutes."},
+  {t:"qcm",c:"Ch.2",q:"Qu'est-ce qu'un SAN ?",o:["Storage Area Network","Server Administration Network","Switch Area Network","Secure Access Node"],a:0,e:"SAN = Storage Area Network : réseau de stockage dédié."},
+  {t:"qcm",c:"Ch.2",q:"Qu'est-ce qu'un PDU ?",o:["Protocol Data Unit","Physical Data Unit","Power Distribution Unit","Protection Data Unit"],a:2,e:"PDU = Power Distribution Unit : distribue l'énergie dans les racks."},
+  {t:"qcm",c:"Ch.2",q:"Qu'est-ce qu'un NAS ?",o:["New Architecture Storage","Node Administration System","Network Access Server","Network Attached Storage"],a:3,e:"NAS = Network Attached Storage : stockage connecté au réseau."},
+  {t:"qcm",c:"Ch.2",q:"Qu'est-ce que le free cooling ?",o:["Refroidissement par ventilateurs internes","Système offert par les fournisseurs","Utilisation de l'air extérieur naturellement froid","Système sans coût supplémentaire"],a:2,e:"Le free cooling utilise l'air extérieur naturellement froid."},
+  {t:"qcm",c:"Ch.2",q:"Que signifie l'U dans 42U ?",o:["Unité rack = mesure standardisée (1U = 44,45 mm)","Unité universelle","Unité réseau","Unité de charge en kg"],a:0,e:"U = Unité rack = mesure standardisée de l'espace vertical."},
+  {t:"qcm",c:"Ch.2",q:"Qu'est-ce que le cold corridor ?",o:["Couloir réfrigéré pour techniciens","Couloir froid fermé pour séparer totalement air froid et chaud","Espace de stockage matériel","Couloir de maintenance"],a:1,e:"Cold corridor = couloir froid fermé qui sépare totalement air froid et air chaud."},
+  {t:'qcm',c:'Ch.3',q:'En 2016, le volume mondial de données générées était d\'environ :',o:['1,61 ZB','16,1 ZB','161 ZB','1630 ZB'],a:1,e:'Le support compare notamment 16,1 ZB en 2016 à 163 ZB projetés en 2025.'},
+  {t:'qcm',c:'Ch.3',q:'Parmi ces facteurs, lequel accélère fortement l\'expansion des données ?',o:['La baisse du nombre de smartphones','IoT, IA et cryptomonnaies','La disparition des réseaux sociaux','La fin du cloud'],a:1,e:'Le cours cite l\'IoT, l\'IA et les cryptos comme accélérateurs de croissance des données.'},
+  {t:'qcm',c:'Ch.3',q:'Le modèle IDC de computing platforms sert à :',o:['Mesurer le PUE','Décrire l\'évolution technologique et les changements d\'échelle','Classer les RAID','Dimensionner les UPS'],a:1,e:'Le modèle IDC met en évidence les ruptures technologiques et leurs usages.'},
+  {t:'qcm',c:'Ch.3',q:'La 2nd platform émerge principalement avec :',o:['Les PC et le client-serveur','Le RAID 6','Les bandes LTO','Les conteneurs Docker'],a:0,e:'La 2nd platform est liée aux PC, au client-serveur, à Ethernet et au web.'},
+  {t:'qcm',c:'Ch.3',q:'Une architecture multi-tier sépare souvent :',o:['Énergie et climatisation','Serveur web, serveur applicatif et base de données','BIOS et bootloader','Snapshots et réplications'],a:1,e:'Le modèle multi-tier classique distingue couche web, applicative et base de données.'},
+  {t:'qcm',c:'Ch.3',q:'La notion de plateforme 2.5 désigne :',o:['Une plateforme uniquement mainframe','Une plateforme de type 2 à laquelle on ajoute des usages de type 3','Un cloud privé pur','Une simple virtualisation locale'],a:1,e:'Le cours évoque la plateforme 2.5 comme un intermédiaire entre 2nd et 3rd platform.'},
+  {t:'qcm',c:'Ch.3',q:'Selon le NIST, le cloud computing permet un accès :',o:['Local uniquement','Réseau, à la demande, à un pool partagé de ressources configurables','Uniquement via VPN privé','Sans virtualisation'],a:1,e:'La définition NIST insiste sur l\'accès réseau à la demande à un pool partagé de ressources.'},
+  {t:'qcm',c:'Ch.3',q:'En IaaS, le client gère généralement :',o:['Uniquement l\'électricité','Le système, les applications, les bibliothèques et les bases de données','Le refroidissement du datacenter','Les groupes électrogènes'],a:1,e:'En IaaS, l\'infrastructure est fournie, mais la pile système et applicative reste au client.'},
+  {t:'qcm',c:'Ch.3',q:'Le cloud hybride combine généralement :',o:['Deux clouds publics','Cloud privé et cloud public','Seulement des serveurs bare-metal','Un SAN et un NAS'],a:1,e:'Le cloud hybride combine plusieurs modèles de déploiement, souvent privé et public.'},
+  {t:'qcm',c:'Ch.3',q:'Un data warehouse est plutôt :',o:['Un dépôt de données non structurées stockées en vrac','Un dépôt central de données structurées et historisées','Un simple espace de swap','Un cluster réseau'],a:1,e:'Le data warehouse est souvent structuré et historisé pour l\'aide à la décision.'},
+  {t:'qcm',c:'Ch.3',q:'Un data lake se caractérise par :',o:['Des données stockées proches de leur forme source et analysées à l\'usage','Une structure strictement normalisée dès l\'ingestion','Une absence totale de stockage','Un usage réservé au PRA'],a:0,e:'Le data lake stocke souvent les données plus proches de leur source avec plus de souplesse d\'analyse.'},
+  {t:'qcm',c:'Ch.3',q:'Avec le Big Data, le traitement des données doit souvent être :',o:['Centralisé sur une seule machine','Parallélisé','Réalisé sans stockage','Manuel'],a:1,e:'Les volumes et la vélocité conduisent à paralléliser les traitements.'},
+  {t:'qcm',c:'Ch.3',q:'Pour le Big Data, on privilégie souvent :',o:['Un seul gros nœud','Des clusters de calcul/stockage et des filesystems distribués','Uniquement des bandes LTO','Des applications sans réseau'],a:1,e:'Le cours cite les clusters et les filesystems distribués comme HDFS.'},
+  {t:"qcm",c:"Ch.2",q:"Qu'est-ce qu'un blade server ?",o:["Serveur très fin conçu pour châssis dédié, optimisant la densité","Un serveur dédié au stockage","Un serveur portable","Un serveur virtuel"],a:0,e:"Blade server = très fin, pour châssis spécial. Optimise la densité."},
+  {t:"qcm",c:"Ch.3",q:"Quels sont les 4 piliers de la 3rd Platform ?",o:["Virtualisation, Cloud, IoT, Big Data","Mainframe, Client-serveur, Cloud, Edge","SaaS, PaaS, IaaS, XaaS","Cloud computing, Big Data, Mobile, Social"],a:3,e:"Les 4 piliers : Cloud computing, Big Data, Mobile et Social."},
+  {t:"qcm",c:"Ch.3",q:"Selon IDC, à quel rythme le volume de données double-t-il ?",o:["Tous les 6 mois","Tous les 5 ans","Environ tous les 2 ans","Tous les ans"],a:2,e:"Selon IDC, le volume mondial double environ tous les deux ans."},
+  {t:"qcm",c:"Ch.3",q:"Qu'est-ce qu'un zettabyte ?",o:["10^12 octets","10^18 octets","10^21 octets (~1 milliard de téraoctets)","10^9 octets"],a:2,e:"Un zettabyte ≈ 10^21 octets."},
+  {t:"qcm",c:"Ch.3",q:"Volume estimé de données mondiales en 2025 selon IDC ?",o:["50 ZB","500 ZB","10 ZB","~163 zettabytes"],a:3,e:"IDC estime environ 163 zettabytes en 2025."},
+  {t:"qcm",c:"Ch.3",q:"Qu'est-ce qu'un silo ?",o:["Architecture de sécurité","Système de backup isolé","Département avec ses propres serveurs isolés, limitant le partage","Serveur de stockage cylindrique"],a:2,e:"Silo = département avec serveurs non connectés aux autres."},
+  {t:"qcm",c:"Ch.3",q:"La 1st Platform, c'est :",o:["Les architectures microservices","Les mainframes avec terminaux connectés à un ordinateur central","L'architecture client-serveur","La virtualisation et le cloud"],a:1,e:"1st Platform = mainframes + terminaux. Centralisé, puissant mais coûteux."},
+  {t:"qcm",c:"Ch.3",q:"Quel problème majeur pose la 2nd Platform ?",o:["Impossibilité de se connecter à Internet","Création de silos et complexité croissante","Manque de puissance","Dépendance au cloud"],a:1,e:"La 2nd Platform crée des silos et une complexité croissante."},
+  {t:'qcm',c:'Ch.4',q:'La couche virtual infrastructure a pour rôle de :',o:['Supprimer le besoin de matériel','Créer une abstraction des ressources physiques','Remplacer tous les firewalls','Éteindre les VMs'],a:1,e:'La virtual infrastructure transforme les ressources physiques en ressources virtuelles exploitables.'},
+  {t:'qcm',c:'Ch.4',q:'L\'approche software-defined infrastructure permet notamment :',o:['Une allocation pilotée par des policies','La suppression des workflows','Le remplacement de tous les hyperviseurs par des switches','L\'interdiction de l\'automatisation'],a:0,e:'Le software-defined repose sur une allocation dynamique des ressources, pilotée par des règles.'},
+  {t:'qcm',c:'Ch.4',q:'La couche d\'orchestration sert à :',o:['Créer des workflows automatisant des tâches complexes','Faire du RAID matériel','Remplacer le CPU','Mesurer la température des salles'],a:0,e:'L\'orchestration exécute des workflows composés de plusieurs tâches.'},
+  {t:'qcm',c:'Ch.4',q:'Le portail self-service permet au client :',o:['De réparer physiquement les serveurs','D\'ajuster ses besoins en ressources dans le cadre du catalogue de services','De modifier les groupes électrogènes','De changer la classe Tier du datacenter'],a:1,e:'Le self-service donne de l\'autonomie au client dans les limites du catalogue.'},
+  {t:'qcm',c:'Ch.4',q:'Un compute system est :',o:['Uniquement un processeur','Une plateforme matérielle et logicielle permettant d\'exécuter des applications','Un simple rack','Une seule machine virtuelle'],a:1,e:'Le compute system combine matériel et logiciel pour exécuter des applications.'},
+  {t:'qcm',c:'Ch.4',q:'La ROM sert principalement à :',o:['Stocker les firmwares nécessaires au démarrage','Conserver les sessions utilisateurs','Assurer la déduplication','Faire du RAID logiciel'],a:0,e:'La ROM contient les éléments nécessaires au boot, comme le firmware.'},
+  {t:'qcm',c:'Ch.4',q:'La mémoire virtuelle permet notamment :',o:['D\'imposer une correspondance physique continue','De présenter des pages logiquement contiguës au CPU','De remplacer totalement la RAM','De supprimer le besoin d\'OS'],a:1,e:'La mémoire virtuelle apporte une abstraction logique de la mémoire physique.'},
+  {t:'qcm',c:'Ch.4',q:'Sous Linux, l\'usage disque pour prolonger la mémoire virtuelle s\'appelle :',o:['Mirroring','Swapping','Striping','Clustering'],a:1,e:'Sous Linux, on parle de swap ou de swapping.'},
+  {t:'qcm',c:'Ch.4',q:'LVM permet de :',o:['Créer une couche logique entre volumes physiques et filesystems','Remplacer le système d\'exploitation','Supprimer les partitions physiques','Virtualiser le réseau'],a:0,e:'LVM introduit une couche d\'abstraction entre les disques physiques et les systèmes de fichiers.'},
+  {t:'qcm',c:'Ch.4',q:'Un hyperviseur hosted est :',o:['Installé directement sur le matériel','Installé comme application dans un OS hôte','Toujours plus performant qu\'un bare-metal','Incompatible avec les VMs Linux'],a:1,e:'Le type hosted tourne au-dessus d\'un OS hôte.'},
+  {t:'qcm',c:'Ch.4',q:'Parmi ces éléments, lequel correspond à un filesystem réseau ?',o:['ext4','xfs','NFS','NTFS local'],a:2,e:'NFS est un système de fichiers réseau.'},
+  {t:'qcm',c:'Ch.4',q:'Le SDDC vise à rendre pilotables par logiciel :',o:['Uniquement le réseau','Compute, stockage, réseau, sécurité et disponibilité','Uniquement la sauvegarde','Uniquement la partie applicative'],a:1,e:'Le Software Defined DataCenter englobe plusieurs briques d\'infrastructure.'},
+  {t:'qcm',c:'Ch.4',q:'L\'hyperconvergence consiste à :',o:['Séparer totalement compute et stockage','Intégrer fortement compute, stockage et parfois réseau dans une même approche logicielle','Supprimer toute virtualisation','Remplacer les SAN par des bandes'],a:1,e:'L\'hyperconvergence rapproche fortement les briques d\'infrastructure dans une logique unifiée.'},
+  {t:"qcm",c:"Ch.4",q:"Quelle est la formule du PUE ?",o:["Énergie IT / Énergie refroidissement","Énergie refroidissement / Énergie IT","Énergie IT / Énergie totale","Énergie totale du DC / Énergie des équipements IT"],a:3,e:"PUE = Énergie totale DC / Énergie IT. Idéal : proche de 1."},
+  {t:"qcm",c:"Ch.4",q:"Scale up vs scale out ?",o:["Scale up = automatique ; Scale out = manuel","Scale up = augmenter puissance d'un serveur ; Scale out = ajouter des serveurs","Termes identiques","Scale up = ajouter serveurs ; Scale out = augmenter puissance"],a:1,e:"Scale up = augmenter puissance. Scale out = ajouter des serveurs."},
+  {t:"qcm",c:"Ch.4",q:"Un data center Tier 4 ?",o:["Tolérant aux pannes, redondance complète, disponibilité maximale","Certains composants redondants","Plusieurs chemins, maintenance sans interruption","Infrastructure simple, aucune redondance"],a:0,e:"Tier 4 = tolérant aux pannes, redondance complète."},
+  {t:"qcm",c:"Ch.4",q:"Un data center Tier 1 ?",o:["Plusieurs chemins, maintenance sans interruption","Infrastructure simple, 1 seul chemin, aucune redondance","Certains composants redondants","La classification la plus haute"],a:1,e:"Tier 1 = le plus basique : aucune redondance."},
+  {t:"qcm",c:"Ch.4",q:"Qu'est-ce que l'élasticité cloud ?",o:["Augmenter ou diminuer automatiquement les ressources selon la demande","Flexibilité du câblage","Résistance aux pannes","Tolérance aux variations de température"],a:0,e:"L'élasticité = augmenter OU diminuer automatiquement les ressources."},
+  {t:"qcm",c:"Ch.4",q:"Qu'est-ce qu'un hyperviseur ?",o:["Un super-serveur","Un système de refroidissement","Un équipement réseau","Logiciel permettant de partager les ressources entre plusieurs VMs"],a:3,e:"Hyperviseur = logiciel (VMware ESXi, Hyper-V, KVM) qui partage les ressources entre VMs."},
+  {t:"qcm",c:"Ch.4",q:"Un PUE de 2 signifie que :",o:["Le DC consomme 2x moins","La moitié des serveurs sont éteints","Le DC est 2x plus efficace","Pour 1W serveurs, 1W supplémentaire pour refroidissement et infrastructure"],a:3,e:"PUE = 2 : autant d'énergie perdue en refroidissement qu'utilisée par les serveurs."},
+  {t:"qcm",c:"Ch.4",q:"Quels sont les 3 hyperviseurs cités dans le cours ?",o:["VirtualBox, VMware Workstation, QEMU","Xen, HyperKit, Bhyve","VMware ESXi, Microsoft Hyper-V, KVM","Docker, Kubernetes, OpenStack"],a:2,e:"VMware ESXi, Microsoft Hyper-V et KVM."},
+  {t:'qcm',c:'Ch.5',q:'Le SLA est :',o:['Un contrat ou engagement sur le niveau de service','Un type de RAID','Une méthode de déduplication','Un composant réseau'],a:0,e:'Le SLA formalise contractuellement un niveau de service attendu.'},
+  {t:'qcm',c:'Ch.5',q:'La disponibilité de l\'information repose notamment sur :',o:['Accessibilité, fiabilité et respect des délais','Uniquement le nombre de sauvegardes','Uniquement les onduleurs','Uniquement le chiffrement'],a:0,e:'Le cours relie la disponibilité à plusieurs dimensions dont l\'accessibilité et la fiabilité.'},
+  {t:'qcm',c:'Ch.5',q:'L\'Information Availability peut s\'écrire :',o:['MTTR / MTBF','Uptime / (uptime + downtime)','RPO / RTO','Downtime / uptime'],a:1,e:'Cette formule exprime la part du temps où le service est effectivement disponible.'},
+  {t:'qcm',c:'Ch.5',q:'L\'écriture IA = MTBF / (MTBF + MTTR) signifie que la disponibilité augmente quand :',o:['Le MTTR augmente','Le MTBF augmente et le MTTR diminue','Le RPO augmente','Le nombre de pannes augmente'],a:1,e:'Un système plus fiable et plus rapide à réparer est plus disponible.'},
+  {t:'qcm',c:'Ch.5',q:'Le DRP vise surtout à :',o:['Refroidir les salles informatiques','Relancer l\'activité après sinistre sur une autre infrastructure ou un plan de secours','Créer les snapshots','Mesurer la consommation énergétique'],a:1,e:'Le Disaster Recovery Plan concerne la reprise après sinistre.'},
+  {t:'qcm',c:'Ch.5',q:'DRaaS signifie :',o:['Disaster Recovery as a Service','Direct Rack as a Service','Data Replication and Archiving System','Distributed Routing as a Service'],a:0,e:'DRaaS = Disaster Recovery as a Service.'},
+  {t:'qcm',c:'Ch.5',q:'Dans le BC Lifecycle, la phase qui collecte les dépendances, risques et criticités est :',o:['Analyse','Maintenance','Monitoring','Déduplication'],a:0,e:'La phase d\'analyse sert à comprendre impacts, dépendances et risques.'},
+  {t:'qcm',c:'Ch.5',q:'Dans une architecture active/passive :',o:['Tous les nœuds portent la charge en permanence','Au moins un nœud reste en secours','Aucun nœud ne peut tomber','Le stockage doit être local uniquement'],a:1,e:'En active/passive, un nœud attend pour prendre le relais en cas de panne.'},
+  {t:'qcm',c:'Ch.5',q:'Le heartbeat dans un cluster sert à :',o:['Vérifier régulièrement que les nœuds sont vivants','Mesurer le PUE','Sauvegarder les logs','Créer un RAID'],a:0,e:'Le heartbeat permet de détecter rapidement la perte d\'un nœud.'},
+  {t:'qcm',c:'Ch.5',q:'VMware HA correspond plutôt à :',o:['Une migration à chaud sans interruption','Un redémarrage de VMs sur un autre hôte après incident','Un protocole de stockage','Une sauvegarde incrémentale'],a:1,e:'VMware HA redémarre les VMs sur un autre hôte ; ce n\'est pas la migration à chaud.'},
+  {t:'qcm',c:'Ch.5',q:'Le multipathing est surtout utilisé pour :',o:['Multiplier les comptes utilisateurs','Disposer de plusieurs chemins entre compute et stockage','Créer plusieurs BIOS','Remplacer les snapshots'],a:1,e:'Le multipathing apporte redondance et bascule sur les chemins d\'accès au stockage.'},
+  {t:'qcm',c:'Ch.5',q:'Le stretch clustering consiste à :',o:['Créer un cluster réparti sur plusieurs zones à faible latence','Réduire la taille des clusters','Remplacer les SAN par des NAS','Désactiver le heartbeat'],a:0,e:'Le stretch cluster étend le cluster sur plusieurs zones de disponibilité proches.'},
+  {t:'qcm',c:'Ch.5',q:'Une bonne robustesse applicative implique souvent :',o:['Une logique modulaire et des mécanismes de retry','L\'absence de redondance','La suppression du PRA','La désactivation des bascules'],a:0,e:'Le cours souligne que les applications doivent accepter pertes temporaires et redémarrages rapides.'},
+  {t:"qcm",c:"Ch.5",q:"Que signifie RTO ?",o:["Quantité maximale de données perdues","Temps moyen entre deux pannes","Temps maximum acceptable pour restaurer un service","Temps moyen de réparation"],a:2,e:"RTO = Recovery Time Objective = temps max pour restaurer un service."},
+  {t:"qcm",c:"Ch.5",q:"Que signifie RPO ?",o:["Temps moyen de réparation","Temps moyen entre deux pannes","Temps maximum d'indisponibilité","Quantité maximale de données qu'on accepte de perdre"],a:3,e:"RPO = Recovery Point Objective = quantité max de données perdues acceptée."},
+  {t:"qcm",c:"Ch.5",q:"Que mesure le MTBF ?",o:["Temps moyen de réparation","Temps moyen entre deux pannes d'un système","Temps max d'indisponibilité","Quantité de données perdues"],a:1,e:"MTBF = Mean Time Between Failures = temps moyen entre deux pannes."},
+  {t:"qcm",c:"Ch.5",q:"Que mesure le MTTR ?",o:["Temps moyen nécessaire pour réparer un système","Quantité de données perdues","Temps max d'indisponibilité","Temps moyen entre deux pannes"],a:0,e:"MTTR = Mean Time To Repair = temps moyen de réparation."},
+  {t:"qcm",c:"Ch.5",q:"Un Hot Site est :",o:["Infrastructure complète, opérationnelle, basculement très rapide","Infrastructure minimale, délai long","Site en construction","Équipements partiels, délai moyen"],a:0,e:"Hot Site = infrastructure complète et opérationnelle. Basculement très rapide."},
+  {t:"qcm",c:"Ch.5",q:"Un Cold Site, c'est :",o:["Site dans région froide","Site de refroidissement","Déjà opérationnel","Infrastructure minimale, pas d'équipements actifs, délai important"],a:3,e:"Cold Site = infrastructure minimale. Délai de remise en service long."},
+  {t:"qcm",c:"Ch.5",q:"PCA vs PRA ?",o:["PCA = maintient les activités PENDANT ; PRA = restaure APRÈS","PCA = données ; PRA = applications","Ce sont le même plan","PCA intervient après ; PRA pendant"],a:0,e:"PCA = PENDANT l'incident. PRA = APRÈS une interruption complète."},
+  {t:"qcm",c:"Ch.5",q:"Quels sont les 3 types de risques ?",o:["Techniques, humains et externes","Uniquement catastrophes naturelles","Uniquement risques cyber","Uniquement erreurs humaines"],a:0,e:"3 types : Techniques (pannes), Humains (erreurs), Externes (incendie, cyberattaque)."},
+  {t:'qcm',c:'Ch.6',q:'Les sauvegardes ont pour but principal de :',o:['Refroidir les données','Permettre la récupération après perte ou corruption','Remplacer les hyperviseurs','Créer des VLAN'],a:1,e:'La sauvegarde est une copie destinée à restaurer les données après incident.'},
+  {t:'qcm',c:'Ch.6',q:'Pourquoi faut-il externaliser au moins une partie des sauvegardes ?',o:['Pour accélérer le CPU','Parce qu\'un sinistre local peut détruire les sauvegardes locales','Parce que les bandes ne fonctionnent qu\'à distance','Pour supprimer le besoin de restauration'],a:1,e:'Une sauvegarde sur site uniquement peut être perdue en même temps que la production.'},
+  {t:'qcm',c:'Ch.6',q:'Une sauvegarde à chaud classique est peu adaptée à :',o:['Des bases de données sans mécanisme de cohérence','Des fichiers texte statiques','Des systèmes arrêtés','Des archives LTO'],a:0,e:'Sans mécanisme approprié, une sauvegarde à chaud de BDD peut être incohérente.'},
+  {t:'qcm',c:'Ch.6',q:'Le serveur de sauvegarde gère surtout :',o:['Le catalogue et les métadonnées','Le refroidissement des baies','Les groupes électrogènes','Les cartes réseau clientes'],a:0,e:'Le serveur de sauvegarde gère la logique, le catalogue et les métadonnées.'},
+  {t:'qcm',c:'Ch.6',q:'La cible qui facilite le plus l\'externalisation physique est souvent :',o:['La bande magnétique','La RAM','Le cache CPU','Le swap local'],a:0,e:'Les bandes restent adaptées à l\'archivage et à l\'externalisation physique.'},
+  {t:'qcm',c:'Ch.6',q:'La sauvegarde cumulative est aussi appelée :',o:['Différentielle','Synthétique','Locale','Paritaire'],a:0,e:'Le cours emploie cumulative comme synonyme de différentielle.'},
+  {t:'qcm',c:'Ch.6',q:'Le Change Block Tracking permet de :',o:['Ne traiter que les blocs modifiés','Refroidir les SSD','Supprimer les snapshots','Faire du RAID 5'],a:0,e:'Le CBT suit les blocs modifiés pour accélérer sauvegarde et restauration.'},
+  {t:'qcm',c:'Ch.6',q:'La déduplication au niveau fichier ne fonctionne plus si :',o:['Deux fichiers ont exactement le même contenu','Un simple caractère change','Le fichier est texte','Le fichier fait moins de 1 Mo'],a:1,e:'Une différence minime suffit à casser l\'identité stricte au niveau fichier.'},
+  {t:'qcm',c:'Ch.6',q:'La déduplication à la source réduit surtout :',o:['La bande passante et le volume envoyé','Le nombre de racks','Le besoin de PDU','Le nombre de VM'],a:0,e:'La déduplication à la source évite d\'envoyer des données déjà connues.'},
+  {t:'qcm',c:'Ch.6',q:'La déduplication globale signifie :',o:['Une déduplication limitée à une seule machine','Un partage du puits de déduplication entre plusieurs nœuds','La suppression des sauvegardes incrémentales','L\'absence de catalogue'],a:1,e:'La déduplication globale garantit qu\'un seul exemplaire est conservé même entre plusieurs nœuds.'},
+  {t:'qcm',c:'Ch.6',q:'Pourquoi la déduplication n\'est-elle pas recommandée sur du stockage de production performant ?',o:['Parce qu\'elle est illégale','Parce qu\'elle peut provoquer des performances imprévisibles','Parce qu\'elle empêche toute sauvegarde','Parce qu\'elle remplace le RAID'],a:1,e:'Le cours avertit sur les impacts potentiels de performance et de volumétrie.'},
+  {t:'qcm',c:'Ch.6',q:'Le BaaS est :',o:['Backup as a Service','Bandwidth as a Storage','Binary as a Service','Block archive system'],a:0,e:'BaaS = Backup as a Service.'},
+  {t:'qcm',c:'Ch.6',q:'Avec le BaaS, le client peut généralement :',o:['Sauvegarder et restaurer à la demande','Modifier le refroidissement du prestataire','Changer la tension électrique','Supprimer le PRA'],a:0,e:'Le BaaS apporte une logique de service consommé à la demande.'},
+  {t:'qcm',c:'Ch.6',q:'Un frein possible au BaaS dans certains secteurs est :',o:['L\'absence de réseau local','Les contraintes légales, contractuelles ou de confidentialité','L\'incompatibilité avec les bandes','Le manque de disques SSD'],a:1,e:'Certains secteurs sensibles limitent fortement l\'externalisation des sauvegardes.'},
+  {t:'qcm',c:'Ch.6',q:'L\'archivage concerne surtout :',o:['Les données chaudes très sollicitées','Les données inactives conservées sur un stockage moins coûteux','Uniquement les snapshots VMware','Les fichiers de swap'],a:1,e:'L\'archivage vise les données peu consultées mais à conserver longtemps.'},
+  {t:"qcm",c:"Ch.6",q:"Que dit la règle du 3-2-1 ?",o:["3 copies, sur 2 types de supports différents, dont 1 copie hors site","3 serveurs, 2 DC, 1 cloud","3 sauvegardes complètes, 2 incrémentales, 1 différentielle","3 niveaux, 2 fois/semaine, 1 test/mois"],a:0,e:"Règle 3-2-1 : 3 copies, 2 supports différents, 1 hors site."},
+  {t:"qcm",c:"Ch.6",q:"Différence incrémentale vs différentielle ?",o:["Incrémentale copie tout depuis la dernière complète","Incrémentale = depuis dernière sauvegarde ; Différentielle = depuis dernière complète","Elles sont identiques","Incrémentale est plus lente"],a:1,e:"Incrémentale = depuis dernière sauvegarde. Différentielle = depuis dernière complète."},
+  {t:"qcm",c:"Ch.6",q:"Réplication synchrone vs asynchrone ?",o:["Elles sont identiques","Synchrone = délai ; Asynchrone = temps réel","Synchrone = local ; Asynchrone = distant","Synchrone = temps réel, 0 perte ; Asynchrone = léger délai, risque perte données récentes"],a:3,e:"Synchrone = temps réel, 0 perte. Asynchrone = délai, meilleures perf, risque perte récente."},
+  {t:"qcm",c:"Ch.6",q:"Différence sauvegarde vs archivage ?",o:["La sauvegarde est plus récente","Sauvegarde = restaurer après incident ; Archivage = conservation long terme","L'archivage remplace la sauvegarde","Pas de différence"],a:1,e:"Sauvegarde = restaurer. Archivage = conservation long terme."},
+  {t:"qcm",c:"Ch.6",q:"Quelles sont les phases du cycle de vie des données ?",o:["Création, Traitement, Stockage, Suppression","Collecte, Traitement, Archivage, Destruction","Création, Utilisation, Sauvegarde, Archivage, Suppression","Génération, Analyse, Stockage, Distribution"],a:2,e:"Cycle : Création → Utilisation → Sauvegarde → Archivage → Suppression."},
+  {t:"qcm",c:"Ch.6",q:"Quel support est adapté pour l'archivage long terme ?",o:["Mémoire flash USB","Disques SSD","Bandes magnétiques LTO : grande capacité, faible coût, ~30 ans de durée de vie","Disques durs standards"],a:2,e:"Bandes magnétiques LTO = idéales pour l'archivage."}
+];
+
+var BANK_VF = [
+  {t:"vf",c:"Ch.1",q:"Un SPOF est un composant dont la redondance garantit la haute disponibilité.",o:["Vrai","Faux"],a:1,e:"FAUX. Un SPOF (Single Point Of Failure) est au contraire un composant UNIQUE dont la panne suffit à arrêter tout le système. Il N'y a PAS de redondance."},
+  {t:"vf",c:"Ch.1",q:"La maintenance préventive intervient après qu'une panne s'est produite.",o:["Vrai","Faux"],a:1,e:"FAUX. La maintenance PRÉVENTIVE intervient AVANT qu'un problème survienne. Celle qui intervient après est la maintenance CORRECTIVE."},
+  {t:"vf",c:"Ch.1",q:"Le provisioning consiste à configurer et allouer les ressources nécessaires.",o:["Vrai","Faux"],a:0,e:"VRAI. Le provisioning = configurer, allouer et réserver les ressources pour respecter les impératifs de capacité, disponibilité, performances et sécurité."},
+  {t:"vf",c:"Ch.1",q:"La scalabilité permet d'ajouter des ressources sans interruption des services.",o:["Vrai","Faux"],a:0,e:"VRAI. La scalabilité = capacité d'évoluer (ajouter serveurs, stockage, déployer des apps) sans interrompre les services."},
+  {t:"vf",c:"Ch.1",q:"Un data center externalisé donne à l'entreprise un contrôle total de son infrastructure.",o:["Vrai","Faux"],a:1,e:"FAUX. C'est le data center INTERNE (propriété de l'entreprise) qui offre le contrôle total. Le DC externalisé (colocation, cloud) appartient à un prestataire."},
+  {t:"vf",c:"Ch.1",q:"Le reporting sert à présenter les données collectées par le monitoring.",o:["Vrai","Faux"],a:0,e:"VRAI. Le reporting présente les données du monitoring pour analyser les problèmes, optimiser les ressources et identifier les impacts et coûts."},
+  {t:'vf',c:'Ch.2',q:'Le faux plancher peut être utilisé uniquement pour les câbles et jamais pour la ventilation.',o:['Vrai','Faux'],a:1,e:'FAUX. Il peut aussi être utilisé pour faire circuler l\'air.'},
+  {t:'vf',c:'Ch.2',q:'Le Tier 3 permet la maintenance d\'une partie de la distribution électrique sans coupure de l\'IT.',o:['Vrai','Faux'],a:0,e:'VRAI. C\'est une caractéristique importante du Tier 3.'},
+  {t:'vf',c:'Ch.2',q:'La détection par aspiration est moins réactive que la détection passive.',o:['Vrai','Faux'],a:1,e:'FAUX. Elle est au contraire plus sensible et plus réactive.'},
+  {t:'vf',c:'Ch.2',q:'L\'extinction à eau classique est problématique dans un datacenter car elle peut aggraver les dégâts électriques.',o:['Vrai','Faux'],a:0,e:'VRAI. Eau et équipements électroniques font mauvais ménage.'},
+  {t:'vf',c:'Ch.2',q:'Le refroidissement par plafond favorise souvent davantage le mélange d\'air que d\'autres approches.',o:['Vrai','Faux'],a:0,e:'VRAI. Le mélange des flux réduit l\'efficacité du refroidissement.'},
+  {t:'vf',c:'Ch.2',q:'Les blanking panels deviennent inutiles dès qu\'un faux plancher existe.',o:['Vrai','Faux'],a:1,e:'FAUX. Ils restent utiles pour maîtriser les flux d\'air dans le rack.'},
+  {t:"vf",c:"Ch.2",q:"Les faces avant des serveurs rejettent l'air chaud vers l'allée chaude.",o:["Vrai","Faux"],a:1,e:"FAUX. Les faces AVANT (aspiration) reçoivent l'AIR FROID. Ce sont les faces ARRIÈRE (soufflage) qui rejettent l'air chaud vers l'allée chaude."},
+  {t:"vf",c:"Ch.2",q:"Un rack standard fait 42U, soit environ 1,87 mètre de hauteur utile.",o:["Vrai","Faux"],a:0,e:"VRAI. 42U avec 1U = 44,45 mm donne environ 1,87 m de hauteur utile."},
+  {t:"vf",c:"Ch.2",q:"Les UPS (onduleurs) permettent de faire face aux coupures électriques prolongées de plusieurs heures.",o:["Vrai","Faux"],a:1,e:"FAUX. Les UPS absorbent les MICRO-COUPURES pendant quelques minutes, le temps que les GÉNÉRATEURS démarrent. Ce sont les générateurs qui gèrent les coupures prolongées."},
+  {t:"vf",c:"Ch.2",q:"Le free cooling utilise l'air extérieur naturellement froid pour refroidir le data center.",o:["Vrai","Faux"],a:0,e:"VRAI. Le free cooling exploite l'air extérieur froid, réduisant la consommation des systèmes de climatisation."},
+  {t:"vf",c:"Ch.2",q:"Un SAN et un NAS sont deux types de stockage réseau, mais avec des architectures différentes.",o:["Vrai","Faux"],a:0,e:"VRAI. SAN = Storage Area Network (réseau dédié). NAS = Network Attached Storage (stockage sur réseau standard). Architectures et usages différents."},
+  {t:"vf",c:"Ch.2",q:"Les blanking panels (caches) dans les racks servent uniquement à l'esthétique.",o:["Vrai","Faux"],a:1,e:"FAUX. Les caches servent à OPTIMISER LE REFROIDISSEMENT en empêchant l'air chaud des allées chaudes de revenir vers les faces avant des serveurs."},
+  {t:'vf',c:'Ch.3',q:'Le Big Data ne traite que des données structurées.',o:['Vrai','Faux'],a:1,e:'FAUX. Il traite aussi des données non structurées.'},
+  {t:'vf',c:'Ch.3',q:'Le data warehouse stocke souvent des données structurées et historisées.',o:['Vrai','Faux'],a:0,e:'VRAI. C\'est l\'un des principes du data warehouse.'},
+  {t:'vf',c:'Ch.3',q:'Le data lake impose un classement et une structuration complète avant tout stockage.',o:['Vrai','Faux'],a:1,e:'FAUX. Le data lake conserve souvent les données proches de leur forme source.'},
+  {t:'vf',c:'Ch.3',q:'Les caractéristiques NIST du cloud incluent le self-service à la demande et la rapid elasticity.',o:['Vrai','Faux'],a:0,e:'VRAI. Ce sont deux des caractéristiques essentielles du cloud selon le NIST.'},
+  {t:'vf',c:'Ch.3',q:'Le community cloud est un cloud public ouvert à n\'importe qui.',o:['Vrai','Faux'],a:1,e:'FAUX. Le community cloud est partagé entre organisations ayant des besoins communs.'},
+  {t:'vf',c:'Ch.3',q:'Le Big Data conduit souvent à privilégier des clusters et des filesystems distribués.',o:['Vrai','Faux'],a:0,e:'VRAI. Les traitements sont parallélisés sur des architectures distribuées.'},
+  {t:"vf",c:"Ch.3",q:"La 2nd Platform (client-serveur) est caractérisée par l'utilisation de mainframes centralisés.",o:["Vrai","Faux"],a:1,e:"FAUX. Les mainframes caractérisent la 1st Platform. La 2nd Platform introduit l'architecture CLIENT-SERVEUR multi-tier."},
+  {t:"vf",c:"Ch.3",q:"En 2013, environ 90% des données existantes avaient été générées dans les 2 années précédentes.",o:["Vrai","Faux"],a:0,e:"VRAI. C'est une statistique importante du cours illustrant l'explosion exponentielle des données numériques."},
+  {t:"vf",c:"Ch.3",q:"Le volume de données mondiales double environ tous les 5 ans selon IDC.",o:["Vrai","Faux"],a:1,e:"FAUX. Selon IDC, le volume double environ tous les 2 ANS, pas tous les 5 ans. En 2025, il atteindrait ~163 zettabytes."},
+  {t:"vf",c:"Ch.3",q:"Les silos dans la 2nd Platform facilitent le partage de données entre départements.",o:["Vrai","Faux"],a:1,e:"FAUX. Les silos sont un PROBLÈME de la 2nd Platform : chaque département a ses propres serveurs isolés, ce qui LIMITE le partage de données."},
+  {t:"vf",c:"Ch.3",q:"Les 4 piliers de la 3rd Platform sont : Cloud computing, Big Data, Mobile et Social.",o:["Vrai","Faux"],a:0,e:"VRAI. Ces 4 piliers définissent la 3rd Platform avec des architectures distribuées et élastiques."},
+  {t:'vf',c:'Ch.4',q:'La RAM est persistante après redémarrage, contrairement à la ROM.',o:['Vrai','Faux'],a:1,e:'FAUX. La RAM est volatile ; la ROM conserve les firmwares de démarrage.'},
+  {t:'vf',c:'Ch.4',q:'LVM facilite le redimensionnement logique des volumes.',o:['Vrai','Faux'],a:0,e:'VRAI. C\'est l\'un de ses principaux intérêts.'},
+  {t:'vf',c:'Ch.4',q:'Un filesystem réseau comme NFS est forcément local à la machine qui l\'utilise.',o:['Vrai','Faux'],a:1,e:'FAUX. NFS est justement un système de fichiers réseau.'},
+  {t:'vf',c:'Ch.4',q:'Les hyperviseurs bare-metal sont généralement mieux adaptés à la production que les hyperviseurs hosted.',o:['Vrai','Faux'],a:0,e:'VRAI. Ils sont généralement plus performants et plus adaptés aux datacenters.'},
+  {t:'vf',c:'Ch.4',q:'Le SDDC vise à piloter plusieurs briques d\'infrastructure par logiciel.',o:['Vrai','Faux'],a:0,e:'VRAI. Compute, stockage, réseau et autres briques sont pilotés par logiciel.'},
+  {t:'vf',c:'Ch.4',q:'Le swapping sous Linux correspond à l\'usage disque pour prolonger la mémoire virtuelle.',o:['Vrai','Faux'],a:0,e:'VRAI. Le swap sert de prolongement disque à la mémoire virtuelle.'},
+  {t:"vf",c:"Ch.4",q:"Un PUE de 1,5 est meilleur qu'un PUE de 2.",o:["Vrai","Faux"],a:0,e:"VRAI. Plus le PUE est proche de 1, plus le DC est efficace. PUE = 1,5 signifie 50% de pertes contre 100% pour un PUE de 2."},
+  {t:"vf",c:"Ch.4",q:"Le scale out consiste à augmenter la puissance d'un serveur existant.",o:["Vrai","Faux"],a:1,e:"FAUX. Le scale out (horizontal) = AJOUTER de nouveaux serveurs. C'est le scale UP (vertical) qui consiste à augmenter la puissance d'un serveur existant."},
+  {t:"vf",c:"Ch.4",q:"L'élasticité permet uniquement d'augmenter les ressources en cas de forte demande.",o:["Vrai","Faux"],a:1,e:"FAUX. L'élasticité permet d'augmenter ET de DIMINUER automatiquement les ressources selon la demande. C'est ce qui la distingue de la simple scalabilité."},
+  {t:"vf",c:"Ch.4",q:"Un Tier 4 offre une disponibilité supérieure à un Tier 1 mais coûte plus cher.",o:["Vrai","Faux"],a:0,e:"VRAI. Tier 4 = redondance complète, tolérant aux pannes, disponibilité maximale. Le coût augmente avec le niveau Tier."},
+  {t:"vf",c:"Ch.4",q:"Un hyperviseur de type KVM ne peut fonctionner que sur Windows Server.",o:["Vrai","Faux"],a:1,e:"FAUX. KVM (Kernel-based Virtual Machine) est open-source et fonctionne sur LINUX. Hyper-V est le produit Microsoft pour Windows Server."},
+  {t:'vf',c:'Ch.5',q:'Une indisponibilité planifiée est distinguée d\'une indisponibilité non planifiée.',o:['Vrai','Faux'],a:0,e:'VRAI. Le cours fait explicitement cette distinction.'},
+  {t:'vf',c:'Ch.5',q:'Toutes les applications d\'un même DRP ont forcément les mêmes RPO et RTO.',o:['Vrai','Faux'],a:1,e:'FAUX. Leur criticité peut être différente.'},
+  {t:'vf',c:'Ch.5',q:'Un SPOF peut exister aussi bien au niveau d\'un composant qu\'au niveau d\'un site entier.',o:['Vrai','Faux'],a:0,e:'VRAI. Le SPOF n\'est pas limité à un seul niveau.'},
+  {t:'vf',c:'Ch.5',q:'Une architecture active/active répartit la charge entre plusieurs nœuds.',o:['Vrai','Faux'],a:0,e:'VRAI. Tous les nœuds actifs participent au service.'},
+  {t:'vf',c:'Ch.5',q:'Le multipathing est surtout utilisé pour la connectivité compute-to-storage.',o:['Vrai','Faux'],a:0,e:'VRAI. Il apporte des chemins redondants vers le stockage.'},
+  {t:'vf',c:'Ch.5',q:'Le heartbeat sert à détecter rapidement la perte d\'un nœud dans un cluster.',o:['Vrai','Faux'],a:0,e:'VRAI. C\'est son rôle principal.'},
+  {t:"vf",c:"Ch.5",q:"Un RTO de 30 minutes est meilleur qu'un RTO de 4 heures.",o:["Vrai","Faux"],a:0,e:"VRAI. Le RTO représente le temps maximum d'interruption acceptable. Plus il est court, mieux c'est pour le service."},
+  {t:"vf",c:"Ch.5",q:"Un RPO de 0 signifie qu'aucune perte de données n'est acceptable.",o:["Vrai","Faux"],a:0,e:"VRAI. RPO = 0 = zéro tolérance à la perte de données. Nécessite une réplication synchrone en temps réel."},
+  {t:"vf",c:"Ch.5",q:"Le PCA (Plan de Continuité d'Activité) est déclenché uniquement après une interruption complète.",o:["Vrai","Faux"],a:1,e:"FAUX. Le PCA maintient les activités PENDANT l'incident. C'est le PRA (Plan de Reprise d'Activité) qui restaure les systèmes APRÈS une interruption complète."},
+  {t:"vf",c:"Ch.5",q:"Un Hot Site est plus coûteux qu'un Cold Site car il maintient une infrastructure complète en permanence.",o:["Vrai","Faux"],a:0,e:"VRAI. Hot Site = infrastructure complète et opérationnelle 24h/24. Cold Site = infrastructure minimale, pas d'équipements actifs. Coût très différent."},
+  {t:"vf",c:"Ch.5",q:"Un MTBF élevé indique que le système tombe fréquemment en panne.",o:["Vrai","Faux"],a:1,e:"FAUX. MTBF = temps moyen ENTRE deux pannes. Un MTBF ÉLEVÉ signifie que les pannes sont MOINS fréquentes donc le système est plus FIABLE."},
+  {t:"vf",c:"Ch.6",q:"La règle 3-2-1 recommande 3 copies des données sur 2 supports dont 1 copie hors site.",o:["Vrai","Faux"],a:0,e:"VRAI. Règle 3-2-1 : 3 copies, 2 types de supports différents, 1 copie hors site (protection contre les catastrophes locales)."},
+  {t:"vf",c:"Ch.6",q:"La sauvegarde différentielle sauvegarde uniquement les changements depuis la dernière sauvegarde (complète ou incrémentale).",o:["Vrai","Faux"],a:1,e:"FAUX. C'est la sauvegarde INCRÉMENTALE qui sauvegarde depuis la dernière sauvegarde. La DIFFÉRENTIELLE sauvegarde depuis la dernière sauvegarde COMPLÈTE."},
+  {t:"vf",c:"Ch.6",q:"La réplication synchrone peut augmenter la latence car l'application attend la confirmation d'écriture sur le site distant.",o:["Vrai","Faux"],a:0,e:"VRAI. En synchrone, l'application attend que la donnée soit écrite sur le site distant avant de continuer. Cette attente introduit de la latence."},
+  {t:"vf",c:"Ch.6",q:"La sauvegarde complète consomme moins d'espace que la sauvegarde incrémentale.",o:["Vrai","Faux"],a:1,e:"FAUX. La sauvegarde COMPLÈTE copie TOUTES les données et consomme PLUS d'espace. L'incrémentale ne copie que les changements, donc beaucoup moins d'espace."},
+  {t:"vf",c:"Ch.6",q:"L'archivage et la sauvegarde répondent aux mêmes besoins et peuvent se remplacer.",o:["Vrai","Faux"],a:1,e:"FAUX. Sauvegarde = restaurer après incident (court terme). Archivage = conservation long terme de données peu utilisées. Besoins différents, complémentaires."},
+  {t:"vf",c:"Ch.6",q:"Les bandes magnétiques LTO sont recommandées pour l'archivage grâce à leur durée de vie d'environ 30 ans.",o:["Vrai","Faux"],a:0,e:"VRAI. LTO = grande capacité, faible coût par Go, durée de vie ~30 ans. Idéales pour l'archivage long terme."},
+  {t:'vf',c:'Ch.6',q:'Une sauvegarde full quotidienne de tout le SI est toujours la stratégie la plus économe en stockage.',o:['Vrai','Faux'],a:1,e:'FAUX. Elle est simple à restaurer, mais coûteuse en volumétrie.'},
+  {t:'vf',c:'Ch.6',q:'Une sauvegarde incrémentale peut compliquer la restauration car plusieurs jeux sont parfois nécessaires.',o:['Vrai','Faux'],a:0,e:'VRAI. Il faut souvent la full puis les incréments associés.'},
+  {t:'vf',c:'Ch.6',q:'La déduplication globale vise à ne conserver qu\'un seul exemplaire d\'une donnée, même entre plusieurs nœuds de sauvegarde.',o:['Vrai','Faux'],a:0,e:'VRAI. C\'est exactement le principe de la déduplication globale.'},
+  {t:'vf',c:'Ch.6',q:'Le BaaS supprime automatiquement toutes les contraintes légales ou contractuelles sur les données.',o:['Vrai','Faux'],a:1,e:'FAUX. Certaines obligations réglementaires ou sectorielles restent fortes.'},
+  {t:'vf',c:'Ch.6',q:'Les données archivées sont en général des données froides, peu consultées.',o:['Vrai','Faux'],a:0,e:'VRAI. L\'archivage cible des données peu actives mais à conserver.'},
+  {t:'vf',c:'Ch.6',q:'La déduplication sur le stockage de production est toujours recommandée pour améliorer les performances.',o:['Vrai','Faux'],a:1,e:'FAUX. Le cours met en garde contre ses impacts de performance.'}
+];
+
+var BANK_MATCH = [
+  {t:'match',c:'Ch.1',ch:'Ch.1 — Hébergement et management',q:'Associez chaque notion à sa bonne définition',pairs:[['In-source','Datacenter construit dans les locaux de l\'entreprise'],['Out-source','Datacenter géré par un tiers qui loue de l\'espace'],['Reporting','Présentation des données issues du monitoring'],['Planning','Prévision des besoins futurs en ressources']],e:'Le cours distingue les modes d\'hébergement et les principaux processus de management du datacenter.'},
+  {t:'match',c:'Ch.1',ch:'Ch.1 — Caractéristiques EMC2',q:'Associez chaque caractéristique à son rôle principal',pairs:[['Security','Empêcher les accès ou altérations non autorisés'],['Capacity','Disposer de ressources suffisantes et extensibles'],['Performance','Répondre aux niveaux de service attendus'],['Manageability','Faciliter gestion intégrée et automatisation']],e:'Les caractéristiques EMC2 structurent la vision fonctionnelle du datacenter.'},
+  {t:"match",c:"Ch.1",ch:"Ch.1 — Management",q:"Associez chaque processus de management à sa définition",pairs:[["Monitoring","Collecte d'information permanente et automatisée"],["Reporting","Présentation des données pour analyser et optimiser"],["Provisioning","Configurer et allouer les ressources nécessaires"],["Planning","Estimer les besoins futurs et prévoir la croissance"]],e:"Les 5 processus de management sont Monitoring, Reporting, Provisioning, Planning et Maintenance. Chacun a un rôle distinct dans la gestion du DC."},
+  {t:"match",c:"Ch.1",ch:"Ch.1 — Caractéristiques",q:"Associez chaque caractéristique d'un DC à son rôle principal",pairs:[["Availability","Services accessibles quand on en a besoin"],["Data Integrity","Données exactes, complètes et non corrompues"],["Scalability","Évoluer sans interrompre les services"],["Manageability","Supervision et automatisation centralisées"]],e:"Les 7 caractéristiques fondamentales garantissent le bon fonctionnement d'un DC : Availability, Security, Capacity, Scalability, Performance, Data Integrity, Manageability."},
+  {t:'match',c:'Ch.2',ch:'Ch.2 — Incendie et refroidissement',q:'Associez chaque concept à sa définition',pairs:[['Détection par aspiration','Prélèvement continu d\'air, très sensible et réactif'],['Tubes secs','Protection évitant la présence permanente d\'eau dans les tuyaux'],['Cold corridor','Organisation séparant physiquement l\'air froid'],['Blanking panels','Caches limitant les flux d\'air parasites dans le rack']],e:'Le cours insiste sur la protection incendie et la maîtrise des flux thermiques.'},
+  {t:'match',c:'Ch.2',ch:'Ch.2 — HVAC',q:'Associez chaque technique à sa description',pairs:[['DX','Refroidit directement l\'air retourné aux salles blanches'],['Free cooling','Utilise la différence de température avec l\'extérieur'],['Faux plancher','Peut servir à faire circuler l\'air froid'],['Refroidissement liquide','Approche adaptée à certaines fortes densités de calcul']],e:'Le chapitre anatomie compare plusieurs approches de refroidissement.'},
+  {t:"match",c:"Ch.2",ch:"Ch.2 — Alimentation électrique",q:"Associez chaque équipement à son rôle dans la chaîne d'alimentation",pairs:[["UPS","Absorbe les micro-coupures électriques"],["Générateur de secours","Fournit l'électricité lors des coupures prolongées"],["PDU","Distribue l'énergie aux équipements dans le rack"],["Réseau électrique public","Source d'alimentation principale"]],e:"La chaîne d'alimentation : réseau public → UPS (micro-coupures) → générateurs (coupures longues) → PDU (distribution dans les racks)."},
+  {t:"match",c:"Ch.2",ch:"Ch.2 — Équipements réseau et stockage",q:"Associez chaque équipement à sa description",pairs:[["SAN","Réseau de stockage dédié, séparé du réseau de données"],["NAS","Stockage accessible via le réseau standard"],["Firewall","Filtre le trafic réseau et bloque les accès non autorisés"],["Load balancer","Répartit le trafic entre plusieurs serveurs"]],e:"SAN et NAS sont deux types de stockage réseau. Firewall et load balancer sont des équipements réseau aux rôles complémentaires."},
+  {t:'match',c:'Ch.3',ch:'Ch.3 — Cloud NIST',q:'Associez chaque caractéristique cloud à sa définition',pairs:[['On-demand self-service','Provisionnement autonome sans action humaine du fournisseur'],['Broad network access','Accès via le réseau depuis divers terminaux'],['Resource pooling','Mutualisation des ressources du fournisseur'],['Measured service','Usage mesuré, contrôlé et transparent']],e:'Ces notions font partie des caractéristiques essentielles du cloud selon le NIST.'},
+  {t:'match',c:'Ch.3',ch:'Ch.3 — Big Data',q:'Associez chaque notion à sa définition',pairs:[['Data warehouse','Dépôt central structuré et historisé'],['Data lake','Données proches de leur forme source, analysées à l\'usage'],['Vélocité','Vitesse d\'arrivée et d\'évolution des données'],['Variété','Multiplicité des formats et sources de données']],e:'Le cours oppose data warehouse et data lake et présente plusieurs dimensions du Big Data.'},
+  {t:"match",c:"Ch.3",ch:"Ch.3 — Plateformes informatiques",q:"Associez chaque génération de plateforme à sa caractéristique principale",pairs:[["1st Platform","Mainframes + terminaux, architecture centralisée"],["2nd Platform","Client-serveur multi-tier, création de silos"],["3rd Platform","Cloud, Big Data, Mobile, Social — architectures distribuées"],["Silo","Serveurs isolés par département, limitant le partage"]],e:"L'évolution : 1st (mainframes) → 2nd (client-serveur, silos) → 3rd (cloud + 4 piliers, distribué et élastique)."},
+  {t:'match',c:'Ch.4',ch:'Ch.4 — Compute system',q:'Associez chaque composant à son rôle',pairs:[['CPU','Exécute les instructions et opérations'],['RAM','Mémoire vive volatile utilisée à l\'exécution'],['ROM','Contient les firmwares nécessaires au démarrage'],['Carte mère','Interconnecte physiquement les composants']],e:'Le compute system s\'appuie sur plusieurs composants physiques ayant des rôles bien distincts.'},
+  {t:'match',c:'Ch.4',ch:'Ch.4 — Virtualisation et stockage logique',q:'Associez chaque notion à sa définition',pairs:[['Hyperviseur bare-metal','Installé directement sur le matériel'],['Hyperviseur hosted','Installé comme application dans un OS hôte'],['Volume Group','Pool logique constitué de plusieurs PV en LVM'],['Logical Volume','Volume logique sur lequel on crée un filesystem']],e:'Le cours relie virtualisation des serveurs et abstraction du stockage avec LVM.'},
+  {t:"match",c:"Ch.4",ch:"Ch.4 — Virtualisation et scalabilité",q:"Associez chaque concept à sa définition exacte",pairs:[["Scale up","Augmenter la puissance d'un serveur existant (RAM, CPU)"],["Scale out","Ajouter de nouveaux serveurs pour répartir la charge"],["Élasticité","Augmenter ET diminuer automatiquement les ressources"],["Consolidation","Regrouper plusieurs apps sur un même serveur via la virtualisation"]],e:"Scale up = vertical. Scale out = horizontal. L'élasticité ajoute la capacité de réduire les ressources en plus d'augmenter."},
+  {t:"match",c:"Ch.4",ch:"Ch.4 — Classification Tier",q:"Associez chaque niveau Tier à sa description",pairs:[["Tier 1","Infrastructure simple, un seul chemin, aucune redondance"],["Tier 2","Certains composants redondants"],["Tier 3","Plusieurs chemins, maintenance sans interruption"],["Tier 4","Tolérant aux pannes, redondance complète"]],e:"Tier 1 → 4 : chaque niveau apporte plus de redondance et de disponibilité, mais aussi plus de coût."},
+  {t:'match',c:'Ch.5',ch:'Ch.5 — Continuité',q:'Associez chaque notion à sa signification',pairs:[['SLA','Engagement contractuel de niveau de service'],['DRP','Plan de reprise après sinistre'],['Heartbeat','Mécanisme vérifiant régulièrement l\'état des nœuds'],['Active/passive','Architecture avec nœud de secours en attente']],e:'Ces notions sont centrales en continuité d\'activité et haute disponibilité.'},
+  {t:'match',c:'Ch.5',ch:'Ch.5 — Fault tolerance',q:'Associez chaque mécanisme à son rôle',pairs:[['LACP','Agrège plusieurs liens réseau en un lien logique'],['NIC teaming','Regroupe plusieurs interfaces réseau'],['Multipathing','Fournit plusieurs chemins vers le stockage'],['Stretch clustering','Étend un cluster sur plusieurs zones à faible latence']],e:'Le cours présente ces mécanismes comme briques de résilience.'},
+  {t:"match",c:"Ch.5",ch:"Ch.5 — Métriques de continuité",q:"Associez chaque métrique à ce qu'elle mesure",pairs:[["RTO","Temps maximum acceptable pour restaurer un service"],["RPO","Quantité maximale de données qu'on accepte de perdre"],["MTBF","Temps moyen entre deux pannes d'un système"],["MTTR","Temps moyen nécessaire pour réparer un système"]],e:"RTO et RPO définissent les objectifs de récupération. MTBF mesure la fiabilité. MTTR mesure l'efficacité de réparation."},
+  {t:"match",c:"Ch.5",ch:"Ch.5 — Sites de secours",q:"Associez chaque type de site de secours à sa caractéristique",pairs:[["Cold Site","Infrastructure minimale, délai de reprise très long"],["Warm Site","Équipements partiellement installés, délai moyen"],["Hot Site","Infrastructure complète, basculement très rapide"],["Réplication synchrone","Copie en temps réel, zéro perte de données"]],e:"Cold < Warm < Hot en coût et en rapidité de basculement. La réplication synchrone est souvent associée au Hot Site."},
+  {t:"match",c:"Ch.6",ch:"Ch.6 — Types de sauvegardes",q:"Associez chaque type de sauvegarde à sa définition",pairs:[["Sauvegarde complète","Copie toutes les données, restauration simple"],["Sauvegarde incrémentale","Copie les changements depuis la dernière sauvegarde"],["Sauvegarde différentielle","Copie les changements depuis la dernière sauvegarde complète"],["Archivage","Conservation long terme de données peu utilisées"]],e:"La sauvegarde complète est la base. L'incrémentale est la plus rapide. La différentielle est le compromis. L'archivage est pour le long terme."},
+  {t:'match',c:'Ch.6',ch:'Ch.6 — Sauvegarde et déduplication',q:'Associez chaque notion à sa définition',pairs:[['Sauvegarde full','Copie l\'ensemble des données'],['Sauvegarde incrémentale','Copie ce qui a changé depuis la dernière sauvegarde'],['Déduplication à la source','Élimine les redondances avant envoi vers la cible'],['Déduplication globale','Mutualise la déduplication entre plusieurs nœuds']],e:'Le cours distingue les méthodes de sauvegarde et plusieurs niveaux de déduplication.'},
+  {t:'match',c:'Ch.6',ch:'Ch.6 — Archivage et BaaS',q:'Associez chaque notion à sa description',pairs:[['BaaS','Sauvegarde fournie comme service, facturée à l\'usage'],['Données chaudes','Données fréquemment utilisées sur stockage performant'],['Données froides','Données peu sollicitées, candidates à un stockage moins coûteux'],['Archivage','Conservation longue durée de données inactives']],e:'Le chapitre 6 distingue sauvegarde, BaaS et archivage selon l\'usage des données.'},
+  {t:"match",c:"Ch.6",ch:"Ch.6 — Réplication",q:"Associez chaque concept de réplication à sa caractéristique",pairs:[["Réplication synchrone","Temps réel, zéro perte, peut augmenter la latence"],["Réplication asynchrone","Léger délai, meilleures performances, risque perte récente"],["Règle 3-2-1","3 copies, 2 supports, 1 copie hors site"],["LTO","Support magnétique idéal pour l'archivage long terme"]],e:"La réplication synchrone garantit zéro perte mais impacte les performances. L'asynchrone est plus performante mais avec un risque résiduel."}
+];
+
+var CHCOL={"Ch.1":"#5b9cf6","Ch.2":"#a78bfa","Ch.3":"#34d399","Ch.4":"#fb923c","Ch.5":"#f472b6","Ch.6":"#fbbf24"};
+var CHNAME={"Ch.1":"Ch.1 — Introduction","Ch.2":"Ch.2 — Anatomie","Ch.3":"Ch.3 — Évolution","Ch.4":"Ch.4 — Conception","Ch.5":"Ch.5 — Continuité","Ch.6":"Ch.6 — Sauvegardes"};
+var LTR=["A","B","C","D"];
+var SCORES={};
+var wrongBank=[];
+
+/* ── NAV ── */
+function goTo(id){
+  document.querySelectorAll(".page").forEach(function(p){p.classList.remove("active");});
+  document.querySelectorAll(".nav-btn").forEach(function(b){b.classList.remove("active");b.removeAttribute("aria-current");});
+  document.getElementById("page-"+id).classList.add("active");
+  var nb=document.getElementById("nav-"+id);
+  if(nb){nb.classList.add("active");nb.setAttribute("aria-current","page");}
+  window.scrollTo(0,0);
+}
+
+/* ── FICHES ── */
+var ficheColors=["#5b9cf6","#a78bfa","#34d399","#fb923c","#f472b6","#fbbf24"];
+function showFiche(n){
+  document.querySelectorAll(".fiche-body").forEach(function(f){f.classList.remove("active");});
+  document.querySelectorAll(".fiche-sidebar-btn").forEach(function(b){b.classList.remove("active");b.style.borderLeftColor="transparent";});
+  document.getElementById("fb"+n).classList.add("active");
+  var sb=document.getElementById("fsb"+n);
+  sb.classList.add("active");sb.style.borderLeftColor=ficheColors[n];
+  document.getElementById("fiche-search").value="";
+  document.getElementById("search-result").classList.remove("active");
+}
+function searchFiches(val){
+  var sr=document.getElementById("search-result");
+  if(!val||val.trim().length<2){sr.classList.remove("active");return;}
+  var hits=[];
+  document.querySelectorAll(".fc").forEach(function(c){
+    if(c.textContent.toLowerCase().includes(val.toLowerCase()))hits.push(c.cloneNode(true).outerHTML);
+  });
+  sr.innerHTML=hits.length
+    ?"<div style='margin-bottom:10px;font-size:13px;color:var(--muted2)'>"+hits.length+" résultat(s) pour <strong style='color:var(--accent)'>\""+val+"\"</strong></div>"+hits.join("")
+    :"<div style='padding:20px;text-align:center;color:var(--muted2)'>Aucun résultat pour \""+val+"\"</div>";
+  sr.classList.add("active");
+}
+
+/* ── SESSION STATE ── */
+var session=[],cur=0,good=0,bad=0,answered=false,hist=[],chSt={};
+/* drag state */
+var dragItem=null,dragSrc=null;
+/* match state per question */
+var matchState={};  /* slotId -> chipText */
+
+/* ── BUILD MIXED SESSION ── */
+function shuffle(a){var b=a.slice();for(var i=b.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=b[i];b[i]=b[j];b[j]=t;}return b;}
+
+function buildSession(mode,n,chapter){
+  var qcm,vf,match;
+  if(mode==="chapter"&&chapter){
+    qcm=shuffle(BANK_QCM.filter(function(q){return q.c===chapter;}));
+    vf=shuffle(BANK_VF.filter(function(q){return q.c===chapter;}));
+    match=shuffle(BANK_MATCH.filter(function(q){return q.c===chapter;}));
+  } else if(mode==="retry"){
+    return wrongBank.slice();
+  } else if(mode==="balanced"){
+    qcm=[];vf=[];match=[];
+    var chs=["Ch.1","Ch.2","Ch.3","Ch.4","Ch.5","Ch.6"];
+    chs.forEach(function(c){
+      qcm=qcm.concat(shuffle(BANK_QCM.filter(function(q){return q.c===c;})).slice(0,2));
+      vf=vf.concat(shuffle(BANK_VF.filter(function(q){return q.c===c;})).slice(0,1));
+      match=match.concat(shuffle(BANK_MATCH.filter(function(q){return q.c===c;})).slice(0,1));
+    });
+  } else if(mode==="weak"){
+    var weak=getWeakChapters();
+    if(!weak.length)weak=["Ch.1","Ch.2","Ch.3","Ch.4","Ch.5","Ch.6"];
+    qcm=shuffle(BANK_QCM.filter(function(q){return weak.indexOf(q.c)>=0;}));
+    vf=shuffle(BANK_VF.filter(function(q){return weak.indexOf(q.c)>=0;}));
+    match=shuffle(BANK_MATCH.filter(function(q){return weak.indexOf(q.c)>=0;}));
+  } else {
+    qcm=shuffle(BANK_QCM);vf=shuffle(BANK_VF);match=shuffle(BANK_MATCH);
+  }
+  /* target: n=20 → 10 qcm + 6 vf + 4 match */
+  var targetQCM=Math.round(n*0.5);
+  var targetVF=Math.round(n*0.3);
+  var targetMatch=n-targetQCM-targetVF;
+  qcm=qcm.slice(0,targetQCM);
+  vf=vf.slice(0,targetVF);
+  match=match.slice(0,targetMatch);
+  /* merge and shuffle */
+  var pool=qcm.concat(vf).concat(match);
+  return shuffle(pool);
+}
+
+function startQCM(mode,n,chapter){
+  session=buildSession(mode,n,chapter);
+  cur=0;good=0;bad=0;answered=false;hist=[];chSt={};matchState={};
+  document.getElementById("qcm-area").style.display="block";
+  document.getElementById("results-area").style.display="none";
+  goTo("qcm");chips();render();
+}
+function retryWrong(){
+  session=wrongBank.slice();
+  cur=0;good=0;bad=0;answered=false;hist=[];chSt={};matchState={};
+  document.getElementById("qcm-area").style.display="block";
+  document.getElementById("results-area").style.display="none";
+  goTo("qcm");chips();render();
+}
+
+function getWeakChapters(){
+  if(!Object.keys(SCORES).length)return[];
+  return Object.keys(SCORES).sort(function(a,b){return SCORES[a]-SCORES[b];}).slice(0,3);
+}
+
+function chips(){
+  var rem=session.length-cur;
+  document.getElementById("chip-g").textContent="✓ "+good;
+  document.getElementById("chip-r").textContent="✗ "+bad;
+  document.getElementById("chip-b").textContent=rem+" restantes";
+}
+
+/* ── RENDER DISPATCHER ── */
+function render(){
+  answered=false;dragItem=null;
+  var q=session[cur],tot=session.length;
+  document.getElementById("prog").style.width=(cur/tot*100)+"%";
+  document.getElementById("prog-txt").textContent="Question "+(cur+1)+" / "+tot;
+  document.getElementById("prog-ch").textContent=q.c||"";
+  document.getElementById("feedback").className="feedback";
+  document.getElementById("btn-next").className="btn btn-primary btn-next";
+  if(q.t==="qcm"||q.t==="vf")renderQCM(q);
+  else if(q.t==="match")renderMatch(q);
+}
+
+/* ── QCM / VF ── */
+function renderQCM(q){
+  setTypeBadge(q.t);
+  document.getElementById("qnum").textContent="Question "+(cur+1);
+  document.getElementById("qtext").textContent=q.q;
+  var c=document.getElementById("opts");c.innerHTML="";c.style.display="flex";
+  document.getElementById("match-area").style.display="none";
+  for(var i=0;i<q.o.length;i++){
+    (function(idx){
+      var btn=document.createElement("button");
+      btn.className="opt";
+      btn.setAttribute("aria-label",LTR[idx]+". "+q.o[idx]);
+      btn.innerHTML='<span class="oltr" aria-hidden="true">'+LTR[idx]+'</span><span>'+q.o[idx]+'</span>';
+      btn.onclick=function(){pickQCM(idx);};
+      c.appendChild(btn);
+    })(i);
+  }
+}
+
+function pickQCM(idx){
+  if(answered)return;
+  answered=true;
+  var q=session[cur];
+  var opts=document.querySelectorAll(".opt");
+  for(var i=0;i<opts.length;i++)opts[i].disabled=true;
+  var ok=(idx===q.a);
+  opts[idx].className="opt "+(ok?"ok":"bad");
+  if(!ok)opts[q.a].className="opt ok";
+  score(q,ok,q.t==="vf"?["Vrai","Faux"][q.a]:q.o[q.a]);
+  showFeedback(ok,q.e);
+}
+
+/* ── MATCH DRAG & DROP ── */
+function renderMatch(q){
+  setTypeBadge("match");
+  document.getElementById("qnum").textContent="Appariement "+(cur+1);
+  document.getElementById("qtext").textContent=q.q;
+  document.getElementById("opts").style.display="none";
+  var area=document.getElementById("match-area");
+  area.style.display="block";
+
+  var chipTexts=shuffle(q.pairs.map(function(p){return p[1];}));
+
+  var html='<div class="match-pool-title">Glissez les définitions vers les termes correspondants</div>';
+  html+='<div class="match-pool" id="pool" ondragover="onDragOverPool(event)" ondrop="onDropPool(event)">';
+  chipTexts.forEach(function(txt,i){
+    html+='<div class="match-chip" draggable="true" data-text="'+escQ(txt)+'" id="chip-'+i+'" ondragstart="onDragStart(event)" ondragend="onDragEnd(event)" tabindex="0" role="button" aria-label="Définition : '+escQ(txt)+'">'+txt+'</div>';
+  });
+  html+='</div>';
+
+  html+='<div class="match-wrap">';
+  html+='<div class="match-col"><div class="match-col-title">Termes</div>';
+  q.pairs.forEach(function(p){
+    html+='<div class="match-term">'+p[0]+'</div>';
+  });
+  html+='</div>';
+
+  html+='<div class="match-col"><div class="match-col-title">Définitions</div>';
+  q.pairs.forEach(function(p,i){
+    var sid="slot-"+i;
+    var sa='id="'+sid+'" data-term="'+escQ(p[0])+'" data-correct="'+escQ(p[1])+'" ondragover="onDragOverSlot(event, \''+sid+'\')" ondrop="onDropSlot(event, \''+sid+'\')" ondragleave="onDragLeaveSlot(event, \''+sid+'\')"';
+    html+='<div class="match-def" '+sa+'><div class="match-def-label">Déposez ici…</div></div>';
+  });
+  html+='</div></div>';
+
+  html+='<div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap">';
+  html+='<button class="btn btn-primary btn-sm match-btn-check" onclick="checkMatch()">Vérifier ✓</button>';
+  html+='<button class="btn btn-ghost btn-sm" onclick="resetMatch()">Réinitialiser ↺</button>';
+  html+='</div>';
+
+  area.innerHTML=html;
+}
+
+function escQ(s){return s.replace(/"/g,"&quot;").replace(/'/g,"&#39;");}
+
+function onDragStart(e){
+  dragItem=e.currentTarget;
+  dragSrc="chip";
+  dragItem.classList.add("dragging");
+  e.dataTransfer.setData("text",dragItem.dataset.text);
+  e.dataTransfer.effectAllowed="move";
+}
+function onDragEnd(e){if(dragItem)dragItem.classList.remove("dragging");dragItem=null;dragSrc=null;}
+
+function onDragOverSlot(e,id){e.preventDefault();document.getElementById(id).classList.add("drag-over");}
+function onDragLeaveSlot(e,id){document.getElementById(id).classList.remove("drag-over");}
+
+function onDropSlot(e,slotId){
+  e.preventDefault();
+  if(answered)return;
+  var slot=document.getElementById(slotId);
+  slot.classList.remove("drag-over");
+  var text=e.dataTransfer.getData("text");
+  if(!text)return;
+  /* If slot already has chip, return it to pool */
+  returnSlotToPool(slotId);
+  /* If chip was in another slot, return that slot to empty */
+  returnChipFromSlots(text);
+  /* Place chip in slot */
+  placeChipInSlot(slot,text);
+}
+
+function onDragOverPool(e){e.preventDefault();document.getElementById("pool").classList.add("drag-over");}
+function onDropPool(e){
+  e.preventDefault();
+  document.getElementById("pool").classList.remove("drag-over");
+  var text=e.dataTransfer.getData("text");
+  if(!text)return;
+  returnChipFromSlots(text);
+  addChipToPool(text);
+}
+
+function returnSlotToPool(slotId){
+  var slot=document.getElementById(slotId);
+  var existing=slot.querySelector(".match-chip");
+  if(existing){
+    slot.innerHTML='<div class="match-def-label">Déposez ici…</div>';
+    slot.classList.remove("filled");
+    addChipToPool(existing.dataset.text);
+  }
+}
+function returnChipFromSlots(text){
+  document.querySelectorAll(".match-def .match-chip").forEach(function(chip){
+    if(chip.dataset.text===text){
+      var slot=chip.closest(".match-def");
+      slot.innerHTML='<div class="match-def-label">Déposez ici…</div>';
+      slot.classList.remove("filled");
+    }
+  });
+  /* also remove from pool if there */
+  document.querySelectorAll("#pool .match-chip").forEach(function(chip){
+    if(chip.dataset.text===text)chip.remove();
+  });
+}
+function placeChipInSlot(slot,text){
+  slot.innerHTML='<div class="match-chip" draggable="true" data-text="'+escQ(text)+'" ondragstart="onDragStart(event)" ondragend="onDragEnd(event)">'+text+' <button class="chip-remove" onclick="removeChipFromSlot(this)" title="Retirer">×</button></div>';
+  slot.classList.add("filled");
+}
+function removeChipFromSlot(btn){
+  if(answered)return;
+  var chip=btn.closest(".match-chip");
+  var text=chip.dataset.text;
+  var slot=chip.closest(".match-def");
+  slot.innerHTML='<div class="match-def-label">Déposez ici…</div>';
+  slot.classList.remove("filled");
+  addChipToPool(text);
+}
+function addChipToPool(text){
+  var pool=document.getElementById("pool");
+  var id="chip-r"+Math.random().toString(36).substr(2,5);
+  var chip=document.createElement("div");
+  chip.className="match-chip";chip.draggable=true;chip.dataset.text=text;chip.id=id;
+  chip.setAttribute("ondragstart","onDragStart(event)");chip.setAttribute("ondragend","onDragEnd(event)");
+  chip.textContent=text;
+  pool.appendChild(chip);
+}
+function resetMatch(){
+  if(answered)return;
+  var q=session[cur];renderMatch(q);
+}
+
+function checkMatch(){
+  if(answered)return;
+  var q=session[cur];
+  var slots=document.querySelectorAll(".match-def");
+  var allFilled=true;
+  slots.forEach(function(slot){if(!slot.classList.contains("filled"))allFilled=false;});
+  if(!allFilled){
+    document.getElementById("feedback").className="feedback show fb-bad";
+    document.getElementById("fbt").textContent="⚠ INCOMPLET";
+    document.getElementById("fbb").textContent="Veuillez associer toutes les définitions avant de vérifier.";
+    document.getElementById("btn-next").className="btn btn-primary btn-next";
+    return;
+  }
+  answered=true;
+  /* disable drag */
+  document.querySelectorAll(".match-chip").forEach(function(c){c.draggable=false;});
+  document.querySelectorAll(".match-btn-check,.btn-ghost").forEach(function(b){b.disabled=true;});
+  var nbOk=0;
+  slots.forEach(function(slot){
+    var chip=slot.querySelector(".match-chip");
+    var given=chip?chip.dataset.text:"";
+    var correct=slot.dataset.correct;
+    var ok=(given===correct);
+    if(ok)nbOk++;
+    slot.classList.add(ok?"ok":"bad");
+    if(!ok){
+      var hint=document.createElement("div");
+      hint.style.cssText="font-size:11px;color:var(--green);padding:2px 12px 6px;";
+      hint.textContent="✓ Attendu : "+correct;
+      slot.appendChild(hint);
+    }
+  });
+  var allOk=(nbOk===slots.length);
+  var scoreFrac=nbOk/slots.length;
+  score(q,allOk,"("+nbOk+"/"+slots.length+" correct)","match",scoreFrac);
+  showFeedback(allOk,q.e,"Appariement : "+nbOk+"/"+slots.length+" associations correctes.");
+}
+
+/* ── SCORE + FEEDBACK ── */
+function score(q,ok,correctLabel,type,frac){
+  if(type==="match"){
+    var pts=frac>=1?1:frac>=0.5?0.5:0;
+    if(pts===1)good++;else if(pts>=0.5){good+=0.5;bad+=0.5;}else bad++;
+  } else {
+    if(ok)good++;else bad++;
+  }
+  hist.push({q:q,ok:ok,correctLabel:correctLabel||""});
+  if(!chSt[q.c])chSt[q.c]={c:0,t:0};
+  chSt[q.c].t++;
+  if(ok)chSt[q.c].c++;
+  else if(type==="match"&&frac>=0.5)chSt[q.c].c+=0.5;
+  chips();
+}
+
+function showFeedback(ok,expl,prefix){
+  var fb=document.getElementById("feedback");
+  fb.className="feedback show "+(ok?"fb-ok":"fb-bad");
+  document.getElementById("fbt").textContent=ok?"✓ CORRECT":"✗ INCORRECT";
+  document.getElementById("fbb").textContent=(prefix?prefix+" — ":"")+expl;
+  document.getElementById("btn-next").className="btn btn-primary btn-next show";
+}
+
+function nextQ(){
+  cur++;
+  if(cur>=session.length)showRes();
+  else{render();chips();}
+}
+
+/* ── RESULTS ── */
+function showRes(){
+  document.getElementById("qcm-area").style.display="none";
+  document.getElementById("results-area").style.display="block";
+  var tot=session.length,pct=Math.round(good/tot*100);
+  var pe=document.getElementById("res-pct");
+  pe.textContent=pct+"%";pe.style.color=pct>=75?"#22c55e":pct>=60?"#f59e0b":"#ef4444";
+  document.getElementById("res-c").textContent=Math.round(good);
+  document.getElementById("res-w").textContent=Math.round(bad);
+  document.getElementById("res-t").textContent=tot;
+  var m=document.getElementById("mention");
+  if(pct>=90){m.style.cssText="background:rgba(34,197,94,.15);color:#22c55e;border:1px solid rgba(34,197,94,.4)";m.textContent="🏆 Excellent !";}
+  else if(pct>=75){m.style.cssText="background:rgba(91,156,246,.15);color:#5b9cf6;border:1px solid rgba(91,156,246,.4)";m.textContent="👍 Bien — continue !";}
+  else if(pct>=60){m.style.cssText="background:rgba(245,158,11,.15);color:#f59e0b;border:1px solid rgba(245,158,11,.4)";m.textContent="📚 Passable — révise encore";}
+  else{m.style.cssText="background:rgba(239,68,68,.15);color:#ef4444;border:1px solid rgba(239,68,68,.4)";m.textContent="⚠️ Insuffisant — relis le cours";}
+  Object.keys(chSt).forEach(function(ch){SCORES[ch]=Math.round(chSt[ch].c/chSt[ch].t*100);});
+  updateHomeScores();
+  var el=document.getElementById("ch-scores");el.innerHTML="";
+  Object.keys(chSt).sort().forEach(function(ch){
+    var s=chSt[ch],p=Math.round(s.c/s.t*100),col=p>=75?"#22c55e":p>=50?"#f59e0b":"#ef4444";
+    var d=document.createElement("div");d.className="csi";d.style.borderColor=CHCOL[ch]||"#2a3349";
+    d.innerHTML='<div class="csi-top"><span class="csi-n" style="color:'+(CHCOL[ch]||"#fff")+'">'+(CHNAME[ch]||ch)+'</span><span class="csi-p" style="color:'+col+'">'+p+'%</span></div><div class="csi-bar"><div class="csi-fill" style="width:'+p+'%;background:'+col+'"></div></div><div class="csi-d">'+Math.round(s.c)+'/'+s.t+' pts</div>';
+    el.appendChild(d);
+  });
+  wrongBank=hist.filter(function(h){return !h.ok;}).map(function(h){return h.q;});
+  var wrongs=hist.filter(function(h){return !h.ok;});
+  var bw=document.getElementById("btn-retry-wrong"),rs=document.getElementById("rev-section"),rl=document.getElementById("rev-list");
+  rl.innerHTML="";
+  if(!wrongs.length){rs.style.display="none";bw.style.display="none";}
+  else{
+    rs.style.display="block";bw.style.display="inline-flex";
+    wrongs.forEach(function(h){
+      var col=CHCOL[h.q.c]||"#5b9cf6";
+      var d=document.createElement("div");d.className="rev-item";
+      var inner='<div class="rev-ch" style="color:'+col+'">'+(CHNAME[h.q.c]||h.q.c)+'</div>';
+      inner+='<div class="rev-q">'+h.q.q+'</div>';
+      if(h.q.t==="match"){
+        inner+='<div class="rev-ans wr"><span class="rev-lbl">✗ Appariement</span>Association incorrecte</div>';
+        h.q.pairs.forEach(function(p){inner+='<div class="rev-ans ok" style="font-size:11px"><span class="rev-lbl">✓</span>'+p[0]+' → '+p[1]+'</div>';});
+      } else {
+        inner+='<div class="rev-ans wr"><span class="rev-lbl">✗ Ta réponse</span>'+(h.q.o&&h.q.o[hist.find(function(x){return x.q===h.q;})?hist.find(function(x){return x.q===h.q;}).p:h.q.a]||"—")+'</div>';
+        inner+='<div class="rev-ans ok"><span class="rev-lbl">✓ Bonne rép.</span>'+(h.q.t==="match"?"Voir ci-dessus":h.q.o[h.q.a])+'</div>';
+      }
+      inner+='<div class="rev-expl">💡 '+h.q.e+'</div>';
+      d.innerHTML=inner;rl.appendChild(d);
+    });
+  }
+  window.scrollTo(0,0);
+}
+
+function updateHomeScores(){
+  var map={"Ch.1":"score-ch1","Ch.2":"score-ch2","Ch.3":"score-ch3","Ch.4":"score-ch4","Ch.5":"score-ch5","Ch.6":"score-ch6"};
+  Object.keys(SCORES).forEach(function(ch){
+    var el=document.getElementById(map[ch]);if(!el)return;
+    var p=SCORES[ch];var col=p>=75?"#22c55e":p>=50?"#f59e0b":"#ef4444";
+    el.textContent=p+"% — dernier score";el.style.color=col;
+    el.style.background=p>=75?"rgba(34,197,94,.1)":p>=50?"rgba(245,158,11,.1)":"rgba(239,68,68,.1)";
+  });
+}
+
+function setTypeBadge(t){
+  var badge=document.getElementById("q-type-badge");
+  if(t==="qcm"){badge.textContent="📋 QCM";badge.style.cssText="background:rgba(91,156,246,.15);color:#5b9cf6;border:1px solid rgba(91,156,246,.3)";}
+  else if(t==="vf"){badge.textContent="✅ Vrai ou Faux";badge.style.cssText="background:rgba(34,197,94,.15);color:#22c55e;border:1px solid rgba(34,197,94,.3)";}
+  else if(t==="match"){badge.textContent="🔗 Appariement";badge.style.cssText="background:rgba(251,146,60,.15);color:#fb923c;border:1px solid rgba(251,146,60,.3)";}
+}
+
+/* ── KEYBOARD ── */
+document.addEventListener("keydown",function(e){
+  if(!document.getElementById("page-qcm").classList.contains("active"))return;
+  if(document.getElementById("results-area").style.display!=="none")return;
+  var q=session[cur];if(!q||q.t==="match")return;
+  var k=e.key,map={"1":0,"2":1,"3":2,"4":3,"a":0,"b":1,"c":2,"d":3,"A":0,"B":1,"C":2,"D":3};
+  if(!answered&&map[k]!==undefined){
+    var opts=document.querySelectorAll(".opt:not([disabled])");
+    if(opts[map[k]])pickQCM(map[k]);
+  }
+  if(answered&&k==="Enter"){
+    var btn=document.getElementById("btn-next");
+    if(btn.classList.contains("show"))nextQ();
+  }
+});
+
+</script>
+</body>
+</html>
