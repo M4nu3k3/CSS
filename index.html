@@ -186,6 +186,39 @@ kbd{background:var(--bg3);border:1px solid var(--border);border-radius:3px;paddi
 .rev-lbl{font-size:9px;font-weight:700;font-family:monospace;min-width:65px;margin-top:1px;flex-shrink:0}
 .rev-expl{margin-top:7px;padding:8px 11px;background:rgba(91,156,246,.07);border:1px solid rgba(91,156,246,.2);border-radius:6px;font-size:12px;color:#9dbaf5;line-height:1.55}
 
+
+/* RÉDACTIONNELLES */
+.redac-header{display:flex;align-items:center;gap:12px;margin-bottom:24px}
+.redac-counter{font-size:13px;color:var(--muted2);font-weight:600;white-space:nowrap}
+.redac-progress{flex:1;height:4px;background:var(--border);border-radius:2px;overflow:hidden}
+.redac-progress-bar{height:100%;background:var(--ch2);border-radius:2px;transition:width .3s}
+.redac-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:28px 32px;max-width:780px;margin:0 auto}
+.redac-tag{display:inline-block;font-size:10px;font-weight:700;padding:2px 10px;border-radius:20px;margin-bottom:14px;background:rgba(167,139,250,.15);color:var(--ch2);letter-spacing:.5px;text-transform:uppercase}
+.redac-question{font-size:17px;font-weight:700;line-height:1.6;color:#fff;margin-bottom:22px}
+.redac-reveal-btn{background:rgba(167,139,250,.12);border:1px solid rgba(167,139,250,.35);color:var(--ch2);border-radius:8px;padding:10px 22px;font-size:13px;font-weight:700;cursor:pointer;transition:background .15s}
+.redac-reveal-btn:hover{background:rgba(167,139,250,.22)}
+.redac-answer{display:none;margin-top:22px;border-top:1px solid var(--border);padding-top:20px}
+.redac-answer.visible{display:block}
+.redac-answer-label{font-size:11px;font-weight:700;color:var(--green);text-transform:uppercase;letter-spacing:.06em;margin-bottom:10px}
+.redac-answer-text{font-size:13.5px;line-height:1.8;color:#c4ccd9}
+.redac-answer-text p{margin:0 0 10px}.redac-answer-text p:last-child{margin:0}
+.redac-answer-text strong{color:var(--text)}
+.redac-answer-text code{background:var(--bg3);border:1px solid var(--border);border-radius:3px;padding:1px 5px;font-size:11px;color:var(--accent)}
+.redac-nav{display:flex;justify-content:space-between;align-items:center;margin-top:24px;max-width:780px;margin-left:auto;margin-right:auto}
+.redac-nav button{padding:9px 20px;border-radius:8px;font-size:13px;font-weight:700;cursor:pointer;border:1px solid var(--border);background:var(--card);color:var(--text);transition:background .15s}
+.redac-nav button:hover:not(:disabled){background:var(--bg3)}
+.redac-nav button:disabled{opacity:.3;cursor:default}
+.redac-nav .btn-rnext{background:var(--ch2);border-color:var(--ch2);color:#fff}
+.redac-nav .btn-rnext:hover{opacity:.85}
+/* NAV FICHES (prev/next chapitre) */
+.fiche-nav{display:flex;justify-content:space-between;align-items:center;margin-top:28px;padding-top:20px;border-top:1px solid var(--border)}
+.fiche-nav-btn{display:flex;align-items:center;gap:8px;padding:10px 18px;border-radius:8px;background:var(--card);border:1px solid var(--border);color:var(--muted2);font-size:13px;font-weight:600;cursor:pointer;transition:all .15s;text-align:left}
+.fiche-nav-btn:hover{color:var(--text);border-color:var(--accent);background:rgba(91,156,246,.06)}
+.fiche-nav-btn.invisible{visibility:hidden}
+.fiche-nav-mid{display:flex;flex-direction:column;align-items:center;gap:6px}
+.fiche-start-btn{background:rgba(91,156,246,.1);border:1px solid rgba(91,156,246,.3);color:var(--accent);border-radius:8px;padding:9px 20px;font-size:13px;font-weight:700;cursor:pointer;transition:background .15s}
+.fiche-start-btn:hover{background:rgba(91,156,246,.2)}
+
 @media(max-width:680px){
   .fiches-layout{flex-direction:column}.fiche-sidebar{width:100%;position:static;display:flex;gap:5px;flex-wrap:wrap;padding:9px}
   .fiche-sidebar h4{display:none}.g2,.g4{grid-template-columns:1fr}.match-wrap{flex-direction:column}
@@ -200,6 +233,7 @@ kbd{background:var(--bg3);border:1px solid var(--border);border-radius:3px;paddi
   <button class="nav-btn active" id="nav-home" onclick="goTo('home')" aria-current="page">Accueil</button>
   <button class="nav-btn" id="nav-fiches" onclick="goTo('fiches')">📚 Fiches</button>
   <button class="nav-btn" id="nav-qcm" onclick="goTo('qcm')">📝 QCM</button>
+  <button class="nav-btn" id="nav-redac" onclick="goTo('redac')">✍️ Rédac</button>
 </div>
 
 <!-- HOME -->
@@ -230,10 +264,10 @@ kbd{background:var(--bg3);border:1px solid var(--border);border-radius:3px;paddi
         <p>Toutes les questions</p>
         <div class="hcard-badge" style="background:rgba(251,146,60,.15);color:var(--ch4)">214 Q.</div>
       </div>
-      <div class="hcard" onclick="startQCM('weak',20)" tabindex="0" role="button" onkeydown="if(event.key==='Enter')startQCM('weak',20)" style="border-color:rgba(239,68,68,.35)">
-        <div class="hcard-icon">📉</div><h3>Chapitres faibles</h3>
-        <p>Ciblé sur vos 3 chapitres avec le moins bon score.</p>
-        <div class="hcard-badge" id="weak-badge" style="background:rgba(239,68,68,.15);color:var(--red)">CIBLÉ</div>
+      <div class="hcard" onclick="goTo('redac')" tabindex="0" role="button" onkeydown="if(event.key==='Enter')goTo('redac')" style="border-color:rgba(167,139,250,.35)">
+        <div class="hcard-icon">✍️</div><h3>Questions rédactionnelles</h3>
+        <p>Questions ouvertes avec correction détaillée à révéler.</p>
+        <div class="hcard-badge" style="background:rgba(167,139,250,.15);color:var(--ch2)">16 questions</div>
       </div>
     </div>
   </div>
@@ -446,6 +480,16 @@ kbd{background:var(--bg3);border:1px solid var(--border);border-radius:3px;paddi
             <li><strong>Planning</strong> — Estimer les besoins en ressources futurs, prévoir la croissance, optimiser l'utilisation</li>
             <li><strong>Maintenance</strong> — <em>Corrective</em> (après panne) et <em>Préventive</em> (avant que le problème survienne)</li>
           </ul>
+        </div>
+      
+        <div class="fiche-nav">
+          <button class="fiche-nav-btn invisible" disabled></button>
+          <div class="fiche-nav-mid">
+            <button class="fiche-start-btn" onclick="startQCM('chapter',20,'Ch.1')" style="border-color:rgba(91,156,246,.3);color:var(--ch1);background:rgba(91,156,246,.1)">
+              📝 Lancer le QCM — Ch.1
+            </button>
+          </div>
+          <button class="fiche-nav-btn" onclick="showFiche(1)" style="text-align:right">📈 Ch.2 — Anatomie →</button>
         </div>
       </div>
 
@@ -709,6 +753,16 @@ kbd{background:var(--bg3);border:1px solid var(--border);border-radius:3px;paddi
             </div>
           </div>
         </div>
+      
+        <div class="fiche-nav">
+          <button class="fiche-nav-btn" onclick="showFiche(0)">← Ch.1 — Introduction</button>
+          <div class="fiche-nav-mid">
+            <button class="fiche-start-btn" onclick="startQCM('chapter',20,'Ch.2')" style="border-color:rgba(167,139,250,.3);color:var(--ch2);background:rgba(167,139,250,.1)">
+              📝 Lancer le QCM — Ch.2
+            </button>
+          </div>
+          <button class="fiche-nav-btn" onclick="showFiche(2)" style="text-align:right">📈 Ch.3 — Évolution →</button>
+        </div>
       </div>
 
       <!-- FICHE 2 - EVOLUTION -->
@@ -879,6 +933,16 @@ kbd{background:var(--bg3);border:1px solid var(--border);border-radius:3px;paddi
               <p>Meilleure utilisation des ressources CPU, mémoire et stockage.</p>
             </div>
           </div>
+        </div>
+      
+        <div class="fiche-nav">
+          <button class="fiche-nav-btn" onclick="showFiche(1)">← Ch.2 — Anatomie</button>
+          <div class="fiche-nav-mid">
+            <button class="fiche-start-btn" onclick="startQCM('chapter',20,'Ch.3')" style="border-color:rgba(52,211,153,.3);color:var(--ch3);background:rgba(52,211,153,.1)">
+              📝 Lancer le QCM — Ch.3
+            </button>
+          </div>
+          <button class="fiche-nav-btn" onclick="showFiche(3)" style="text-align:right">⚙️ Ch.4 — Conception →</button>
         </div>
       </div>
 
@@ -1073,6 +1137,16 @@ kbd{background:var(--bg3);border:1px solid var(--border);border-radius:3px;paddi
               <p>Très courant dans les infrastructures cloud et virtualisées.</p>
             </div>
           </div>
+        </div>
+      
+        <div class="fiche-nav">
+          <button class="fiche-nav-btn" onclick="showFiche(2)">← Ch.3 — Évolution</button>
+          <div class="fiche-nav-mid">
+            <button class="fiche-start-btn" onclick="startQCM('chapter',20,'Ch.4')" style="border-color:rgba(251,146,60,.3);color:var(--ch4);background:rgba(251,146,60,.1)">
+              📝 Lancer le QCM — Ch.4
+            </button>
+          </div>
+          <button class="fiche-nav-btn" onclick="showFiche(4)" style="text-align:right">🛡️ Ch.5 — Continuité →</button>
         </div>
       </div>
 
@@ -1326,6 +1400,16 @@ kbd{background:var(--bg3);border:1px solid var(--border);border-radius:3px;paddi
               <p>RTO et RPO plus souples, stratégie de reprise plus simple et moins coûteuse.</p>
             </div>
           </div>
+        </div>
+      
+        <div class="fiche-nav">
+          <button class="fiche-nav-btn" onclick="showFiche(3)">← Ch.4 — Conception</button>
+          <div class="fiche-nav-mid">
+            <button class="fiche-start-btn" onclick="startQCM('chapter',20,'Ch.5')" style="border-color:rgba(244,114,182,.3);color:var(--ch5);background:rgba(244,114,182,.1)">
+              📝 Lancer le QCM — Ch.5
+            </button>
+          </div>
+          <button class="fiche-nav-btn" onclick="showFiche(5)" style="text-align:right">💾 Ch.6 — Sauvegardes →</button>
         </div>
       </div>
 
@@ -1632,6 +1716,29 @@ kbd{background:var(--bg3);border:1px solid var(--border);border-radius:3px;paddi
   </div>
 </div>
 
+<!-- RÉDACTIONNELLES -->
+<div class="page" id="page-redac">
+  <div style="max-width:840px;margin:0 auto;padding:28px 18px 80px">
+    <div class="redac-header">
+      <span class="redac-counter" id="redac-counter">1 / 16</span>
+      <div class="redac-progress"><div class="redac-progress-bar" id="redac-bar" style="width:6.25%"></div></div>
+    </div>
+    <div class="redac-card">
+      <div class="redac-tag" id="redac-tag"></div>
+      <div class="redac-question" id="redac-q"></div>
+      <button class="redac-reveal-btn" id="redac-btn" onclick="revealRedac()">👁 Révéler la correction</button>
+      <div class="redac-answer" id="redac-ans">
+        <div class="redac-answer-label">✅ Correction</div>
+        <div class="redac-answer-text" id="redac-ans-text"></div>
+      </div>
+    </div>
+    <div class="redac-nav">
+      <button id="redac-prev" onclick="navRedac(-1)" disabled>← Précédent</button>
+      <button class="btn-rnext" id="redac-next" onclick="navRedac(1)">Suivant →</button>
+    </div>
+  </div>
+</div>
+
 <!-- QCM -->
 <div class="page" id="page-qcm" role="main">
   <div id="qcm-area">
@@ -1649,6 +1756,7 @@ kbd{background:var(--bg3);border:1px solid var(--border);border-radius:3px;paddi
     <div class="prog-info"><span id="prog-txt">Question 1</span><span id="prog-ch"></span></div>
 
     <div class="qcard">
+      <div id="q-chapter-tag" style="display:none;font-size:10px;font-weight:700;padding:2px 9px;border-radius:4px;letter-spacing:.6px;text-transform:uppercase;margin-bottom:6px;display:inline-block"></div>
       <div id="q-type-badge" class="q-type-badge" style="background:rgba(91,156,246,.15);color:#5b9cf6;border:1px solid rgba(91,156,246,.3)">📋 QCM</div>
       <div class="qnum" id="qnum"></div>
       <div class="qtext" id="qtext" role="heading" aria-level="2">Lancez un QCM depuis l'accueil.</div>
@@ -1930,6 +2038,7 @@ function goTo(id){
   var nb=document.getElementById("nav-"+id);
   if(nb){nb.classList.add("active");nb.setAttribute("aria-current","page");}
   window.scrollTo(0,0);
+  if(id==="redac"){initRedac();}
 }
 
 /* ── FICHES ── */
@@ -2037,6 +2146,7 @@ function render(){
   document.getElementById("prog").style.width=(cur/tot*100)+"%";
   document.getElementById("prog-txt").textContent="Question "+(cur+1)+" / "+tot;
   document.getElementById("prog-ch").textContent=q.c||"";
+  setChapterTag(q.c||"");
   document.getElementById("feedback").className="feedback";
   document.getElementById("btn-next").className="btn btn-primary btn-next";
   if(q.t==="qcm"||q.t==="vf")renderQCM(q);
@@ -2044,33 +2154,40 @@ function render(){
 }
 
 /* ── QCM / VF ── */
+function shuffle(arr){
+  var a=arr.slice();
+  for(var s=a.length-1;s>0;s--){var r=Math.floor(Math.random()*(s+1));var t=a[s];a[s]=a[r];a[r]=t;}
+  return a;
+}
+
 function renderQCM(q){
   setTypeBadge(q.t);
   document.getElementById("qnum").textContent="Question "+(cur+1);
   document.getElementById("qtext").textContent=q.q;
   var c=document.getElementById("opts");c.innerHTML="";c.style.display="flex";
   document.getElementById("match-area").style.display="none";
-  for(var i=0;i<q.o.length;i++){
-    (function(idx){
+  var indices=shuffle([0,1,2,3].slice(0,q.o.length));
+  var correctPos=indices.indexOf(q.a);
+  for(var i=0;i<indices.length;i++){
+    (function(pos,origIdx){
       var btn=document.createElement("button");
       btn.className="opt";
-      btn.setAttribute("aria-label",LTR[idx]+". "+q.o[idx]);
-      btn.innerHTML='<span class="oltr" aria-hidden="true">'+LTR[idx]+'</span><span>'+q.o[idx]+'</span>';
-      btn.onclick=function(){pickQCM(idx);};
+      btn.setAttribute("aria-label",LTR[pos]+". "+q.o[origIdx]);
+      btn.innerHTML='<span class="oltr" aria-hidden="true">'+LTR[pos]+'</span><span>'+q.o[origIdx]+'</span>';
+      btn.onclick=function(){pickQCM(pos,correctPos,q);};
       c.appendChild(btn);
-    })(i);
+    })(i,indices[i]);
   }
 }
 
-function pickQCM(idx){
+function pickQCM(idx,correctPos,q){
   if(answered)return;
   answered=true;
-  var q=session[cur];
   var opts=document.querySelectorAll(".opt");
   for(var i=0;i<opts.length;i++)opts[i].disabled=true;
-  var ok=(idx===q.a);
+  var ok=(idx===correctPos);
   opts[idx].className="opt "+(ok?"ok":"bad");
-  if(!ok)opts[q.a].className="opt ok";
+  if(!ok)opts[correctPos].className="opt ok";
   score(q,ok,q.t==="vf"?["Vrai","Faux"][q.a]:q.o[q.a]);
   showFeedback(ok,q.e);
 }
@@ -2084,6 +2201,7 @@ function renderMatch(q){
   var area=document.getElementById("match-area");
   area.style.display="block";
 
+  var shuffledPairs=shuffle(q.pairs.slice());
   var chipTexts=shuffle(q.pairs.map(function(p){return p[1];}));
 
   var html='<div class="match-pool-title">Glissez les définitions vers les termes correspondants</div>';
@@ -2095,13 +2213,13 @@ function renderMatch(q){
 
   html+='<div class="match-wrap">';
   html+='<div class="match-col"><div class="match-col-title">Termes</div>';
-  q.pairs.forEach(function(p){
+  shuffledPairs.forEach(function(p){
     html+='<div class="match-term">'+p[0]+'</div>';
   });
   html+='</div>';
 
   html+='<div class="match-col"><div class="match-col-title">Définitions</div>';
-  q.pairs.forEach(function(p,i){
+  shuffledPairs.forEach(function(p,i){
     var sid="slot-"+i;
     var sa='id="'+sid+'" data-term="'+escQ(p[0])+'" data-correct="'+escQ(p[1])+'" ondragover="onDragOverSlot(event, \''+sid+'\')" ondrop="onDropSlot(event, \''+sid+'\')" ondragleave="onDragLeaveSlot(event, \''+sid+'\')"';
     html+='<div class="match-def" '+sa+'><div class="match-def-label">Déposez ici…</div></div>';
@@ -2332,6 +2450,17 @@ function updateHomeScores(){
   });
 }
 
+function setChapterTag(ch){
+  var CHCOL={"Ch.1":"#5b9cf6","Ch.2":"#a78bfa","Ch.3":"#34d399","Ch.4":"#fb923c","Ch.5":"#f472b6","Ch.6":"#fbbf24"};
+  var CHNAME={"Ch.1":"Ch.1 · Introduction","Ch.2":"Ch.2 · Anatomie","Ch.3":"Ch.3 · Évolution","Ch.4":"Ch.4 · Conception","Ch.5":"Ch.5 · Continuité","Ch.6":"Ch.6 · Sauvegardes"};
+  var el=document.getElementById("q-chapter-tag");
+  if(!el)return;
+  if(!ch){el.style.display="none";return;}
+  var col=CHCOL[ch]||"#8892a4";
+  el.textContent=CHNAME[ch]||ch;
+  el.style.display="inline-block";
+  el.style.cssText="display:inline-block;font-size:10px;font-weight:700;padding:2px 9px;border-radius:4px;letter-spacing:.6px;text-transform:uppercase;margin-bottom:6px;background:"+col+"22;color:"+col+";border:1px solid "+col+"55";
+}
 function setTypeBadge(t){
   var badge=document.getElementById("q-type-badge");
   if(t==="qcm"){badge.textContent="📋 QCM";badge.style.cssText="background:rgba(91,156,246,.15);color:#5b9cf6;border:1px solid rgba(91,156,246,.3)";}
@@ -2347,13 +2476,57 @@ document.addEventListener("keydown",function(e){
   var k=e.key,map={"1":0,"2":1,"3":2,"4":3,"a":0,"b":1,"c":2,"d":3,"A":0,"B":1,"C":2,"D":3};
   if(!answered&&map[k]!==undefined){
     var opts=document.querySelectorAll(".opt:not([disabled])");
-    if(opts[map[k]])pickQCM(map[k]);
+    if(opts[map[k]])opts[map[k]].click();
   }
   if(answered&&k==="Enter"){
     var btn=document.getElementById("btn-next");
     if(btn.classList.contains("show"))nextQ();
   }
 });
+
+/* ── QUESTIONS RÉDACTIONNELLES ── */
+var redacIndex=0;
+var redacData=[
+  {tag:"Cluster & HA",q:"Un cluster Pacemaker à 2 nœuds nécessite de désactiver le quorum et le STONITH. Expliquez ces deux mécanismes, pourquoi ils posent problème avec 2 nœuds, et quels risques leur désactivation introduit en production.",a:"<p>Le <strong>quorum</strong> exige qu'une majorité de nœuds soit disponible pour que le cluster agisse. Avec 2 nœuds, si l'un tombe, l'autre n'a que 50 % des voix — il n'atteint jamais la majorité et refuse d'agir, paralysant le service. On désactive avec <code>no-quorum-policy=ignore</code>.</p><p>Le <strong>STONITH</strong> (Shoot The Other Node In The Head) isole physiquement (reset IPMI, coupure) le nœud supposé mort avant de redémarrer les ressources ailleurs, pour éviter que deux nœuds gèrent le même service. Sans équipement de fencing dédié sur 2 nœuds, il ne peut pas fonctionner.</p><p>Le risque principal est le <strong>split-brain</strong> : les deux nœuds perdent contact mais restent opérationnels et tentent de démarrer les ressources simultanément → corruption de données. Acceptable en lab, dangereux en production sans mesures compensatoires.</p>"},
+  {tag:"Cluster & HA",q:"Expliquez le rôle d'une VIP dans une architecture haute disponibilité. Pourquoi est-il indispensable que la VIP et le service applicatif démarrent toujours sur le même nœud ? Quelles contraintes Pacemaker permettent d'assurer cela ?",a:"<p>Une <strong>VIP</strong> est une adresse IP gérée dynamiquement par le cluster, migrant d'un nœud à l'autre sans que les clients changent de configuration. C'est le point d'entrée stable du service.</p><p>Si la VIP est sur le nœud A mais HAProxy sur le nœud B, les paquets arrivent sur A et ne trouvent aucun service — le service est cassé malgré que les deux ressources soient démarrées.</p><p>Pacemaker utilise deux contraintes complémentaires : la <strong>contrainte de colocation</strong> force les ressources sur le même nœud, et la <strong>contrainte d'ordre</strong> impose que la VIP démarre avant le service applicatif, pour que l'adresse IP soit disponible au moment du bind.</p>"},
+  {tag:"Cluster & HA",q:"Décrivez la séquence complète d'un failover automatique, depuis la détection de la panne jusqu'à la reprise du service sur le nœud secondaire. Quel mécanisme permet à Pacemaker de détecter qu'un nœud est tombé ?",a:"<p>Pacemaker détecte la panne via le <strong>heartbeat</strong> : les nœuds s'envoient des messages via corosync. Si un nœud ne répond plus pendant un délai configurable, il est considéré mort.</p><p>Séquence : corosync détecte l'absence et notifie Pacemaker → Pacemaker met à jour l'état du cluster → si STONITH actif, il isole le nœud défaillant → les ressources démarrent dans l'ordre des contraintes sur le nœud secondaire → la VIP migre en premier, puis le service se bind dessus.</p><p>Les clients se reconnectent à la même VIP et retrouvent le service. Le délai total détermine le <strong>RTO</strong> de l'architecture.</p>"},
+  {tag:"DRBD & Stockage",q:"DRBD propose trois protocoles de réplication (A, B, C). Expliquez les différences en termes de garantie de cohérence et d'impact sur les performances. Dans quel contexte choisit-on chacun ?",a:"<p><strong>Protocole A</strong> (asynchrone) : confirmation dès que l'écriture est dans le buffer local. Performances maximales mais risque de perte des dernières écritures non transmises en cas de panne. Utilisé pour les réplications longue distance à haute latence.</p><p><strong>Protocole B</strong> (semi-synchrone) : confirmation quand le nœud distant a reçu la donnée en mémoire, sans attendre l'écriture disque. Compromis performance/sécurité.</p><p><strong>Protocole C</strong> (synchrone) : confirmation uniquement quand les deux nœuds ont écrit sur disque. Zéro perte de données, mais la latence réseau s'ajoute à chaque écriture. Choix standard pour un cluster local à faible latence.</p>"},
+  {tag:"DRBD & Stockage",q:"Dans une architecture avec DRBD, expliquez la distinction entre les rôles Primary et Secondary. Pourquoi est-il dangereux d'avoir deux nœuds Primary simultanément, et quel mécanisme l'évite en production ?",a:"<p>Seul le nœud <strong>Primary</strong> peut monter le système de fichiers et effectuer des lectures/écritures. Le <strong>Secondary</strong> reçoit les données répliquées mais son device DRBD n'est pas accessible directement.</p><p>Si deux nœuds passent en Primary simultanément (<strong>split-brain</strong>), ils écrivent de façon divergente. Les données deviennent incohérentes et la resynchronisation est impossible sans perte.</p><p>En production, <strong>Pacemaker</strong> gère la promotion via la ressource promotable, garantissant qu'un seul nœud est Primary à la fois et que la promotion ne se fait que si le précédent Primary est confirmé hors ligne.</p>"},
+  {tag:"DRBD & Stockage",q:"Lorsqu'un cluster orchestre plusieurs ressources dépendantes (DRBD, FS, NFS, VIP), pourquoi faut-il définir à la fois des contraintes d'ordre et de colocation ? Illustrez avec un exemple de dysfonctionnement.",a:"<p>Les <strong>contraintes de colocation</strong> garantissent que des ressources interdépendantes s'exécutent sur le même nœud. Un export NFS pointant vers un FS sur un autre nœud ne fonctionnerait pas.</p><p>Les <strong>contraintes d'ordre</strong> garantissent la séquence. Exemple : si NFS démarre avant que le FS soit monté, il tente d'exporter un répertoire inexistant — l'export échoue. Si la VIP démarre après NFS, le service écoute sur une interface sans l'adresse IP attendue.</p><p>L'ordre correct : DRBD → FS → VIP → NFS Server → Export. Chaque étape suppose la précédente opérationnelle.</p>"},
+  {tag:"Base de données",q:"Un cluster de base de données répliqué ne peut pas fonctionner durablement avec un seul nœud actif. Expliquez pourquoi, et quels problèmes pose le retour d'un nœud après une longue absence.",a:"<p>Avec un seul nœud, la certification des transactions entre pairs disparaît et le nœud devient un <strong>SPOF</strong> : sa panne entraîne l'indisponibilité totale. Les performances sont aussi dégradées, toute la charge se concentrant sur ce nœud.</p><p>Au retour après longue absence : si l'écart est faible et les transactions en cache, la resynchronisation est rapide (IST). Si l'écart est trop important, une copie complète doit être transférée (SST) — opération longue, qui charge le nœud donneur et laisse le cluster en capacité réduite, augmentant le risque si une deuxième panne survient.</p>"},
+  {tag:"Base de données",q:"Expliquez la différence entre réplication synchrone et asynchrone pour une base de données. Avantages, inconvénients, et pourquoi la synchrone est-elle privilégiée en production critique ?",a:"<p>En <strong>réplication asynchrone</strong>, le primaire confirme l'écriture sans attendre les secondaires. Performances excellentes, mais en cas de panne avant propagation, les dernières données sont perdues. RPO non nul.</p><p>En <strong>réplication synchrone</strong>, confirmation uniquement quand tous les nœuds ont acquitté. RPO nul — aucune donnée confirmée ne peut être perdue. Contrepartie : la latence dépend du nœud le plus lent, et une panne réseau peut bloquer les écritures.</p><p>Pour une production critique (données financières, comptes utilisateurs), perdre des transactions confirmées est inacceptable. La synchrone est donc préférée malgré son coût en latence.</p>"},
+  {tag:"Architecture & Cours",q:"En vous appuyant sur la classification Tier (1 à 4), expliquez les critères qui permettent de passer d'un niveau à l'autre. Pour chaque Tier, donnez un exemple concret.",a:"<p><strong>Tier 1</strong> : aucune redondance. Un seul chemin d'alimentation et réseau. Toute panne ou maintenance entraîne une interruption.</p><p><strong>Tier 2</strong> : redondance sur certains composants (UPS, générateurs) mais chemin de distribution unique. Maintenance sur le chemin principal = arrêt obligatoire.</p><p><strong>Tier 3</strong> : chemins multiples pour alimentation et réseau. Maintenance possible sans interruption. Ne tolère pas plusieurs pannes simultanées.</p><p><strong>Tier 4</strong> : tolérant aux pannes. Plusieurs pannes simultanées sans interruption. Redondance N+1 ou 2N. Pour les infrastructures critiques (banques, opérateurs télécoms).</p>"},
+  {tag:"Architecture & Cours",q:"Expliquez la différence entre PCA et PRA. Dans une architecture distribuée (LB, BDD répliquée, stockage HA), quels composants relèvent du PCA et lesquels du PRA ? Justifiez.",a:"<p>Le <strong>PCA</strong> (Plan de Continuité d'Activité) regroupe les mécanismes qui maintiennent le service pendant un incident, en temps réel et automatiquement. Le <strong>PRA</strong> (Plan de Reprise d'Activité) désigne les procédures pour restaurer après une interruption complète — avec délais et perte de données possible.</p><p>Relèvent du PCA : le <strong>load balancer HA</strong> avec VIP et failover automatique (bascule en secondes, transparente) et la <strong>base de données Galera</strong> en synchrone (un nœud tombe, les autres continuent).</p><p>Relèvent du PRA : la restauration après sinistre majeur (incendie, corruption généralisée) — restauration depuis sauvegardes, reconfiguration des clusters, avec un RTO en heures.</p>"},
+  {tag:"Architecture & Cours",q:"Expliquez le RTO et le RPO. Montrez comment les choix techniques (réplication synchrone, VIP, failover automatique) agissent concrètement sur chacune de ces métriques.",a:"<p>Le <strong>RPO</strong> (Recovery Point Objective) est la quantité maximale de données acceptée comme perdue (exprimée en temps). Le <strong>RTO</strong> (Recovery Time Objective) est le délai maximum pour restaurer le service.</p><p>La <strong>réplication synchrone</strong> agit sur le RPO : chaque écriture est confirmée sur tous les nœuds avant validation → RPO → 0.</p><p>Le <strong>failover automatique</strong> Pacemaker agit sur le RTO : migration sans intervention humaine en quelques secondes. RTO = temps de détection + démarrage des ressources.</p><p>La <strong>VIP</strong> agit sur les deux : évite aux clients de reconfigurer leur point de connexion (RTO), et garantit une reconnexion immédiate sans perte de requête supplémentaire (RPO).</p>"},
+  {tag:"Architecture & Cours",q:"Expliquez l'intérêt d'interposer LVM entre les disques physiques et un système de réplication comme DRBD. Quels avantages apporte cette abstraction ?",a:"<p><strong>Flexibilité</strong> : LVM permet de redimensionner le volume logique sans modifier la config DRBD ni reformater. Possibilité de créer plusieurs volumes sur un même disque physique pour des usages différents (données, backup, logs).</p><p><strong>Snapshots</strong> : LVM permet des snapshots avant une opération risquée, indépendamment de DRBD — utile pour des sauvegardes cohérentes sans arrêter le service.</p><p><strong>Évolutivité</strong> : l'ajout d'un disque physique s'intègre au Volume Group et étend le LV sans toucher à DRBD. Sans LVM, ajouter de la capacité impliquerait de reconfigurer entièrement la ressource DRBD.</p><p>DRBD réplique un device logique stable, peu importe comment le stockage physique évolue en dessous.</p>"},
+  {tag:"Situation",q:"Le nœud primaire de votre cluster de base de données tombe en pleine journée. Les deux nœuds secondaires sont en ligne. Que se passe-t-il automatiquement et quelles vérifications effectuez-vous ?",a:"<p>Le cluster réélit automatiquement un nouveau primaire. Les écritures continuent sans interruption visible ; la VIP reste active et le load balancer redirige le trafic.</p><p>Vérifications : confirmer l'état <strong>Primary</strong> du cluster (non Disconnected), taille du cluster à 2 nœuds synchronisés, load balancer a bien marqué le nœud mort hors rotation, surveiller la charge sur les deux nœuds restants.</p><p>Risque immédiat : on est passé de 3 à 2 nœuds — une deuxième panne rendrait le service indisponible. Priorité : réintégrer le nœud tombé rapidement.</p>"},
+  {tag:"Situation",q:"Votre cluster de stockage HA ne répond plus. Les deux nœuds sont en ligne mais chacun pense être le seul actif. Quelle est cette situation, comment s'est-elle produite et comment la résolvez-vous ?",a:"<p>C'est un <strong>split-brain</strong> : les nœuds ont perdu contact (panne réseau de réplication ou heartbeat) mais sont restés opérationnels. Chacun s'est déclaré Primary et les données ont divergé depuis la coupure.</p><p>Se produit quand le réseau de cluster est coupé sans STONITH pour forcer l'un des nœuds à s'éteindre.</p><p>Résolution : choisir manuellement la copie de référence (la plus à jour selon les logs), abandonner ou réconcilier l'autre. Pour prévenir : ajouter un 3ème nœud (quorum impair) ou mettre en place un fencing fiable.</p>"},
+  {tag:"Situation",q:"Un administrateur doit faire une maintenance sur le nœud actif du cluster load balancer. Comment procédez-vous pour ne pas interrompre le service ?",a:"<p>On effectue une <strong>bascule planifiée</strong>, pas une coupure brutale. Étape 1 : vérifier que le nœud secondaire est Online et synchronisé.</p><p>Étape 2 : placer le nœud actif en <strong>standby</strong> via Pacemaker. Les ressources (VIP puis service) migrent proprement dans l'ordre des contraintes. Quelques secondes d'interruption au maximum.</p><p>Étape 3 : effectuer la maintenance sur le nœud en standby, sans aucune ressource active. Étape 4 : remettre en ligne et vérifier que les deux nœuds sont Online et les ressources dans l'état attendu.</p>"},
+  {tag:"Situation",q:"Vos nœuds web remontent une erreur de montage NFS, le répertoire partagé est vide alors qu'il contenait des données. Le cluster de stockage semble en ligne. Quelles causes possibles et comment diagnostiquez-vous ?",a:"<p><strong>Cause 1</strong> : la VIP du stockage n'est pas active — si Pacemaker n'a pas démarré ou si les ressources sont en Failed, la VIP n'existe nulle part et le montage NFS échoue.</p><p><strong>Cause 2</strong> : DRBD est en Secondary sur les deux nœuds — le FS n'est pas monté, le répertoire exporté est vide car il pointe sur un dossier local vide.</p><p><strong>Cause 3</strong> : corosync/pacemaker n'ont pas redémarré après un reboot, laissant toute la pile à l'arrêt.</p><p>Diagnostic en remontant la pile dans l'ordre : état Pacemaker → statut DRBD (un nœud Primary, UpToDate) → FS monté → export NFS actif → VIP qui répond. On remonte ce qui manque sans brûler les étapes.</p>"}
+];
+function initRedac(){redacIndex=0;renderRedac();}
+function renderRedac(){
+  var d=redacData[redacIndex];
+  document.getElementById("redac-tag").textContent=d.tag;
+  document.getElementById("redac-q").textContent=d.q;
+  document.getElementById("redac-ans-text").innerHTML=d.a;
+  document.getElementById("redac-ans").classList.remove("visible");
+  document.getElementById("redac-btn").style.display="inline-block";
+  document.getElementById("redac-counter").textContent=(redacIndex+1)+" / "+redacData.length;
+  document.getElementById("redac-bar").style.width=((redacIndex+1)/redacData.length*100)+"%";
+  document.getElementById("redac-prev").disabled=(redacIndex===0);
+  document.getElementById("redac-next").textContent=(redacIndex===redacData.length-1)?"↩ Recommencer":"Suivant →";
+  window.scrollTo(0,0);
+}
+function revealRedac(){
+  document.getElementById("redac-ans").classList.add("visible");
+  document.getElementById("redac-btn").style.display="none";
+}
+function navRedac(dir){
+  if(dir===1&&redacIndex===redacData.length-1){redacIndex=0;}
+  else{redacIndex=Math.max(0,Math.min(redacData.length-1,redacIndex+dir));}
+  renderRedac();
+}
 
 </script>
 </body>
