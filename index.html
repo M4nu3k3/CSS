@@ -2520,7 +2520,11 @@ var redacData=[
   {tag:"Situation",q:"Un administrateur doit faire une maintenance sur le nœud actif du cluster load balancer. Comment procédez-vous pour ne pas interrompre le service ?",a:"<p>On effectue une <strong>bascule planifiée</strong>, pas une coupure brutale. Étape 1 : vérifier que le nœud secondaire est Online et synchronisé.</p><p>Étape 2 : placer le nœud actif en <strong>standby</strong> via Pacemaker. Les ressources (VIP puis service) migrent proprement dans l'ordre des contraintes. Quelques secondes d'interruption au maximum.</p><p>Étape 3 : effectuer la maintenance sur le nœud en standby, sans aucune ressource active. Étape 4 : remettre en ligne et vérifier que les deux nœuds sont Online et les ressources dans l'état attendu.</p>"},
   {tag:"Situation",q:"Vos nœuds web remontent une erreur de montage NFS, le répertoire partagé est vide alors qu'il contenait des données. Le cluster de stockage semble en ligne. Quelles causes possibles et comment diagnostiquez-vous ?",a:"<p><strong>Cause 1</strong> : la VIP du stockage n'est pas active — si Pacemaker n'a pas démarré ou si les ressources sont en Failed, la VIP n'existe nulle part et le montage NFS échoue.</p><p><strong>Cause 2</strong> : DRBD est en Secondary sur les deux nœuds — le FS n'est pas monté, le répertoire exporté est vide car il pointe sur un dossier local vide.</p><p><strong>Cause 3</strong> : corosync/pacemaker n'ont pas redémarré après un reboot, laissant toute la pile à l'arrêt.</p><p>Diagnostic en remontant la pile dans l'ordre : état Pacemaker → statut DRBD (un nœud Primary, UpToDate) → FS monté → export NFS actif → VIP qui répond. On remonte ce qui manque sans brûler les étapes.</p>"}
 ];
-function initRedac(){redacIndex=0;renderRedac();}
+function initRedac(){
+  redacData=shuffle(redacData.slice());
+  redacIndex=0;
+  renderRedac();
+}
 function renderRedac(){
   var d=redacData[redacIndex];
   document.getElementById("redac-tag").textContent=d.tag;
